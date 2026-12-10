@@ -69,6 +69,13 @@ const hasAsterisk = mainHtml.includes('CPerf LLV*');
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Termly's consent script below must run before the page renders and
+       takes ~1s; browsers paint an empty frame while it runs, which shows
+       as a flicker between pages. Hold rendering until the page content
+       has been parsed, i.e. the footer is reached (Chrome/Edge; others
+       ignore it). Paired with @view-transition in global.css, which keeps
+       the old page up until then. -->
+  <link rel="expect" href="#site-footer" blocking="render" />
   <script is:inline src="https://app.termly.io/resource-blocker/15eb72b8-39ed-47a3-9750-bb28978c73a2?autoBlock=on"></script>
   <!-- Google tag (gtag.js) -->
   <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-6NTB3C4JBK"></script>
@@ -109,6 +116,11 @@ const hasAsterisk = mainHtml.includes('CPerf LLV*');
     logo: 'https://www.biomedit.com/images/BiomEdit_logo.jpg',
     sameAs: ['https://www.linkedin.com/company/biomeditinc'],
   })} />
+  <!-- Preload the two PT Sans faces used above the fold so the first
+       frame of each page draws in PT Sans, not the fallback (which reflows
+       headings when the font swaps in). -->
+  <link rel="preload" href="/fonts/pt-sans-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pt-sans-700-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/fonts.css" />
   <style>
     * { box-sizing: border-box; }
@@ -449,7 +461,7 @@ const hasAsterisk = mainHtml.includes('CPerf LLV*');
       </div>
     )}
   </main>
-  <footer>
+  <footer id="site-footer">
     <div class="footer-inner">
       <div class="footer-top">
         <div class="footer-legal-links">

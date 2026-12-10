@@ -26,6 +26,14 @@ const { id, message, ctaLabel, ctaHref } = Astro.props;
     </button>
   </div>
 </div>
+<script is:inline>
+  // Reveal during parsing, before first paint, so the bar doesn't pop in
+  // and push the page down after it has rendered.
+  (function (bar) {
+    var name = 'biomedit-announcement-dismissed-' + bar.getAttribute('data-announcement-id');
+    if (document.cookie.split('; ').indexOf(name + '=1') === -1) bar.removeAttribute('hidden');
+  })(document.currentScript.previousElementSibling);
+</script>
 
 <script>
   const COOKIE_PREFIX = 'biomedit-announcement-dismissed-';
@@ -36,11 +44,7 @@ const { id, message, ctaLabel, ctaHref } = Astro.props;
     const name = COOKIE_PREFIX + id;
 
     // No Expires/Max-Age = session cookie, cleared when the browser session ends.
-    const dismissed = document.cookie.split('; ').some((c) => c === `${name}=1`);
-    if (!dismissed) {
-      bar.removeAttribute('hidden');
-    }
-
+    // (The inline script above has already revealed the bar if needed.)
     bar.querySelector('.announcement-dismiss')?.addEventListener('click', () => {
       bar.setAttribute('hidden', '');
       document.cookie = `${name}=1; path=/; SameSite=Lax`;

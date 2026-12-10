@@ -21,3 +21,12 @@ sup {
   vertical-align: baseline;
   top: -0.4em;
 }
+
+/* Keep the current page on screen until the next one is ready to paint,
+   instead of flashing blank between pages. Termly's consent script (in
+   the layout <head>) must run before the page renders and takes ~1s, so
+   without this every nav click shows a blank frame. Instant swap, no
+   crossfade. Chrome, Edge and Safari 18.2+; other browsers ignore it. */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; }
