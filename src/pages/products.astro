@@ -12,67 +12,72 @@ import CTALink from '../components/CTALink.astro';
 import FootnoteList from '../components/FootnoteList.astro';
 import { footnotes } from '../data/footnotes';
 
-const flockFacts = [
-  { value: 'Data', valueSize: 'text' as const, paragraph: [
-    'Demonstrated 48.7% reduction in NE-associated mortality in broiler chickens, from 13.1% in challenged controls to 6.6% in birds receiving CPerf LLV* in a pivotal study reviewed by USDA Center for Veterinary Biologics (CVB) supporting conditional licensure.',
-    'Improved broiler weight gain and feed conversion were observed in a controlled study of subclinical NE published in <a href="https://www.nature.com/articles/s41522-026-00916-w" target="_blank" rel="noopener noreferrer"><em>npj Biofilms and Microbiomes</em></a>, a Nature portfolio journal, for probiotic-delivered nanobodies targeting alpha toxin and NetB of <em>C. perfringens</em> as compared with treatment groups of prophylactic antibiotics and the parent probiotic strains. Systemic factors contributing to the observed performance differences were analyzed and confirmed <em>in situ</em> expression of the nanobodies and provided mechanistic data.',
-  ] },
-  { value: 'Management', valueSize: 'text' as const, paragraph: 'Fits antibiotic-free and no-antibiotics-ever programs.' },
-  { value: 'Mechanism', valueSize: 'text' as const, paragraph: "Designed to act in the gut of the chicken and engineered against <em>C. perfringens</em> toxins, a primary driver of NE-related disease, mortality and productivity losses." },
-  { value: 'Outcomes', valueSize: 'text' as const, paragraph: 'Reasonable expectation of efficacy in terms of reduced NE-associated mortality from necrotic enteritis in a challenge trial. Effects on growth performance and feed efficiency have been observed in research studies but were not reviewed by USDA.' },
-];
+import { getEntry } from 'astro:content';
+import { resizedSrc, shareImageSrc } from '../utils/images';
+import { closingProps, introProps, shows } from '../utils/pageProps';
+import { inlineText, linkAttrs, richInline, richParagraphs } from '../utils/richText';
+
+// Copy, images and the fact list come from the CMS (Pages → Products),
+// stored in src/content/products/page.yaml; see src/cms/products.ts for
+// what's editable.
+const page = (await getEntry('products', 'page'))!.data;
+const { seo, problem, solution, production, administration, quote, otherProducts } = page;
+
+const flockFacts = production.facts.map((fact) => ({
+  value: fact.label,
+  valueSize: 'text' as const,
+  paragraph: richParagraphs(fact.body),
+}));
+
+const productCard = async (card: typeof otherProducts.cardOne) => ({
+  heading: inlineText(card.heading),
+  paragraphs: richParagraphs(card.body),
+  image: { src: await resizedSrc(card.image), alt: card.imageAlt },
+});
 ---
-<FieldNotesLayout title="CPerf LLV* (BE-101) — Engineered Poultry Biologic" description="CPerf LLV* (BE-101) is BiomEdit's first-of-its-kind engineered probiotic that protects poultry from necrotic enteritis." active="products">
+<FieldNotesLayout title={seo.title} description={seo.description || undefined} image={await shareImageSrc(seo.image)} active="products">
   <!-- How CPerf LLV* Works video (similar to the one on YouTube today) is a
        Phase 2 addition to this section — not built yet. -->
-  <IntroLead
-    eyebrow="BiomEdit / Products"
-    heading="CPerf LLV* (BE-101) &mdash; The first-of-its-kind engineered bacterial biologic<sup>1</sup>"
-    paragraphs={[
-      "Clostridium Perfringens Alpha Toxin and NetB Antibody Fragment, Live Limosilactobacillus Vector or CPerf LLV* (BE-101) is an engineered probiotic that helps reduce mortality associated with necrotic enteritis (NE) in poultry. NE is one of the industry&rsquo;s most costly diseases caused by <em>Clostridium perfringens</em>. It is the first conditionally licensed product from our <a href=\"/science\">Programmable Veterinary Biologics<sup>&trade;</sup></a> platform.",
-    ]}
-    variant="dark"
-  />
+  <IntroLead {...introProps(page.intro)} variant="dark" />
 
   <ModuleSection noDivider>
     <div class="problem-solution">
       <div class="problem-card">
-        <p class="card-eyebrow">The problem</p>
-        <div class="problem-stat">$6B</div>
-        <p>Necrotic enteritis costs the poultry industry an <a href="https://www.poultryworld.net/poultry/the-true-cost-of-necrotic-enteritis/" target="_blank" rel="noopener noreferrer">estimated $6B annually</a>.</p>
-        <p>The shift to antibiotic-free production has made necrotic enteritis harder to control, and costlier to ignore.</p>
+        {problem.eyebrow && <p class="card-eyebrow" set:html={inlineText(problem.eyebrow)} />}
+        <div class="problem-stat" set:html={inlineText(problem.stat)} />
+        {richParagraphs(problem.body).map((p) => <p set:html={p} />)}
       </div>
       <div class="solution-card">
-        <p class="card-eyebrow is-teal">The solution</p>
-        <p class="solution-lead">CPerf LLV* is a non-antibiotic approach engineered against <em>Clostridium perfringens</em> toxins to reduce the impact of necrotic enteritis (NE) in broiler chickens with the expected result of lower NE-associated mortality and other NE-related losses.</p>
-        <div class="solution-highlight">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12 11 15 16 9"></polyline></svg>
-          <p>Now available to U.S. producers under <a href="/news/biomedits-cperf-llv-receives-usda-conditional-licensure">USDA conditional license</a>.</p>
-        </div>
-        <div class="solution-fact">
-          <span class="fact-number">1st</span>
-          <p>The first-of-its-kind engineered bacterial biologic for poultry to achieve USDA conditional licensure.<sup>1</sup></p>
-        </div>
+        {solution.eyebrow && <p class="card-eyebrow is-teal" set:html={inlineText(solution.eyebrow)} />}
+        <p class="solution-lead" set:html={richInline(solution.lead)} />
+        {richInline(solution.highlight) && (
+          <div class="solution-highlight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12 11 15 16 9"></polyline></svg>
+            <p set:html={richInline(solution.highlight)} />
+          </div>
+        )}
+        {solution.factText && (
+          <div class="solution-fact">
+            <span class="fact-number" set:html={inlineText(solution.factNumber)} />
+            <p set:html={inlineText(solution.factText)} />
+          </div>
+        )}
       </div>
     </div>
   </ModuleSection>
 
   <Module11
-    heading="What it means for broiler production."
-    image={{ src: '/images/boiler-hen-in-housing-single.jpg', alt: 'Pastured poultry raised without systemic antibiotics' }}
+    heading={production.heading}
+    image={{ src: await resizedSrc(production.image), alt: production.imageAlt }}
   >
     <FactList items={flockFacts} />
   </Module11>
 
   <Module21
-    heading="How CPerf LLV* is administered"
+    heading={administration.heading}
     columns="1fr 2fr"
-    paragraphs={[
-      'Two applications, and no daily protocol to manage.',
-      'CPerf LLV* is applied as a spray at the hatchery. Chicks ingest the strains during natural preening, and the strains colonize the intestinal tract. A second dose is delivered through the water system at 13 days, anticipated to last through the growth cycle, with no continuous in-feed program to manage.',
-      'The colonized strains produce and secrete nanobodies that were engineered against <em>C. perfringens</em> toxins before they damage the gut wall, so the product supports healthier guts allowing the birds to grow to their genetic potential.',
-    ]}
-    image={{ src: '/images/CPerfLLV_Illustration4.png', alt: 'Diagram of the CPerf LLV* mechanism in the gut' }}
+    paragraphs={richParagraphs(administration.body)}
+    image={{ src: await resizedSrc(administration.image, 1600), alt: administration.imageAlt }}
   />
 
   <!-- NEW quote, sourced from Aaron's public remarks in BiomEdit's Series B
@@ -84,44 +89,34 @@ const flockFacts = [
     quote
     noDivider
     topDivider
-    paragraphs={['&ldquo;This is an exciting chapter for BiomEdit. We are bringing a transformational poultry solution to U.S. broiler producers and pushing the frontiers of sustainable livestock production.&rdquo;']}
-    attribution="Aaron Schacht, CEO, BiomEdit"
+    paragraphs={[inlineText(quote.text)]}
+    attribution={quote.attribution || undefined}
     photos={[
-      { src: '/images/082626_BiomEdit_121.jpg', alt: 'BiomEdit scientists examining lab equipment', ratio: '3/2' },
-      { src: '/images/082626_BiomEdit_011.jpg', alt: 'Automated pipetting system processing samples in the lab', ratio: '2/3' },
+      { src: await resizedSrc(quote.photoOne.image), alt: quote.photoOne.imageAlt, ratio: '3/2' },
+      { src: await resizedSrc(quote.photoTwo.image), alt: quote.photoTwo.imageAlt, ratio: '2/3' },
     ]}
   />
 
-  <Module11 variant="intro" heading="Other products in our pipeline">
+  <Module11 variant="intro" heading={otherProducts.heading}>
     <ModuleCards2
       bare
       headingLevel="h3"
-      cardLeft={{
-        heading: 'BE-105 | Obesity & Diabetes (Cats)<sup>2</sup>',
-        paragraphs: ['Oral biologic for chronic weight management and metabolic health and first demonstration that microbial biologics can potentially deliver systemic peptide pharmacology.'],
-        image: { src: '/images/reinis-bruzitis-aR0nwx0b950-unsplash.jpg', alt: 'Cat' },
-      }}
-      cardRight={{
-        heading: 'BE-122 | Inflammatory Bowel Disease (Dogs)<sup>2</sup>',
-        paragraphs: ['Oral biologic to help treat inflammatory bowel disease (IBD) in dogs, offering a potential alternative or complement to chronic corticosteroid therapy.'],
-        image: { src: '/images/pauline-loroy-U3aF7hgUSrk-unsplash.jpg', alt: 'Dog' },
-      }}
+      cardLeft={await productCard(otherProducts.cardOne)}
+      cardRight={await productCard(otherProducts.cardTwo)}
     />
-    <CTALink href="/pipeline">Explore our pipeline</CTALink>
+    {shows(otherProducts.button) && <CTALink href={otherProducts.button.link} {...linkAttrs(otherProducts.button.link)}>{otherProducts.button.label}</CTALink>}
   </Module11>
 
-  <section class="legal-disclaimer section-divider">
-    <p>The subject product is licensed conditionally by USDA. The approved claim is: This product has shown a reasonable expectation of efficacy for passive immunity of healthy chicks against <em>Clostridium perfringens</em>. Duration of passive immunity has not been determined. The license is conditional; efficacy and potency have not been fully demonstrated. Product use is subject to federal and state regulatory requirements. The subject product is covered by one or more U.S. patents, including U.S. Patent Nos. 12,599,637 and 12,427,174. Additional U.S. and foreign patents may be pending.</p>
-  </section>
+  {richParagraphs(page.disclaimer).length > 0 && (
+    <section class="legal-disclaimer section-divider">
+      {richParagraphs(page.disclaimer).map((p) => <p set:html={p} />)}
+    </section>
+  )}
 
   <FootnoteList items={[footnotes[1], footnotes[2]]} />
 
   <ModuleBlueText
-    heading="Curious what&rsquo;s next after CPerf LLV*?"
-    ctaLabel="View our full pipeline"
-    ctaHref="/pipeline"
-    secondaryCtaLabel="Learn about our science"
-    secondaryCtaHref="/science"
+    {...closingProps(page.closing)}
     noDivider
     image="/images/jonakoh-_-NPDRGf0w1lw-unsplash.jpg"
     zoom={1.05}
@@ -156,7 +151,7 @@ const flockFacts = [
   .problem-stat { font-size: var(--text-h3); font-weight: 700; line-height: 1; color: #FFFFFF; margin: 0 0 1rem; }
   .problem-card p { font-size: var(--text-body); line-height: 1.5; color: var(--cool-300); margin: 0 0 1rem; }
   .problem-card .card-eyebrow { font-size: var(--text-h6); }
-  .problem-card p a { color: inherit; }
+  .problem-card p :global(a) { color: inherit; }
   .problem-card p:last-child { margin-bottom: 0; }
 
   .solution-card {

@@ -14,5 +14,13 @@ export const richText = z.string().default('');
 
 export const imageWithAlt = (image: Image) => ({ image: image(), imageAlt: z.string() });
 
+/** Mirrors intro() in src/cms/fields.ts; pass `image` only for pages whose intro has one. */
+export const intro = (image?: Image) =>
+  z.object({ eyebrow: optionalText, heading: z.string(), body: richText, ...(image ? imageWithAlt(image) : {}) });
+
+export const photo = (image: Image) => z.object(imageWithAlt(image));
+
+export const closing = z.object({ heading: z.string(), body: optionalText, button, secondButton: button });
+
 export const seo = (image: Image) =>
   z.object({ title: z.string(), description: optionalText, image: image().nullish() });

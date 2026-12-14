@@ -84,28 +84,21 @@ const news = (await getCollection('news', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
 
-// Not in the CMS yet: the logo grid belongs with the Investors & Partners
-// page and moves when that page does.
-// Order matches the sequence partners appear in across the three groups
-// on /investors-partners (Investors, then Partnerships & Grants, then
-// Launch Partners) — just without the group labels. Nutreco appears in
-// both groups there; shown once here, at its first-appearance position.
-const partners = [
-  { name: 'Anterra Capital', logo: '/images/investor-partner/anterra-capital.svg', href: 'https://anterracapital.com/' },
-  { name: 'Viking', logo: '/images/investor-partner/viking.svg', href: 'https://vikingglobal.com/' },
-  { name: 'Nutreco', logo: '/images/investor-partner/nutreco.svg', href: 'https://www.nutreco.com/en/' },
-  { name: 'AgriZero', logo: '/images/investor-partner/agrizero.svg', href: 'https://www.agrizero.nz/' },
-  { name: 'Betagro Ventures', logo: '/images/investor-partner/betagro-ventures.png', href: 'https://betagroventures.com/en' },
-  { name: 'Elevate Ventures', logo: '/images/investor-partner/elevate-ventures.png', href: 'https://elevateventures.com/' },
-  { name: 'Bill & Melinda Gates Foundation', logo: '/images/investor-partner/bill-and-melinda-gates-foundation.svg', href: 'https://www.gatesfoundation.org/' },
-  { name: 'Global Methane Hub', logo: '/images/investor-partner/global-methane-hub.png', href: 'https://www.globalmethanehub.org/' },
-  { name: 'Bezos Earth Fund', logo: '/images/investor-partner/bezos-earth-fund.png', href: 'https://www.bezosearthfund.org/' },
-  { name: 'USDA', logo: '/images/investor-partner/usda-icon.svg', href: 'https://www.usda.gov/' },
-  { name: 'NIH', logo: '/images/investor-partner/nih-icon.png', href: 'https://www.nih.gov/' },
-  { name: 'Elanco', logo: '/images/investor-partner/elanco.svg', href: 'https://www.elanco.com/us' },
-  { name: 'Ginkgo Bioworks', logo: '/images/investor-partner/ginkgo-bioworks.svg', href: 'https://www.ginkgo.bio/' },
-  { name: 'Ferment', logo: '/images/investor-partner/ferment.png', small: true, href: 'https://www.ferment.co/' },
-];
+// The logo grid shows the logos from the Investors & Partners page
+// (CMS: Pages → Investors & Partners), in the same order across its three
+// groups but without the group labels. An organisation that appears in
+// more than one group (matched by its website) is shown once.
+const logoPage = (await getEntry('investors-partners', 'page'))!.data;
+const seenPartners = new Set<string>();
+const partners = [logoPage.investors, logoPage.partnerships, logoPage.launchPartners]
+  .flatMap((group) => group.items)
+  .filter((item) => {
+    const key = item.link || item.name.name;
+    if (seenPartners.has(key)) return false;
+    seenPartners.add(key);
+    return true;
+  })
+  .map((item) => ({ name: item.name.name, logo: item.logo, href: item.link || undefined, small: item.small }));
 ---
 <section class={`who-we-are ${heroVariant === 'video' ? 'no-divider' : ''}`}>
   {heroVariant === 'video' && (

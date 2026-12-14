@@ -54,21 +54,23 @@ How it's built (carry these into later phases):
 
 ### 3. Top-level pages
 - [x] Foundation: a shared section field set (eyebrow, heading, body, image + alt, button label + link) with character limits that match the design, plus page-specific fields (stats, pull quotes, card lists) where a section needs them. Sections can't be added or removed.
-- [ ] Pattern page first (Home), end to end, then review before rolling out. Built and deployed; awaiting review in the admin. The split between editable and left-in-code (below) is approved.
-- [ ] Admin save test on Home (with the phase 2 test): edit a heading, a formatted body and one image, save, and confirm the commit only touches `src/content/home/page.yaml` and that image.
-- [ ] Remaining pages, one at a time: copy and images moved in, checked against the current page. Nine remain after Home, in nav order:
-  - [ ] About (`about.astro`; includes the values and milestones lists)
-  - [ ] Our Team (`team.astro`; people lists done in phase 2, intro and closing band remain)
-  - [ ] Board of Directors (`board-of-directors.astro`; list done in phase 2, intro and closing band remain)
-  - [ ] Our Platform (`science.astro`; includes focus areas and lifecycle stages)
-  - [ ] Publications and Patents (`publications.astro`; includes the publications and patents lists)
-  - [ ] Products (`products.astro`; includes the flock facts list)
-  - [ ] Investors & Partners (`investors-partners.astro`; includes the partner logo groups, awards and grants, and feeds Home's logo grid)
-  - [ ] Careers (`careers.astro`; includes the values list)
-  - [ ] Contact us (`contact-us.astro`; copy around the form, not the form itself)
+- [x] Pattern page first (Home), end to end, then review before rolling out. Reviewed and confirmed in the admin; the split between editable and left-in-code (below) is approved.
+- [x] Remaining pages, moved in one at a time and checked against the live build (text, links, metadata identical; only image files differ):
+  - [x] About (`src/cms/about.ts`): intro, mission, vision, values, milestones, closing band. Milestones are a flat list; the page sorts and groups them.
+  - [x] Our Team and Board of Directors (`src/cms/teamPage.ts`): intro, section headings, closing band. The people lists stay under People.
+  - [x] Our Platform (`src/cms/science.ts`): intro, focus areas, lifecycle stages, platform in action, Guided Biotics, closing band.
+  - [x] Publications and Patents (`src/cms/publications.ts`): papers are a collection (one entry each, sorted by date, newest featured); page text and patents are a singleton.
+  - [x] Products (`src/cms/products.ts`): every section, including the fact list, quote, other-products cards and the legal disclaimer.
+  - [x] Investors & Partners (`src/cms/investors.ts`): the three logo groups, quote, numbered points, awards and grants, partnering section, trademark note. Home's logo grid reads the same logos.
+  - [x] Careers and Contact us (`src/cms/careersContact.ts`): copy, values, images, addresses. The LinkedIn buttons, map and form stay in code.
 
   Not in this phase: Pipeline (phase 4, page copy included), News (phase 1), FAQ and legal pages (phase 5). The 3 future pages aren't defined yet, so they're out of scope until they are; each would follow the same pattern.
-- [ ] Page metadata (title, description, share image) per page and per leadership profile. Done for Home; the same `seo` field group goes on each page as it moves in.
+- [x] Page metadata (title, description, share image) on every page above; leadership profiles have an optional search description.
+- [ ] Admin save tests, to run together (with the phase 2 test above):
+  - Home: edit a heading, a formatted body and one image; the commit should touch only `src/content/home/page.yaml` and that image.
+  - Investors & Partners: add a logo and reorder two; only `page.yaml` and the new logo file should change, and Home's logo grid should follow.
+  - Publications: add a paper with a newer date; it should become the featured one.
+  - About: add a milestone; it should land in the right year and month without reordering by hand.
 
 How it's built (the pattern every remaining page follows):
 - CMS side: `src/cms/fields.ts` holds the shared parts (`section()`, `richText()`, `button()`, `imageWithAlt()`, `seo()`, `text()` with a character limit). Each page is one file, `src/cms/<page>.ts`, exporting a singleton that `keystatic.config.tsx` lists under Pages.
@@ -78,10 +80,16 @@ How it's built (the pattern every remaining page follows):
 - Blank means hidden: a button with a blank label or link, a blank eyebrow or a blank highlight line is left out of the page.
 - Character limits are the current copy length plus roughly a third to a half, rounded. Adjust per field in `src/cms/<page>.ts` if a limit proves too tight or too loose.
 
-Left in code on Home, on purpose:
-- Pipeline rows under the lead program: they come from the Pipeline content model in phase 4.
-- Partner logo grid: belongs with the Investors & Partners page and moves when it does.
-- Icons, section order, background artwork, and the news list (always the three most recent posts).
+Left in code, on purpose:
+- Home's pipeline rows under the lead program: they come from the Pipeline content model in phase 4.
+- Icons, section order, colours, background artwork, and Home's news list (always the three most recent posts).
+- The LinkedIn buttons, the Contact page's map and form.
+- Footnote text (`src/data/footnotes.ts`) until phase 5. In CMS text a footnote number is typed as `[^1]`; phase 5 should replace the number with a stable ID.
+
+Notes for later phases:
+- Two addresses (Careers, Contact) and two trademark notes (Home, Investors & Partners) are edited separately. If they drift in practice, share them the way the stats are shared.
+- The original photos are still in `public/images/` as well as `src/assets/pages/`. Nothing on the converted pages uses the `public/` copies; they're kept so old links and the style guide keep working, and can be pruned later.
+- `[^1]`-style markers and automatic ™ work in every CMS text field on these pages, not in News posts.
 
 Decided: one set of stats for the site. They're edited under Home → Team and experience, and the Team page reads the same four.
 

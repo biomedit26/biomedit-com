@@ -7,6 +7,13 @@ import { Image } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
 import { teamGroupLabel } from '../data/teamGroups';
 import { headshotProps, HEADSHOT_SIZES } from '../utils/headshot';
+import { resizedSrc, shareImageSrc } from '../utils/images';
+import { closingProps, introProps } from '../utils/pageProps';
+import { inlineText } from '../utils/richText';
+
+// Page text comes from the CMS (Pages → Our Team), stored in
+// src/content/team-page/page.yaml.
+const page = (await getEntry('team-page', 'page'))!.data;
 
 // One set of stats for the whole site, so the two pages can't drift:
 // edited in the CMS under Pages → Home → Team and experience → Stats.
@@ -21,12 +28,10 @@ const leaders = (await getCollection('leadership')).sort(
 );
 const teamMembers = (await getEntry('team', 'members'))?.data.members ?? [];
 ---
-<FieldNotesLayout title="Our Team" description="Meet the scientists, engineers, and regulatory experts at BiomEdit building Programmable Veterinary Biologics™ for animal health." active="team">
+<FieldNotesLayout title={page.seo.title} description={page.seo.description || undefined} image={await shareImageSrc(page.seo.image)} active="team">
   <IntroLead
-    eyebrow="BiomEdit / Our Team"
-    heading="Our team is building something new"
-    paragraphs={['BiomEdit brings together scientists, engineers, product developers, and regulatory experts who have spent careers at the intersection of biology and commercial animal health. That combination of backgrounds is part of what makes this platform possible.']}
-    image={{ src: '/images/090325_BiomEdit-Team_1692.jpg', alt: 'The BiomEdit team' }}
+    {...introProps(page.intro)}
+    image={{ src: await resizedSrc(page.intro.image, 1600), alt: page.intro.imageAlt }}
     variant="dark"
   >
     <div class="intro-stats">
@@ -35,7 +40,7 @@ const teamMembers = (await getEntry('team', 'members'))?.data.members ?? [];
   </IntroLead>
 
   <section class="leadership section-divider">
-    <h2>Executive Leadership</h2>
+    <h2 set:html={inlineText(page.leadershipHeading)} />
     <div class="leadership-grid">
       {leaders.map(({ slug, data: leader }) => (
         <div class="leader-card">
@@ -57,7 +62,7 @@ const teamMembers = (await getEntry('team', 'members'))?.data.members ?? [];
   </section>
 
   <section class="team-members section-divider">
-    <h2>Team Members</h2>
+    <h2 set:html={inlineText(page.membersHeading)} />
     <div class="member-grid">
       {teamMembers.map((member) => (
         <div class="member-card">
@@ -79,11 +84,7 @@ const teamMembers = (await getEntry('team', 'members'))?.data.members ?? [];
   </section>
 
   <ModuleBlueText
-    heading="Discover more"
-    paragraphs={['Join the conversation on LinkedIn.']}
-    ctaLabel="View now"
-    ctaHref="https://www.linkedin.com/company/biomeditinc"
-    ctaTarget="_blank"
+    {...closingProps(page.closing)}
     ctaStyle="button"
     image="/images/jonakoh-_-NPDRGf0w1lw-unsplash.jpg"
     zoom={1.05}

@@ -1,0 +1,18 @@
+seo:
+  title: Our Team
+  description: Meet the scientists, engineers, and regulatory experts at BiomEdit building Programmable Veterinary Biologics™ for animal health.
+intro:
+  eyebrow: BiomEdit / Our Team
+  heading: Our team is building something new
+  body: |
+    BiomEdit brings together scientists, engineers, product developers, and regulatory experts who have spent careers at the intersection of biology and commercial animal health. That combination of backgrounds is part of what makes this platform possible.
+  image: ../../assets/pages/team/intro/image.jpg
+  imageAlt: The BiomEdit team
+leadershipHeading: Executive Leadership
+membersHeading: Team Members
+closing:
+  heading: Discover more
+  body: Join the conversation on LinkedIn.
+  button:
+    label: View now
+    link: https://www.linkedin.com/company/biomeditinc

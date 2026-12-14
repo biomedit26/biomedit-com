@@ -6,7 +6,8 @@
 //  - Section order, layout, icons and the background artwork (design).
 //  - The pipeline rows under the lead program: they will come from the
 //    Pipeline content model (CMS phase 4).
-//  - The partner logo grid: it belongs with the Investors & Partners page.
+//  - The partner logo grid: it shows the logos from the Investors &
+//    Partners page, so they're edited there.
 //  - The news list: always the three most recent posts.
 import { fields, singleton } from '@keystatic/core';
 import { PREVIEW, button, heading, imageWithAlt, richText, section, seo, text } from './fields';

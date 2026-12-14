@@ -5,18 +5,19 @@ import ModuleBlueText from '../components/modules/ModuleBlueText.astro';
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import { headshotProps, HEADSHOT_SIZES } from '../utils/headshot';
+import { shareImageSrc } from '../utils/images';
+import { closingProps, introProps } from '../utils/pageProps';
+
+// Page text comes from the CMS (Pages → Board of Directors), stored in
+// src/content/board-page/page.yaml.
+const page = (await getEntry('board-page', 'page'))!.data;
 
 // Edited in the CMS (keystatic.config.tsx → People → Board of directors):
 // the list in src/content/board/members.yaml, shown in list order.
 const board = (await getEntry('board', 'members'))?.data.members ?? [];
 ---
-<FieldNotesLayout title="Board of Directors" description="BiomEdit's board brings decades of experience in animal health, life sciences, investment, and executive leadership to guide our platform." active="board">
-  <IntroLead
-    eyebrow="BiomEdit / Board of Directors"
-    heading="Experienced leadership guiding a new category"
-    paragraphs={['BiomEdit’s board brings together decades of experience in animal health, life sciences, investment, and executive leadership. Their guidance helps translate our Programmable Veterinary Biologics<sup>&trade;</sup> platform into meaningful impact for animals, producers, and veterinarians.']}
-    variant="dark"
-  />
+<FieldNotesLayout title={page.seo.title} description={page.seo.description || undefined} image={await shareImageSrc(page.seo.image)} active="board">
+  <IntroLead {...introProps(page.intro)} variant="dark" />
 
   <section class="board-roster section-divider">
     <div class="board-grid">
@@ -39,12 +40,8 @@ const board = (await getEntry('board', 'members'))?.data.members ?? [];
   </section>
 
   <ModuleBlueText
-    heading="Interested in what&rsquo;s next for BiomEdit?"
-    ctaLabel="Explore our pipeline"
-    ctaHref="/pipeline"
+    {...closingProps(page.closing)}
     ctaStyle="button"
-    secondaryCtaLabel="Partner with us"
-    secondaryCtaHref="/contact-us"
     image="/images/jonakoh-_-NPDRGf0w1lw-unsplash.jpg"
     zoom={1.05}
     imagePosition="50% 50%"

@@ -6,89 +6,62 @@ import CTALink from '../components/CTALink.astro';
 import FootnoteList from '../components/FootnoteList.astro';
 import { footnotes } from '../data/footnotes';
 
-const focusAreas = [
-  {
-    title: 'Infectious Disease',
-    description: 'Mitigating pathogenic outbreaks to protect herd health and pet populations.',
-    color: 'teal' as const,
-  },
-  {
-    title: 'Chronic Disease',
-    description: 'Targeting long-term, metabolic, and inflammatory health degradation in pets and livestock.',
-    color: 'amber' as const,
-  },
-  {
-    title: 'Sustainability Challenges',
-    description: 'Reducing the environmental footprint of production agriculture and animal care systems.',
-    color: 'green' as const,
-  },
-];
+import { getEntry } from 'astro:content';
+import { resizedSrc, shareImageSrc } from '../utils/images';
+import { closingProps, introProps, shows } from '../utils/pageProps';
+import { inlineText, linkAttrs, richInline, richParagraphs } from '../utils/richText';
 
-const lifecycleStages = [
-  {
-    heading: 'Data-Driven Species & Chassis Matching',
-    paragraph: 'We select bacterial strains suited to the target animal species and intended application. Drawing from our microbial strain library, we identify strains with the characteristics needed to survive, engraft or colonize, and perform the intended biological function in the target environment.',
-  },
-  {
-    heading: 'Strain Engineering & Payload Design',
-    paragraph: 'We use two complementary approaches to modify microbial function. We engineer bacterial strains to produce specific biological payloads, such as nanobodies, peptides, or enzymes. Our Guided Biotics&reg; technology selectively targets specific bacterial populations within the microbiome. Together, these capabilities allow us to design programs around the biology of the disease or challenge, matched to the desired biological effect.',
-  },
-  {
-    heading: 'High-throughput Sequencing and Computational Biology',
-    paragraph: 'High-throughput sequencing and computational biology help us characterize bacterial strains, select promising candidates, and guide strain and payload design. We use AI and machine learning where appropriate to analyze complex biological data and improve candidate selection. These capabilities support a more predictive approach to product development and have contributed to research supported by organizations including the <a href="https://www.gatesfoundation.org/" target="_blank" rel="noopener noreferrer">Gates Foundation</a> and <a href="https://www.bezosearthfund.org/" target="_blank" rel="noopener noreferrer">Bezos Earth Fund</a>.',
-  },
-  {
-    heading: 'Regulatory Navigation & Product Development',
-    paragraph: 'Our in-house regulatory and product development teams work alongside our scientists to translate new technologies into products that can be manufactured, approved, and used in animal health. Regulatory, quality, safety, stability, and manufacturing requirements are considered early in development so that product candidates are designed with a practical path to commercialization. Our team has experience across multiple technologies and regulatory frameworks, including the USDA pathway<sup>1</sup> for <a href="/products">CPerf LLV*</a> and MAPA approval in Brazil for BiomElix&reg; One.',
-  },
-  {
-    heading: 'Seamless Veterinary & Producer Integration',
-    paragraph: 'We develop biologics with practical manufacturing and use in mind. Our products are designed to work with established production processes and animal health delivery systems, including feed, drinking water, and standard veterinary administration. This approach minimizes the need for specialized infrastructure and supports adoption and deployment at commercial scale.',
-  },
+// Copy, images and the stage list come from the CMS (Pages → Our
+// Platform), stored in src/content/science/page.yaml; see
+// src/cms/science.ts for what's editable.
+const page = (await getEntry('science', 'page'))!.data;
+const { seo, focus, lifecycle, platformAction, guidedBiotics } = page;
+
+const focusAreas = [
+  { ...focus.infectious, color: 'teal' },
+  { ...focus.chronic, color: 'amber' },
+  { ...focus.sustainability, color: 'green' },
 ];
 ---
-<FieldNotesLayout title="Our Platform — Programmable Veterinary Biologics" description="Explore BiomEdit's Programmable Veterinary Biologics™ platform — engineered bacteria and microbiome-targeting technology for animal health." active="science">
-  <IntroLead
-    eyebrow="BiomEdit / Our Platform"
-    heading="Engineering Programmable Veterinary Biologics<sup>&trade;</sup>"
-    paragraphs={['BiomEdit builds selected bacterial strains to produce and deliver biologic payloads, including nanobodies, peptides, and enzymes, for targeted efficacy in animal health.']}
-    variant="dark"
-  />
+<FieldNotesLayout title={seo.title} description={seo.description || undefined} image={await shareImageSrc(seo.image)} active="science">
+  <IntroLead {...introProps(page.intro)} variant="dark" />
 
   <section id="focus-areas" class="pvb-definition section-divider">
-    <h2>A flexible platform addressing complex needs.</h2>
-    <p class="pvb-intro">We develop microbiome-based solutions to specific animal health problems. Our Programmable Veterinary Biologics are engineered bacteria designed to perform defined biological functions, complemented by technology that selectively targets bacteria already present in the microbiome. We focus these capabilities on three areas of animal health where we believe they can have meaningful impact.</p>
+    <h2 set:html={inlineText(focus.heading)} />
+    {richParagraphs(focus.body).map((p) => <p class="pvb-intro" set:html={p} />)}
 
     <div class="focus-grid">
       {focusAreas.map((f) => (
         <div class="focus-card" style={`--focus-color:var(--color-${f.color});`}>
-          <h3>{f.title}</h3>
-          <p>{f.description}</p>
+          <h3 set:html={inlineText(f.title)} />
+          <p set:html={inlineText(f.description)} />
         </div>
       ))}
     </div>
   </section>
 
   <section class="lifecycle section-divider">
-    <h2>Our living biologics lifecycle, engineered with precision.</h2>
-    <p class="lifecycle-intro">We focus on unmet animal health challenges across different diseases and species, including poultry, cattle, swine, cats, and dogs. Every program within our Programmable Veterinary Biologics platform moves systematically through a defined five-stage lifecycle.</p>
+    <h2 set:html={inlineText(lifecycle.heading)} />
+    {richParagraphs(lifecycle.body).map((p) => <p class="lifecycle-intro" set:html={p} />)}
     <div class="lifecycle-body">
       <div class="lifecycle-image">
-        <img src="/images/082626_BiomEdit_099_v2.jpg" alt="BiomEdit scientist working with lab equipment in a biosafety cabinet" />
+        <img src={await resizedSrc(lifecycle.image)} alt={lifecycle.imageAlt} />
       </div>
       <div class="lifecycle-text">
         <div class="lifecycle-list">
-          {lifecycleStages.map((stage, i) => (
+          {lifecycle.stages.map((stage, i) => (
             <div class="lifecycle-item">
               <span class="stage-number">{i + 1}</span>
               <div class="stage-content">
-                <h3>{stage.heading}</h3>
-                <p set:html={stage.paragraph} />
+                <h3 set:html={inlineText(stage.heading)} />
+                <p set:html={richInline(stage.body)} />
               </div>
             </div>
           ))}
         </div>
-        <div class="lifecycle-cta"><CTALink href="/pipeline">View our pipeline</CTALink></div>
+        {shows(lifecycle.button) && (
+          <div class="lifecycle-cta"><CTALink href={lifecycle.button.link} {...linkAttrs(lifecycle.button.link)}>{lifecycle.button.label}</CTALink></div>
+        )}
       </div>
     </div>
   </section>
@@ -96,36 +69,34 @@ const lifecycleStages = [
   <section class="platform-action">
     <div class="platform-action-card">
       <div class="platform-action-text">
-        <p class="eyebrow">Platform in Action</p>
-        <h3>Proof in the pipeline.</h3>
-        <p><a href="/products">CPerf LLV* (BE-101)</a> is the first Programmable Veterinary Biologic to receive conditional USDA licensure. Developed to reduce the impact of necrotic enteritis on broiler chickens, without systemic antibiotics, it demonstrates the translation of our platform from engineered strain design through regulatory approval and commercial-scale use.</p>
-        <div class="platform-action-ctas">
-          <CTALink href="https://www.nature.com/articles/s41522-026-00916-w" target="_blank">Read the research</CTALink>
-        </div>
+        {platformAction.eyebrow && <p class="eyebrow" set:html={inlineText(platformAction.eyebrow)} />}
+        <h3 set:html={inlineText(platformAction.heading)} />
+        {richParagraphs(platformAction.body).map((p) => <p set:html={p} />)}
+        {shows(platformAction.button) && (
+          <div class="platform-action-ctas">
+            <CTALink href={platformAction.button.link} {...linkAttrs(platformAction.button.link)}>{platformAction.button.label}</CTALink>
+          </div>
+        )}
       </div>
-      <img src="/images/Broilers-Feeding96-scaled.jpg" alt="Broiler chickens feeding in a commercial poultry house" />
+      <img src={await resizedSrc(platformAction.image)} alt={platformAction.imageAlt} />
     </div>
   </section>
 
   <section class="guided-biotics section-divider">
     <div class="guided-biotics-card">
       <div class="guided-biotics-text">
-        <h2>Our Guided Biotics<sup>&reg;</sup> Technology</h2>
-        <p>In addition to engineering bacterial strains in our Programmable Veterinary Biologics platform, Guided Biotics, acquired through Folium Science, uses CRISPR-based technology to selectively target specific bacterial populations already present in the microbiome, without disrupting the broader microbial community.</p>
-        <p>Guided Biotics is the foundation behind BiomElix&reg; One, approved by Brazil&rsquo;s Ministry of Agriculture and Livestock (MAPA) as an animal feed ingredient, and by Brazil&rsquo;s Biotech authority as non-GMO. BiomEdit is advancing the development of the corresponding feed additive that improves growth performance of chickens by targeting and removing Salmonella in the gut microbiome.</p>
+        {/* This heading's design raises the ® (sized by `.guided-biotics-text h2 sup`); elsewhere ® stays inline. */}
+        <h2 set:html={inlineText(guidedBiotics.heading).replace(/®/g, '<sup>®</sup>')} />
+        {richParagraphs(guidedBiotics.body).map((p) => <p set:html={p} />)}
       </div>
-      <img src="/images/GuidedBiotics.png" alt="Illustration of Guided Biotics CRISPR technology precisely targeting Salmonella DNA in the gut microbiome" />
+      <img src={await resizedSrc(guidedBiotics.image)} alt={guidedBiotics.imageAlt} />
     </div>
   </section>
 
   <FootnoteList items={[footnotes[1]]} />
 
   <ModuleBlueText
-    heading="See how the platform performs in the field."
-    ctaLabel="Explore the pipeline"
-    ctaHref="/pipeline"
-    secondaryCtaLabel="Partner with us"
-    secondaryCtaHref="/investors-partners"
+    {...closingProps(page.closing)}
     image="/images/jonakoh-_-NPDRGf0w1lw-unsplash.jpg"
     zoom={1.05}
     imagePosition="50% 50%"
@@ -208,7 +179,8 @@ const lifecycleStages = [
     align-items: center;
   }
   .guided-biotics-text h2 { font-size: var(--text-h5); margin: 0 0 1rem; }
-  .guided-biotics-text h2 sup { font-size: 0.5em; }
+  /* The <sup> comes from CMS text, outside this component's scoped styles. */
+  .guided-biotics-text h2 :global(sup) { font-size: 0.5em; }
   .guided-biotics-text p { font-size: var(--text-body); line-height: 1.5; color: var(--text-primary); margin: 0 0 1rem; }
   .guided-biotics-text p:last-child { margin-bottom: 0; }
   .guided-biotics-card img { display: block; width: 100%; height: auto; border-radius: 6px; }

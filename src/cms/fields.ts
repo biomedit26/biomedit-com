@@ -19,7 +19,7 @@ import { fields } from '@keystatic/core';
 // .github/workflows/publish-content.yml).
 export const PREVIEW = 'https://content--biomedit.netlify.app';
 
-const MARKS_NOTE = 'Type ™ as a normal character; the site raises it automatically.';
+const MARKS_NOTE = 'Type ™ as a normal character; the site raises it automatically. For a footnote number, type [^1].';
 
 type TextOptions = { description?: string; multiline?: boolean; required?: boolean };
 
@@ -126,6 +126,41 @@ export function section(label: string, parts: SectionParts) {
     { label },
   );
 }
+
+/** The band at the top of every page except Home: eyebrow, heading, intro paragraphs, optional image. */
+export const intro = (folder: string, opts: { heading?: number; image?: ImageOptions } = {}) =>
+  section('Page intro', { folder, eyebrow: 50, heading: opts.heading ?? 90, body: 'rich', image: opts.image });
+
+/** A captioned photo slot: `image` + `imageAlt` under one label. */
+export const photo = (folder: string, label: string, shape: string, minSize: string) =>
+  fields.object(imageWithAlt(folder, { shape, minSize, label: 'Photo' }), { label });
+
+/** The navy call-to-action band at the foot of a page. */
+export const closing = ({ body = false, secondButton = false } = {}) =>
+  fields.object(
+    {
+      heading: heading(70),
+      ...(body ? { body: text('Body', 160, { description: 'One short line under the heading. Leave blank to hide it.' }) } : {}),
+      button: button(),
+      ...(secondButton ? { secondButton: button('Second button') } : {}),
+    },
+    { label: 'Closing call to action' },
+  );
+
+/** The company values cards (About and Careers): a name and a short description each. */
+export const valueCards = () =>
+  fields.array(
+    fields.object({
+      name: text('Name', 40, { required: true }),
+      description: text('Description', 320, { multiline: true, required: true, description: MARKS_NOTE }),
+    }),
+    {
+      label: 'Values',
+      description: 'Two to six cards. The accent colour follows the position. Drag to reorder.',
+      itemLabel: (props) => props.fields.name.value,
+      validation: { length: { min: 2, max: 6 } },
+    },
+  );
 
 /** Search and social-share details for a page. */
 export const seo = (folder: string) =>
