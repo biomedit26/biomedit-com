@@ -17,7 +17,7 @@ const { entry } = Astro.props;
 const leader = entry.data;
 const { Content } = await entry.render();
 ---
-<FieldNotesLayout title={leader.name} description={`${leader.name}, ${leader.jobTitle} at BiomEdit.`} active="team">
+<FieldNotesLayout title={leader.name} description={leader.metaDescription || `${leader.name}, ${leader.jobTitle} at BiomEdit.`} active="team">
   <section class="leader-page">
     <a class="back-link" href="/team">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>

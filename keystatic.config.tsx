@@ -2,6 +2,13 @@ import { config, fields, collection, singleton } from '@keystatic/core';
 import { teamGroups } from './src/data/teamGroups';
 import { PREVIEW } from './src/cms/fields';
 import { home } from './src/cms/home';
+import { about } from './src/cms/about';
+import { teamPage, boardPage } from './src/cms/teamPage';
+import { science } from './src/cms/science';
+import { publications, publicationsPage } from './src/cms/publications';
+import { products } from './src/cms/products';
+import { investors } from './src/cms/investors';
+import { careers, contact } from './src/cms/careersContact';
 
 // CMS for News, People and top-level pages, backed by Keystatic Cloud: editors log in at
 // the /keystatic route on the live site (https://biomedit.netlify.app for
@@ -55,8 +62,10 @@ export default config({
   cloud: { project: 'biomedit-web/biomedit-com' },
   ui: {
     navigation: {
-      Pages: ['home'],
+      // Site navigation order.
+      Pages: ['home', 'about', 'teamPage', 'boardPage', 'science', 'publicationsPage', 'products', 'investors', 'careers', 'contact'],
       News: ['news'],
+      Publications: ['publications'],
       People: ['leadership', 'team', 'board'],
     },
   },
@@ -126,6 +135,8 @@ export default config({
         }),
       },
     }),
+    // One entry per paper; see src/cms/publications.ts.
+    publications,
     leadership: collection({
       label: 'Executive leadership',
       slugField: 'name',
@@ -149,6 +160,12 @@ export default config({
           label: 'Display order',
           description: 'Position on the Team page. 1 comes first.',
           validation: { isRequired: true, min: 1 },
+        }),
+        metaDescription: fields.text({
+          label: 'Search description (optional)',
+          description: 'One sentence shown under the name in search results and link previews. Leave blank to use “[Name], [job title] at BiomEdit.”',
+          multiline: true,
+          validation: { length: { max: 200 } },
         }),
         bio: fields.markdoc({
           label: 'Bio',
@@ -176,6 +193,15 @@ export default config({
     // Top-level pages: one file per page in src/cms, built from the
     // shared section fields in src/cms/fields.ts.
     home,
+    about,
+    teamPage,
+    boardPage,
+    science,
+    publicationsPage,
+    products,
+    investors,
+    careers,
+    contact,
     team: singleton({
       label: 'Team members',
       path: 'src/content/team/members',

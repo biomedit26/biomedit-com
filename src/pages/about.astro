@@ -4,94 +4,49 @@ import IntroLead from '../components/modules/IntroLead.astro';
 import ModuleBlueText from '../components/modules/ModuleBlueText.astro';
 import CTALink from '../components/CTALink.astro';
 
-const values = [
-  {
-    name: 'Lead With Science',
-    color: 'teal' as const,
-    description: 'We start with the science. We ask the right questions, generate relevant evidence, and use what we learn to determine the best path forward.',
-  },
-  {
-    name: 'Execute With Clarity',
-    color: 'navy' as const,
-    description: 'We are clear about what we are delivering, how we will get there, and who is accountable. We stay focused, make decisions, and drive results.',
-  },
-  {
-    name: 'Build Together',
-    color: 'orange' as const,
-    description: 'We bring different disciplines and perspectives to our work. We challenge our teammates constructively, learn collectively, and trust each other to deliver.',
-  },
-  {
-    name: 'Pioneer With Purpose',
-    color: 'green' as const,
-    description: 'We established our Programmable Veterinary Biologics platform to target important challenges in animal health. Technology alone is not the goal. We focus our product innovation where it can address significant unmet needs and deliver meaningful impact.',
-  },
-];
+import { getEntry } from 'astro:content';
+import { MONTHS } from '../data/months';
+import { resizedSrc, shareImageSrc } from '../utils/images';
+import { closingProps, introProps, shows } from '../utils/pageProps';
+import { inlineText, linkAttrs, richParagraphs } from '../utils/richText';
 
-// Grouped year -> month -> bullet items, newest first. `month: null` is
-// for milestones tied to a year/target rather than a specific month.
-const milestones = [
-  {
-    year: '2026',
-    months: [
-      { month: 'September', items: ['USDA Conditional License issued for CPerf LLV* (BE-101).'] },
-      { month: 'August', items: ["BiomEdit acquires Folium Science's technology platform and pipeline."] },
-      { month: 'April', items: ["Two foundational US patents granted, protecting CPerf LLV* (BE-101)'s core delivery mechanism and nanobody sequences."] },
-    ],
-  },
-  {
-    year: '2025',
-    months: [
-      { month: 'October', items: ['Bezos Earth Fund grant received (~$2M) for the Rumen Digital Twin.'] },
-      { month: 'July', items: ['Series B closed, raising $18.4M.'] },
-    ],
-  },
-  {
-    year: '2024',
-    months: [
-      { month: 'May', items: ['Diamond Animal Health chosen as process development and manufacturing partner for CPerf LLV* (BE-101).'] },
-      { month: 'February', items: ['BiomEdit secures USDA conditional licensure pathway for CPerf LLV* (BE-101).'] },
-    ],
-  },
-  {
-    year: '2023',
-    months: [
-      { month: 'November', items: ['$4.5M grant awarded by the Bill & Melinda Gates Foundation for cattle methane reduction.'] },
-      { month: 'August', items: ['Research collaboration announced with the Indiana Biosciences Research Institute (IBRI).'] },
-      { month: 'February', items: ['Chairman and Board of Directors appointed.'] },
-      { month: 'January', items: ['$37M Series A financing closed.'] },
-    ],
-  },
-  {
-    year: '2022',
-    months: [
-      { month: 'December', items: ['S&P Global Animal Health names BiomEdit Best Start-Up in Animal Health.'] },
-      { month: 'April', items: ['BiomEdit established as an independent company in Fishers, Indiana.'] },
-    ],
-  },
-];
+// Copy, images and lists come from the CMS (Pages → About), stored in
+// src/content/about/page.yaml; see src/cms/about.ts for what's editable.
+const page = (await getEntry('about', 'page'))!.data;
+const { seo, mission, vision, values, milestones, closing } = page;
+
+const VALUE_COLORS = ['teal', 'navy', 'orange', 'green'];
+
+// Milestones are stored as a flat list. Sort newest first (a milestone
+// with no month leads its year), then group by year and month.
+const monthRank = (m?: string | null) => (m ? MONTHS.indexOf(m) : 12);
+const sorted = milestones.items
+  .map((item, i) => ({ ...item, i }))
+  .sort((a, b) => Number(b.year) - Number(a.year) || monthRank(b.month) - monthRank(a.month) || a.i - b.i);
+const milestoneYears: { year: string; months: { month: string | null; items: string[] }[] }[] = [];
+for (const item of sorted) {
+  let year = milestoneYears.at(-1);
+  if (year?.year !== item.year) milestoneYears.push((year = { year: item.year, months: [] }));
+  let month = year.months.at(-1);
+  if (!month || month.month !== (item.month || null)) year.months.push((month = { month: item.month || null, items: [] }));
+  month.items.push(item.text);
+}
 ---
-<FieldNotesLayout title="About BiomEdit" description="BiomEdit is an animal health biotech company engineering Programmable Veterinary Biologics™ for infectious disease, chronic disease, and sustainability." active="about">
-  <IntroLead
-    eyebrow="BiomEdit / About"
-    heading="About BiomEdit"
-    paragraphs={[
-      "BiomEdit is an animal health biotechnology company developing Programmable Veterinary Biologics<sup>&trade;</sup>&mdash;beneficial bacteria engineered to perform specific biological functions in livestock and pets. Our platform also utilizes technology that selectively targets specific bacterial populations within the microbiome. We are applying these complementary approaches across infectious disease, chronic disease, and sustainability challenges.",
-    ]}
-    variant="dark"
-  />
+<FieldNotesLayout title={seo.title} description={seo.description || undefined} image={await shareImageSrc(seo.image)} active="about">
+  <IntroLead {...introProps(page.intro)} variant="dark" />
 
   <section class="mission section-divider">
     <div class="mission-grid">
       <div class="mission-text">
-        <p class="overline">Mission</p>
-        <h2 class="mission-heading">We engineer living biologics to prevent disease, treat conditions, and improve animal health.</h2>
-        <p class="statement-support">Programmable Veterinary Biologics offer a new approach to animal health: engineering beneficial bacteria to deliver specific biological functions and selectively targeting bacteria already present in the microbiome. Both approaches are designed to address specific disease mechanisms while fitting within established animal health and production practices.</p>
+        {mission.eyebrow && <p class="overline" set:html={inlineText(mission.eyebrow)} />}
+        <h2 class="mission-heading" set:html={inlineText(mission.heading)} />
+        {richParagraphs(mission.body).map((p) => <p class="statement-support" set:html={p} />)}
       </div>
       <div class="mission-image">
-        <img src="/images/about-mission-scientist-crop.jpg" alt="BiomEdit scientist working in a biosafety cabinet" />
+        <img src={await resizedSrc(mission.photoOne.image)} alt={mission.photoOne.imageAlt} />
       </div>
       <div class="mission-image">
-        <img src="/images/woman-with-pig.jpg" alt="Farmer caring for livestock" />
+        <img src={await resizedSrc(mission.photoTwo.image)} alt={mission.photoTwo.imageAlt} />
       </div>
     </div>
   </section>
@@ -99,30 +54,32 @@ const milestones = [
   <section class="vision-values section-divider">
     <div class="vision-values-grid">
       <div class="vision-col">
-        <p class="overline">Vision</p>
-        <h2 class="vision-heading">Transform animal health by creating programmable biologic solutions that advance care and well-being.</h2>
+        {vision.eyebrow && <p class="overline" set:html={inlineText(vision.eyebrow)} />}
+        <h2 class="vision-heading" set:html={inlineText(vision.heading)} />
       </div>
       <div class="values-col">
-        <p class="overline">Values</p>
-        <p class="values-intro">Our values are not aspirational. They describe how we work together every day.</p>
+        {values.eyebrow && <p class="overline" set:html={inlineText(values.eyebrow)} />}
+        {values.intro && <p class="values-intro" set:html={inlineText(values.intro)} />}
         <div class="values-grid">
-          {values.map((value) => (
-            <div class="value-card" style={`--value-color:var(--color-${value.color});`}>
-              <h3>{value.name}</h3>
-              <p set:html={value.description} />
+          {values.items.map((value, i) => (
+            <div class="value-card" style={`--value-color:var(--color-${VALUE_COLORS[i % VALUE_COLORS.length]});`}>
+              <h3 set:html={inlineText(value.name)} />
+              <p set:html={inlineText(value.description)} />
             </div>
           ))}
         </div>
-        <div class="values-cta"><CTALink href="/team">Meet our team</CTALink></div>
+        {shows(values.button) && (
+          <div class="values-cta"><CTALink href={values.button.link} {...linkAttrs(values.button.link)}>{values.button.label}</CTALink></div>
+        )}
       </div>
     </div>
   </section>
 
   <section class="timeline section-divider">
-    <p class="overline">Since 2022</p>
-    <h2>Milestones</h2>
+    {milestones.eyebrow && <p class="overline" set:html={inlineText(milestones.eyebrow)} />}
+    <h2 set:html={inlineText(milestones.heading)} />
     <div class="milestones">
-      {milestones.map((yearGroup) => (
+      {milestoneYears.map((yearGroup) => (
         <div class="milestone-year-group">
           <div class="milestone-year">{yearGroup.year}</div>
           <div class="milestone-months">
@@ -130,7 +87,7 @@ const milestones = [
               <div class="milestone-month-group">
                 {m.month && <p class="milestone-month">{m.month}</p>}
                 <ul class="milestone-list">
-                  {m.items.map((text) => <li>{text}</li>)}
+                  {m.items.map((text) => <li set:html={inlineText(text)} />)}
                 </ul>
               </div>
             ))}
@@ -141,11 +98,7 @@ const milestones = [
   </section>
 
   <ModuleBlueText
-    heading="Discover more"
-    paragraphs={['Join the conversation on LinkedIn.']}
-    ctaLabel="View now"
-    ctaHref="https://www.linkedin.com/company/biomeditinc"
-    ctaTarget="_blank"
+    {...closingProps(closing)}
     ctaStyle="button"
     image="/images/jonakoh-_-NPDRGf0w1lw-unsplash.jpg"
     zoom={1.05}

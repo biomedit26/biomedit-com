@@ -1,0 +1,16 @@
+seo:
+  title: Board of Directors
+  description: BiomEdit's board brings decades of experience in animal health, life sciences, investment, and executive leadership to guide our platform.
+intro:
+  eyebrow: BiomEdit / Board of Directors
+  heading: Experienced leadership guiding a new category
+  body: |
+    BiomEdit’s board brings together decades of experience in animal health, life sciences, investment, and executive leadership. Their guidance helps translate our Programmable Veterinary Biologics™ platform into meaningful impact for animals, producers, and veterinarians.
+closing:
+  heading: Interested in what’s next for BiomEdit?
+  button:
+    label: Explore our pipeline
+    link: /pipeline
+  secondButton:
+    label: Partner with us
+    link: /contact-us

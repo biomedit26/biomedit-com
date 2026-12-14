@@ -18,7 +18,10 @@ export function responsiveProps(image: ImageMetadata, sizes: string, targetWidth
 
 /** A resized image as a plain URL, for components that take `src` as a string. */
 export async function resizedSrc(image: ImageMetadata, maxWidth = 1200) {
-  return (await getImage({ src: image, width: Math.min(maxWidth, image.width) })).src;
+  // PNGs here are illustrations and diagrams with fine lines and type:
+  // keep their quality higher than a photo needs.
+  const quality = image.format === 'png' ? 92 : undefined;
+  return (await getImage({ src: image, width: Math.min(maxWidth, image.width), quality })).src;
 }
 
 /** A page's share image (og:image) as a URL: 1200px JPEG, which every link-preview service reads. */

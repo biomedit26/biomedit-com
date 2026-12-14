@@ -1,0 +1,6 @@
+title: "Designing host-associated microbiomes using the consumer/resource model"
+journal: "mSystems"
+date: 2025-01-21
+description: "This paper introduces a generative model based on the consumer/resource framework for simulating and designing host-associated microbiomes, tested using rumen, chicken cecum, and human gut microbiome data. The model can predict which host phenotypes most constrain microbiome composition and generate microbial communities matching a desired host phenotype."
+link: https://doi.org/10.1128/msystems.01068-24
+image: ../../assets/publications/msystems-01068-24/image.jpg
