@@ -57,7 +57,10 @@ export async function getWaiting(): Promise<Waiting> {
     .filter((c: any) => (c.parents ?? []).length === 1)
     .map((c: any) => ({
       message: String(c.commit.message).split('\n')[0],
-      author: c.commit.author?.name ?? 'Unknown',
+      // Keystatic Cloud commits as its bot and credits the editor in a
+      // Co-authored-by trailer; show the editor.
+      author:
+        String(c.commit.message).match(/^Co-authored-by:\s*([^<\n]+?)\s*</im)?.[1] ?? c.commit.author?.name ?? 'Unknown',
       date: new Date(c.commit.author?.date ?? c.commit.committer?.date),
     }));
   const lastSave = edits.length ? new Date(Math.max(...edits.map((e: any) => e.date.getTime()))) : null;

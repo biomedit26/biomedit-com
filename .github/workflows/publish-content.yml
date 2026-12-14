@@ -106,7 +106,9 @@ jobs:
           {
             echo "Publish content (${{ steps.check.outputs.edits }} edits)"
             echo
-            git log --no-merges --format='- %s (%an)' "origin/main..origin/$CONTENT_BRANCH"
+            # Keystatic commits as its bot; the editor is in the Co-authored-by trailer.
+            git log --no-merges --format='%s%x09%(trailers:key=Co-authored-by,valueonly,separator=%x2C )%x09%an' "origin/main..origin/$CONTENT_BRANCH" \
+              | awk -F'\t' '{ who = ($2 != "") ? $2 : $3; gsub(/ <[^>]*>/, "", who); print "- " $1 " (" who ")" }'
           } > "$RUNNER_TEMP/msg"
           git merge --no-ff -F "$RUNNER_TEMP/msg" "origin/$CONTENT_BRANCH"
 
