@@ -33,30 +33,57 @@ Cost: one production deploy (15 Netlify credits) per editing session, not per sa
 Priorities from the client: News, top-level pages, team members, pipeline.
 
 ### 1. News: move onto the publishing flow
-- [ ] Confirm Keystatic saves to `content` and the preview link works
-- [ ] Check every existing post renders (listing, filters, article pages, images, video embeds)
-- [ ] Document: drafts, categories, images, "Publish now"
+- [x] Confirm Keystatic saves to `content` and the preview link works
+- [x] Check every existing post renders (listing, filters, article pages, images, video embeds)
+- [x] Document: drafts, categories, images, "Publish now"
 
 ### 2. People: leadership, team, board
 - [x] Leadership: collection, one file per person (`src/content/leadership/`), replaces `src/data/leaders.ts`. Fields: name, job title, headshot + alt, LinkedIn (optional), bio (formatted text), display order. Slug set at creation and not changed when the name changes.
 - [x] Team members: one list (Keystatic array, drag to reorder) replacing the array in `src/pages/team.astro`. Fields: name with credentials, job title, group (dropdown), headshot + alt, LinkedIn (optional).
 - [x] Board: same pattern, replacing the array in `src/pages/board-of-directors.astro`. Fields: name, role and background line, headshot + alt, LinkedIn (optional).
 - [x] Headshot guidance in field descriptions (recommended size, crop); images resized at build so large uploads don't slow pages.
-- [ ] After the first deploy to `content`: in the admin, reorder two team members and replace one headshot, save, and confirm the commit only touches `members.yaml` and that one photo.
+- [ ] Admin save test, to run together with the phase 3 tests: reorder two team members and replace one headshot, save, and confirm the commit only touches `members.yaml` and that one photo.
 
 How it's built (carry these into later phases):
 - Files: `src/content/leadership/<slug>.md` (bio is the body), `src/content/team/members.yaml`, `src/content/board/members.yaml`. Schemas in `keystatic.config.tsx` and `src/content/config.ts` mirror each other.
 - Headshots live in `src/assets/people/` (not `public/`) and render through `astro:assets`, which resizes them to WebP at build (640px, plus 1280px for high-density phones; see `src/utils/headshot.ts`). The Netlify adapter's Image CDN is switched off so this happens at build, not on request.
 - In the two lists, each person's name is a name + "photo file name" pair. Keystatic files the photo under that name, so reordering the list never moves or re-uploads images.
 - The team "Group" dropdown is one list in `src/data/teamGroups.ts`; adding a group is a one-line code change.
-- Editors type ™ and ® as plain characters; `src/utils/rehypeTrademarkSup.mjs` wraps them in `<sup>` to match hand-written copy. Scoped to leadership bios for now: widen its `include` list as phase 3 brings more CMS text in.
+- Editors type ™ as a plain character; the site wraps it in `<sup>` to match hand-written copy (`src/utils/rehypeTrademarkSup.mjs` for leadership bios, `src/utils/richText.ts` for page content). ® is left as typed, as it is across the site. Scoped to leadership bios for now: widen its `include` list as phase 3 brings more CMS text in.
 - Keystatic can't lock a slug. The leadership "Profile web address" field carries a don't-change warning; changing it would move the page with no redirect.
 
 ### 3. Top-level pages
-- [ ] Foundation: a shared section field set (eyebrow, heading, body, image + alt, button label + link) with character limits that match the design, plus page-specific fields (stats, pull quotes, card lists) where a section needs them. Sections can't be added or removed.
-- [ ] Pattern page first (Home), end to end, then review before rolling out.
-- [ ] Remaining pages, one at a time: copy and images moved in, checked against the current page. Confirm the final list of 9 current + 3 future pages in the joint pass.
-- [ ] Page metadata (title, description, share image) per page and per leadership profile.
+- [x] Foundation: a shared section field set (eyebrow, heading, body, image + alt, button label + link) with character limits that match the design, plus page-specific fields (stats, pull quotes, card lists) where a section needs them. Sections can't be added or removed.
+- [ ] Pattern page first (Home), end to end, then review before rolling out. Built and deployed; awaiting review in the admin. The split between editable and left-in-code (below) is approved.
+- [ ] Admin save test on Home (with the phase 2 test): edit a heading, a formatted body and one image, save, and confirm the commit only touches `src/content/home/page.yaml` and that image.
+- [ ] Remaining pages, one at a time: copy and images moved in, checked against the current page. Nine remain after Home, in nav order:
+  - [ ] About (`about.astro`; includes the values and milestones lists)
+  - [ ] Our Team (`team.astro`; people lists done in phase 2, intro and closing band remain)
+  - [ ] Board of Directors (`board-of-directors.astro`; list done in phase 2, intro and closing band remain)
+  - [ ] Our Platform (`science.astro`; includes focus areas and lifecycle stages)
+  - [ ] Publications and Patents (`publications.astro`; includes the publications and patents lists)
+  - [ ] Products (`products.astro`; includes the flock facts list)
+  - [ ] Investors & Partners (`investors-partners.astro`; includes the partner logo groups, awards and grants, and feeds Home's logo grid)
+  - [ ] Careers (`careers.astro`; includes the values list)
+  - [ ] Contact us (`contact-us.astro`; copy around the form, not the form itself)
+
+  Not in this phase: Pipeline (phase 4, page copy included), News (phase 1), FAQ and legal pages (phase 5). The 3 future pages aren't defined yet, so they're out of scope until they are; each would follow the same pattern.
+- [ ] Page metadata (title, description, share image) per page and per leadership profile. Done for Home; the same `seo` field group goes on each page as it moves in.
+
+How it's built (the pattern every remaining page follows):
+- CMS side: `src/cms/fields.ts` holds the shared parts (`section()`, `richText()`, `button()`, `imageWithAlt()`, `seo()`, `text()` with a character limit). Each page is one file, `src/cms/<page>.ts`, exporting a singleton that `keystatic.config.tsx` lists under Pages.
+- Content side: one YAML file per page, `src/content/<page>/page.yaml`, with a matching schema in `src/content/config.ts` built from `src/content/pageSchema.ts`.
+- Rendering stays in the existing page and module components. `src/utils/richText.ts` turns CMS text into what they already accept: `richParagraphs()` gives one HTML string per paragraph (the modules' `paragraphs` shape), `inlineText()` handles plain fields. Both raise ™ and open off-site links in a new tab.
+- Images are stored in `src/assets/pages/<page>/` and resized at build (`src/utils/images.ts`).
+- Blank means hidden: a button with a blank label or link, a blank eyebrow or a blank highlight line is left out of the page.
+- Character limits are the current copy length plus roughly a third to a half, rounded. Adjust per field in `src/cms/<page>.ts` if a limit proves too tight or too loose.
+
+Left in code on Home, on purpose:
+- Pipeline rows under the lead program: they come from the Pipeline content model in phase 4.
+- Partner logo grid: belongs with the Investors & Partners page and moves when it does.
+- Icons, section order, background artwork, and the news list (always the three most recent posts).
+
+Decided: one set of stats for the site. They're edited under Home → Team and experience, and the Team page reads the same four.
 
 ### 4. Pipeline (built on Rev 1)
 - [ ] Stages: 6 fixed columns, label + name editable.

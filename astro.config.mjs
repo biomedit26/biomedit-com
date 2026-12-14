@@ -64,7 +64,7 @@ export default defineConfig({
     // than needing target="_blank" hand-added to each markdown link.
     rehypePlugins: [
       [rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }],
-      // ™/® typed in the CMS get the same <sup> treatment as the rest of
+      // ™ typed in the CMS gets the same <sup> treatment as the rest of
       // the site. Leadership bios only, for now.
       [rehypeTrademarkSup, { include: ['/src/content/leadership/'] }],
     ],

@@ -1,9 +1,9 @@
-// Editors type ™ and ® as plain characters in the CMS. The site's
-// hand-written copy sets those marks as <sup>™</sup> (see the `sup` rule
-// in src/styles/global.css), so this wraps them the same way when CMS
-// markdown is rendered. Limited to the folders named in `include` so
+// Editors type ™ as a plain character in the CMS. The site's hand-written
+// copy sets it as <sup>™</sup> (see the `sup` rule in src/styles/global.css),
+// so this wraps it the same way when CMS markdown is rendered. ® is left
+// as typed, as it is across the site. Limited to the folders named in `include` so
 // existing News posts render exactly as before.
-const MARKS = /([™®])/;
+const MARKS = /(™)/;
 
 function wrapMarks(node, insideSup) {
   if (!node.children) return;

@@ -31,8 +31,16 @@ import Button from '../components/Button.astro';
 // since the bundled file no longer sits at the same relative path from
 // public/ that the source file does.
 import heroSvg from '../assets/flowing-e-graphic-recolored.svg?raw';
+import { getEntry } from 'astro:content';
+import { shareImageSrc } from '../utils/images';
+import { inlineText, linkAttrs } from '../utils/richText';
+
+// Copy, button and search/sharing details come from the CMS (Pages →
+// Home), stored in src/content/home/page.yaml. The rest of the page is in
+// FieldNotesHomeBody.astro, which reads the same entry.
+const { seo, hero } = (await getEntry('home', 'page'))!.data;
 ---
-<FieldNotesLayout title="Programmable Veterinary Biologics" description="BiomEdit engineers Programmable Veterinary Biologics™ — beneficial bacteria designed to address infectious disease, chronic disease, and sustainability in animal health." active="home">
+<FieldNotesLayout title={seo.title} description={seo.description || undefined} image={await shareImageSrc(seo.image)} active="home">
   <section class="hero">
     <FullBleedBand
       background="var(--cool-800)"
@@ -42,13 +50,15 @@ import heroSvg from '../assets/flowing-e-graphic-recolored.svg?raw';
       imageOpacity={0.204}
     >
       <div class="hero-inner">
-        <p class="eyebrow">Programmable Veterinary Biologics<sup>&trade;</sup></p>
-        <h1>Engineering a new chapter in animal health</h1>
-        <p class="lead">BiomEdit engineers bacteria to deliver precise, targeted biologic activity. Our Programmable Veterinary Biologics platform aims to prevent and treat disease across animal species.</p>
-        <Button color="amber" variant="filled" href="/pipeline">
-          Explore our pipeline
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </Button>
+        {hero.eyebrow && <p class="eyebrow" set:html={inlineText(hero.eyebrow)} />}
+        <h1 set:html={inlineText(hero.heading)} />
+        {hero.body && <p class="lead" set:html={inlineText(hero.body)} />}
+        {hero.button.label && hero.button.link && (
+          <Button color="amber" variant="filled" href={hero.button.link} {...linkAttrs(hero.button.link)}>
+            {hero.button.label}
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </Button>
+        )}
       </div>
     </FullBleedBand>
   </section>

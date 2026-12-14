@@ -8,12 +8,9 @@ import { getCollection, getEntry } from 'astro:content';
 import { teamGroupLabel } from '../data/teamGroups';
 import { headshotProps, HEADSHOT_SIZES } from '../utils/headshot';
 
-const teamStats = [
-  { value: '20', label: 'Doctoral degrees' },
-  { value: '10', label: 'Patents' },
-  { value: '450+', label: 'Peer-reviewed publications' },
-  { value: '200+', label: 'Years of combined leadership experience' },
-];
+// One set of stats for the whole site, so the two pages can't drift:
+// edited in the CMS under Pages → Home → Team and experience → Stats.
+const teamStats = (await getEntry('home', 'page'))!.data.team.stats;
 
 // Both lists are edited in the CMS (keystatic.config.tsx → People).
 // Leadership: one file per person in src/content/leadership, sorted by

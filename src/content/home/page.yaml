@@ -1,0 +1,104 @@
+seo:
+  title: Programmable Veterinary Biologics
+  description: BiomEdit engineers Programmable Veterinary Biologics™ — beneficial bacteria designed to address infectious disease, chronic disease, and sustainability in animal health.
+hero:
+  eyebrow: Programmable Veterinary Biologics™
+  heading: Engineering a new chapter in animal health
+  body: BiomEdit engineers bacteria to deliver precise, targeted biologic activity. Our Programmable Veterinary Biologics platform aims to prevent and treat disease across animal species.
+  button:
+    label: Explore our pipeline
+    link: /pipeline
+whoWeAre:
+  heading: Who we are
+  body: |
+    At BiomEdit, we develop engineered microbial biologics to improve animal health. Located inside the laboratory facilities of the [Indiana Biosciences Research Institute](https://www.indianabiosciences.org/), our experienced team works together to advance our [Programmable Veterinary Biologics platform](/science). From scientists and researchers to product developers and regulatory experts, we are building a new category in animal health.
+
+    **Our goal:** better outcomes for animals, producers, and veterinarians through practical solutions.
+  image: ../../assets/pages/home/whoWeAre/image.jpg
+  imageAlt: BiomEdit scientists in lab coats and safety glasses working at lab equipment
+  button:
+    label: Discover our science
+    link: /science
+whatWeDo:
+  heading: What we do
+  body: |
+    Our [Programmable Veterinary Biologics platform](/science) combines microbial discovery, strain engineering, computational biology, and product development. We engineer beneficial bacteria to perform targeted biological functions. We can also selectively target bacteria directly from the microbiome. Each precise scientific technique provides a broader set of tools to address important animal health and production challenges for producers and veterinarians.
+
+    **The result**: products designed to fit into existing care and management practices for five species.
+  cardOne:
+    heading: Strain Engineering
+    body: |
+      [CPerf LLV\* (formerly known as BE-101)](/products), is our lead product from our platform, developed for the prevention of necrotic enteritis in poultry. It establishes a regulatory and development path that can be applied to additional products.
+
+      BiomElix® One (BEX1) is a second proof point, acquired through Folium Science and approved for use in Brazil as an ingredient for use in feed additives. We are working on the feed additive registration to improve growth performance in chickens. BEX1 works in the presence of Salmonella.
+  cardTwo:
+    heading: Computational Biology
+    body: |
+      We use sequencing, computational biology, and AI/ML to characterize microbial communities, identify candidate strains, design payloads, and inform product design and development.
+  cardThree:
+    heading: Proprietary Microbial Strain Library
+    body: |
+      Our microbial strain library spans a wide range of species, giving us a broad starting point for identifying and engineering strains suited to specific species, targets, and applications.
+  button:
+    label: Learn more
+    link: /science
+pipeline:
+  heading: Pipeline
+  subheading: From discovery to commercial launch.
+  leadProgram:
+    eyebrow: Lead Program — Infectious Disease
+    heading: CPerf LLV*
+    body: |
+      Our lead Programmable Veterinary Biologic, developed to prevent necrotic enteritis in poultry through targeted delivery of nanobodies against *C. perfringens* toxins.
+    highlight: Conditional USDA licensure received. Commercial launch Q4 2026.
+    image: ../../assets/pages/home/pipeline/leadProgram/image.jpg
+    imageAlt: Pastured poultry raised without systemic antibiotics
+    button:
+      label: Learn more
+      link: /pipeline
+  button:
+    label: View all programs
+    link: /pipeline
+quote:
+  text: '"We believe programmable biologics will become an important therapeutic modality across species. Our job is to turn that potential into products that work in the real world."'
+  attribution: Aaron Schacht, CEO, BiomEdit
+  photoOne:
+    image: ../../assets/pages/home/quote/photoOne/image.jpg
+    imageAlt: Veterinarian using a stethoscope to examine a cat
+  photoTwo:
+    image: ../../assets/pages/home/quote/photoTwo/image.jpg
+    imageAlt: Close-up of a cow's eye
+partners:
+  heading: Backed by leaders in agtech, life sciences, and animal health.
+  body: |
+    We work with investors, research organizations, funding agencies, and commercial partners to advance our Programmable Veterinary Biologics programs from discovery through commercialization.
+  button:
+    label: Partner with us
+    link: /investors-partners
+team:
+  heading: Our experience behind the science.
+  body: |
+    At BiomEdit, our team combines expertise in microbiology, computational biology, strain engineering, product development, regulatory affairs, and commercialization. Many have worked together for years, delivering results across human and animal health, multiple organizations, products, and species.
+  stats:
+    - value: '20'
+      label: Doctoral degrees
+    - value: '10'
+      label: Patents
+    - value: 450+
+      label: Peer-reviewed publications
+    - value: 200+
+      label: Years of combined leadership experience
+  button:
+    label: Meet our team
+    link: /team
+news:
+  heading: Latest from BiomEdit.
+  button:
+    label: View all news
+    link: /news
+closing:
+  heading: Interested in working with BiomEdit?
+  button:
+    label: Connect with us
+    link: /contact-us
+trademarkNote: All third-party trademarks, service marks, trade names, trade dress, product names, and logos appearing on this page—including Anterra Capital, Viking Global Investors, Betagro Ventures, Elevate Ventures, Nutreco, AgriZeroNZ, Bill & Melinda Gates Foundation, Elanco, USDA, NIH, Ginkgo Bioworks, Ferment, TechPoint, and S&P Global—are the property of their respective owners. Their display on this site does not imply endorsement, sponsorship, or affiliation except as formally contracted.
