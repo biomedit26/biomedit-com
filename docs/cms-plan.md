@@ -38,10 +38,19 @@ Priorities from the client: News, top-level pages, team members, pipeline.
 - [ ] Document: drafts, categories, images, "Publish now"
 
 ### 2. People: leadership, team, board
-- [ ] Leadership: collection, one file per person (`src/content/leadership/`), replaces `src/data/leaders.ts`. Fields: name, job title, headshot + alt, LinkedIn (optional), bio (formatted text), display order. Slug set at creation and not changed when the name changes.
-- [ ] Team members: one list (Keystatic array, drag to reorder) replacing the array in `src/pages/team.astro`. Fields: name with credentials, job title, group (dropdown), headshot + alt, LinkedIn (optional).
-- [ ] Board: same pattern, replacing the array in `src/pages/board-of-directors.astro`. Fields: name, role and background line, headshot + alt, LinkedIn (optional).
-- [ ] Headshot guidance in field descriptions (recommended size, crop); images resized at build so large uploads don't slow pages.
+- [x] Leadership: collection, one file per person (`src/content/leadership/`), replaces `src/data/leaders.ts`. Fields: name, job title, headshot + alt, LinkedIn (optional), bio (formatted text), display order. Slug set at creation and not changed when the name changes.
+- [x] Team members: one list (Keystatic array, drag to reorder) replacing the array in `src/pages/team.astro`. Fields: name with credentials, job title, group (dropdown), headshot + alt, LinkedIn (optional).
+- [x] Board: same pattern, replacing the array in `src/pages/board-of-directors.astro`. Fields: name, role and background line, headshot + alt, LinkedIn (optional).
+- [x] Headshot guidance in field descriptions (recommended size, crop); images resized at build so large uploads don't slow pages.
+- [ ] After the first deploy to `content`: in the admin, reorder two team members and replace one headshot, save, and confirm the commit only touches `members.yaml` and that one photo.
+
+How it's built (carry these into later phases):
+- Files: `src/content/leadership/<slug>.md` (bio is the body), `src/content/team/members.yaml`, `src/content/board/members.yaml`. Schemas in `keystatic.config.tsx` and `src/content/config.ts` mirror each other.
+- Headshots live in `src/assets/people/` (not `public/`) and render through `astro:assets`, which resizes them to WebP at build (640px, plus 1280px for high-density phones; see `src/utils/headshot.ts`). The Netlify adapter's Image CDN is switched off so this happens at build, not on request.
+- In the two lists, each person's name is a name + "photo file name" pair. Keystatic files the photo under that name, so reordering the list never moves or re-uploads images.
+- The team "Group" dropdown is one list in `src/data/teamGroups.ts`; adding a group is a one-line code change.
+- Editors type ™ and ® as plain characters; `src/utils/rehypeTrademarkSup.mjs` wraps them in `<sup>` to match hand-written copy. Scoped to leadership bios for now: widen its `include` list as phase 3 brings more CMS text in.
+- Keystatic can't lock a slug. The leadership "Profile web address" field carries a don't-change warning; changing it would move the page with no redirect.
 
 ### 3. Top-level pages
 - [ ] Foundation: a shared section field set (eyebrow, heading, body, image + alt, button label + link) with character limits that match the design, plus page-specific fields (stats, pull quotes, card lists) where a section needs them. Sections can't be added or removed.

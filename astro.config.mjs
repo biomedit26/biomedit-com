@@ -4,6 +4,7 @@ import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
 import netlify from '@astrojs/netlify';
 import rehypeExternalLinks from 'rehype-external-links';
+import { rehypeTrademarkSup } from './src/utils/rehypeTrademarkSup.mjs';
 
 // Internal/reference pages that exist for dev use, not for search — kept
 // out of the sitemap so they don't get indexed alongside real site content.
@@ -52,7 +53,10 @@ export default defineConfig({
     '/biomedit-acquires-folium-science-technology-and-pipeline-assets-to-expand-programmable-veterinary-biologics-capabilities': '/news/biomedit-acquires-folium-science-technology-and-pipeline-assets-to-expand-programmable-veterinary-biologics-capabilities/',
   },
   output: 'hybrid',
-  adapter: netlify(),
+  // imageCDN off: headshots (and any other astro:assets image) are resized
+  // once at build time and served as plain static files, rather than
+  // through Netlify's on-demand Image CDN.
+  adapter: netlify({ imageCDN: false }),
   markdown: {
     // Every link in news article bodies (Content collections, e.g.
     // src/content/news/*.md) that points off-site opens in a new tab —
@@ -60,6 +64,9 @@ export default defineConfig({
     // than needing target="_blank" hand-added to each markdown link.
     rehypePlugins: [
       [rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }],
+      // ™/® typed in the CMS get the same <sup> treatment as the rest of
+      // the site. Leadership bios only, for now.
+      [rehypeTrademarkSup, { include: ['/src/content/leadership/'] }],
     ],
   },
   integrations: [

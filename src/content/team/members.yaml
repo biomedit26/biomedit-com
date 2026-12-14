@@ -1,0 +1,201 @@
+members:
+  - name:
+      name: Aaron Cruz
+      slug: aaron-cruz
+    jobTitle: Quality Manager
+    group: regulatory
+    headshot: ../../assets/people/team/members/aaron-cruz/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/aaronjcruz/
+  - name:
+      name: Amy McMillan, PhD
+      slug: amy-mcmillan
+    jobTitle: Senior Director, Technical Development
+    group: product-development
+    headshot: ../../assets/people/team/members/amy-mcmillan/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/amy-mcmillan-93477b144/
+  - name:
+      name: Ashley Hall, PhD
+      slug: ashley-hall
+    jobTitle: Research Scientist
+    group: computational-sciences
+    headshot: ../../assets/people/team/members/ashley-hall/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/ashley-hall-wisc/
+  - name:
+      name: Bela Haifa Khairunisa, PhD
+      slug: bela-khairunisa
+    jobTitle: Research Scientist
+    group: research
+    headshot: ../../assets/people/team/members/bela-khairunisa/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/bela-haifa-khairunisa-397781a7/
+  - name:
+      name: Brittany Weese
+      slug: brittany-weese
+    jobTitle: Operations Manager
+    group: operations
+    headshot: ../../assets/people/team/members/brittany-weese/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/brittany-weese/
+  - name:
+      name: Casey Hooker, PhD
+      slug: casey-hooker
+    jobTitle: Research Scientist
+    group: research
+    headshot: ../../assets/people/team/members/casey-hooker/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/casey-hooker-phd-218918219/
+  - name:
+      name: Desmond Adeniyi
+      slug: desmond-adeniyi
+    jobTitle: Senior Scientist, Technical Development
+    group: product-development
+    headshot: ../../assets/people/team/members/desmond-adeniyi/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/desmond-adeniyi-75382660/
+  - name:
+      name: Dharanesh Gangaiah, BVSc, MVSc, PhD
+      slug: dharanesh-gangaiah
+    jobTitle: Executive Director, Head of Synthetic Biology and Bioprocess
+    group: research
+    headshot: ../../assets/people/team/members/dharanesh-gangaiah/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/dharanesh-gangaiah-a00328125/
+  - name:
+      name: Dwi Susanti, PhD
+      slug: dwi-susanti
+    jobTitle: Senior Director, Head of Microbial Discovery and Methane Emissions Research
+    group: research
+    headshot: ../../assets/people/team/members/dwi-susanti/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/dwi-susanti/
+  - name:
+      name: Germán Plata, PhD
+      slug: german-plata
+    jobTitle: Senior Director, Computational Sciences
+    group: computational-sciences
+    headshot: ../../assets/people/team/members/german-plata/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/german-plata-498a2835/
+  - name:
+      name: Isabel Danicich
+      slug: isabel-danicich
+    jobTitle: Research Associate
+    group: research
+    headshot: ../../assets/people/team/members/isabel-danicich/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/isabel-danicich/
+  - name:
+      name: Jacob Shields, PhD
+      slug: jacob-shields
+    jobTitle: Director & Lead Scientist, AI Research
+    group: computational-sciences
+    headshot: ../../assets/people/team/members/jacob-shields/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/statshields/
+  - name:
+      name: John Brabham
+      slug: john-brabham
+    jobTitle: Senior Sales Director, Southeast Region, US
+    group: commercial
+    headshot: ../../assets/people/team/members/john-brabham/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/john-brabham/
+  - name:
+      name: Krishnakumar Vasudevan, PhD
+      slug: krishnakumar-vasudevan
+    jobTitle: Director & Lead Scientist, Strain Engineering
+    group: research
+    headshot: ../../assets/people/team/members/krishnakumar-vasudevan/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/krishna-kumar-phd/
+  - name:
+      name: Kuldeep Gupta, PhD
+      slug: kuldeep-gupta
+    jobTitle: Senior Scientist
+    group: research
+    headshot: ../../assets/people/team/members/kuldeep-gupta/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/kuldeep-gupta-5643311a/
+  - name:
+      name: Lyvia Ebner
+      slug: lyvia-ebner
+    jobTitle: Director, R&D Project Management
+    group: product-development
+    headshot: ../../assets/people/team/members/lyvia-ebner/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/lyvia-ferreira-ebner-msc-482b6748/
+  - name:
+      name: Michael Hicks
+      slug: michael-hicks
+    jobTitle: Research Scientist
+    group: research
+    headshot: ../../assets/people/team/members/michael-hicks/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/michael-hicks-7a29b9195/
+  - name:
+      name: Neydis Moreno Morales, PhD
+      slug: neydis-moreno-morales
+    jobTitle: Research Scientist
+    group: research
+    headshot: ../../assets/people/team/members/neydis-moreno-morales/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/neydis-morenomorales/
+  - name:
+      name: Niel Baxter, PhD
+      slug: niel-baxter
+    jobTitle: Director, Market Analytics
+    group: commercial
+    headshot: ../../assets/people/team/members/niel-baxter/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/niel-baxter-53318541/
+  - name:
+      name: Rhiannon Cecil, PhD
+      slug: rhiannon-cecil
+    jobTitle: Microbiologist
+    group: research
+    headshot: ../../assets/people/team/members/rhiannon-cecil/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/rhiannon-cecil-ph-d-b1962a203/
+  - name:
+      name: Roxanna Van Dorn
+      slug: roxanna-van-dorn
+    jobTitle: Director, Regulatory Affairs
+    group: regulatory
+    headshot: ../../assets/people/team/members/roxanna-van-dorn/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/roxanna-van-dorn-rac-8115081/
+  - name:
+      name: Rupesh Kumar, PhD
+      slug: rupesh-kumar
+    jobTitle: Senior Research Scientist
+    group: research
+    headshot: ../../assets/people/team/members/rupesh-kumar/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/organized-dna/
+  - name:
+      name: Ryan Blue
+      slug: ryan-blue
+    jobTitle: Automation Engineer and Lab Manager
+    group: research
+    headshot: ../../assets/people/team/members/ryan-blue/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/ryan-blue-8878397/
+  - name:
+      name: Simmi Manuja, BVSc, MVSc, MSc, PhD
+      slug: simmi-manuja
+    jobTitle: Senior Director, Clinical Development
+    group: product-development
+    headshot: ../../assets/people/team/members/simmi-manuja/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/simmi-manuja-950a5228/
+  - name:
+      name: Troy Burtchett, PhD
+      slug: troy-burtchett
+    jobTitle: Research Scientist
+    group: research
+    headshot: ../../assets/people/team/members/troy-burtchett/headshot.jpg
+    headshotAlt: ''
+    linkedin: https://www.linkedin.com/in/troyburtchett/
