@@ -126,9 +126,7 @@ jobs:
 
       - name: Push to main
         if: steps.check.outputs.go == 'true'
-        run: |
-          git push origin HEAD:main
-          # Fast-forward content so the next check starts clean. If an editor
-          # saved during the build this fails harmlessly; their edit goes out
-          # with the next publish.
-          git push origin "HEAD:refs/heads/$CONTENT_BRANCH" || echo "New edits arrived during publish; they'll go out next time."
+        # content is deliberately left where it is: moving it would make any
+        # open Keystatic tab fail its next save ("Expected branch to point
+        # to ..."). It catches up the next time code is pushed to main.
+        run: git push origin HEAD:main
