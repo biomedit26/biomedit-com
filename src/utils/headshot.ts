@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import { responsiveProps } from './images';
 
 // Headshots are resized at build into two sizes: 640px covers cards and
 // the profile page on most screens, 1280px covers high-density phones
@@ -17,10 +18,4 @@ export const HEADSHOT_SIZES = {
 };
 
 /** Props to spread onto <Image> for a headshot. */
-export function headshotProps(image: ImageMetadata, sizes: string) {
-  const widths = TARGET_WIDTHS.filter((w) => w < image.width);
-  if (widths.length < TARGET_WIDTHS.length) widths.push(image.width);
-  // A small original has only one size to offer, so there's nothing to choose from.
-  if (widths.length === 1) return { src: image, width: widths[0] };
-  return { src: image, width: widths[0], widths, sizes };
-}
+export const headshotProps = (image: ImageMetadata, sizes: string) => responsiveProps(image, sizes, TARGET_WIDTHS);

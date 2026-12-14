@@ -1,7 +1,9 @@
 import { config, fields, collection, singleton } from '@keystatic/core';
 import { teamGroups } from './src/data/teamGroups';
+import { PREVIEW } from './src/cms/fields';
+import { home } from './src/cms/home';
 
-// CMS for News and People, backed by Keystatic Cloud: editors log in at
+// CMS for News, People and top-level pages, backed by Keystatic Cloud: editors log in at
 // the /keystatic route on the live site (https://biomedit.netlify.app for
 // now, until DNS cuts over to biomedit.com) and edits are committed to
 // GitHub on their behalf via the Keystatic GitHub App — no local dev
@@ -16,11 +18,6 @@ const newsCategories = [
   { label: 'In the News', value: 'in-the-news' },
   { label: 'Videos & Podcasts', value: 'videos-podcasts' },
 ];
-
-// Editors save to the `content` branch; this is its Netlify branch deploy,
-// where they can see a change before it's published (see
-// .github/workflows/publish-content.yml).
-const PREVIEW = 'https://content--biomedit.netlify.app';
 
 // --- People ---------------------------------------------------------------
 // Headshots are stored in src/assets/people (not public/) so the site can
@@ -58,6 +55,7 @@ export default config({
   cloud: { project: 'biomedit-web/biomedit-com' },
   ui: {
     navigation: {
+      Pages: ['home'],
       News: ['news'],
       People: ['leadership', 'team', 'board'],
     },
@@ -154,7 +152,7 @@ export default config({
         }),
         bio: fields.markdoc({
           label: 'Bio',
-          description: 'Shown on the person’s profile page. Leave a blank line between paragraphs. Type ™ and ® as normal characters; the site raises them automatically.',
+          description: 'Shown on the person’s profile page. Leave a blank line between paragraphs. Type ™ as a normal character; the site raises it automatically.',
           extension: 'md',
           // Paragraphs with bold, italic and links only: the profile page
           // has no design for headings, lists, images or tables.
@@ -175,6 +173,9 @@ export default config({
     }),
   },
   singletons: {
+    // Top-level pages: one file per page in src/cms, built from the
+    // shared section fields in src/cms/fields.ts.
+    home,
     team: singleton({
       label: 'Team members',
       path: 'src/content/team/members',

@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { teamGroups } from '../data/teamGroups';
+import { button, imageWithAlt, optionalText, richText, seo } from './pageSchema';
 
 // Point your Obsidian vault at src/content/notes.
 // Every markdown file you save there needs this frontmatter:
@@ -129,4 +130,46 @@ const board = defineCollection({
     }),
 });
 
-export const collections = { notes, news, leadership, team, board };
+// Top-level pages — one collection per page, each a single YAML file
+// (src/content/<page>/page.yaml) edited in the CMS. The page's sections
+// are fixed; these schemas mirror src/cms/<page>.ts. Images live in
+// src/assets/pages/<page> and are resized at build.
+const home = defineCollection({
+  type: 'data',
+  schema: ({ image }) => {
+    const card = z.object({ heading: z.string(), body: richText });
+    const photo = z.object(imageWithAlt(image));
+    return z.object({
+      seo: seo(image),
+      hero: z.object({ eyebrow: optionalText, heading: z.string(), body: optionalText, button }),
+      whoWeAre: z.object({ heading: z.string(), body: richText, ...imageWithAlt(image), button }),
+      whatWeDo: z.object({ heading: z.string(), body: richText, cardOne: card, cardTwo: card, cardThree: card, button }),
+      pipeline: z.object({
+        heading: z.string(),
+        subheading: optionalText,
+        leadProgram: z.object({
+          eyebrow: optionalText,
+          heading: z.string(),
+          body: richText,
+          highlight: optionalText,
+          ...imageWithAlt(image),
+          button,
+        }),
+        button,
+      }),
+      quote: z.object({ text: z.string(), attribution: optionalText, photoOne: photo, photoTwo: photo }),
+      partners: z.object({ heading: z.string(), body: richText, button }),
+      team: z.object({
+        heading: z.string(),
+        body: richText,
+        stats: z.array(z.object({ value: z.string(), label: z.string() })),
+        button,
+      }),
+      news: z.object({ heading: z.string(), button }),
+      closing: z.object({ heading: z.string(), button }),
+      trademarkNote: optionalText,
+    });
+  },
+});
+
+export const collections = { notes, news, leadership, team, board, home };
