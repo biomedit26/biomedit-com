@@ -6,9 +6,11 @@ import {
   contrastPairs, lineHeights, fontFamily, mobileBreakpoint, hexToRgb, px,
 } from './tokens';
 import {
-  meta, contact, changelog, foundation, sections, voiceExamples, principles,
-  logoAssets, graphicAssets, photoExamples, templates, modules,
+  meta, contact, foundation, sections, voiceExamples, principles,
+  photoExamples, templates, modules, approvedLines,
 } from './content';
+import { graphics } from './graphics';
+import { kits, kitUrl, logoFiles, type Kit } from './kits';
 
 const site = 'https://www.biomedit.com';
 const rgb = (h: string) => (hexToRgb(h) ?? []).join(', ');
@@ -67,8 +69,17 @@ export function buildMarkdown(): string {
     ...foundation.items.flatMap((i) => [`**${i.label}.** ${i.text}`, '']),
     '### Values', '', ...foundation.values.flatMap((x, n) => [`${n + 1}. **${x.name}.** ${x.text}`]), '');
 
+  out.push('## Tools', '',
+    `- Post builder: ${meta.url}#make makes a finished, on-brand social image (LinkedIn, Instagram, banners, 16:9) in the browser.`,
+    `- Brand prompt for AI tools: ${meta.promptUrl}`,
+    `- LinkedIn post prompt: ${site}/styleguide/caption-prompt.txt`,
+    `- Background graphics manifest: ${site}/graphics/manifest.json`, '');
+
+  out.push('## Download kits', '', 'Each kit is a zip with a START-HERE.txt inside.', '',
+    table(['Kit', 'What is in it', 'For'], kits.map((k) => [`[${k.name}](${site}${kitUrl(k)})`, k.summary, k.for])), '');
+
   out.push(sectionMd('logo'), '', '### Logo files', '',
-    table(['File', 'Use'], logoAssets.map((a) => [a.placeholder ? a.label : `[${a.label}](${site}${a.file})`, a.use])), '');
+    table(['File', 'Use'], logoFiles.map((a) => [`[${a.label}](${site}${a.file})`, a.use])), '');
 
   out.push(sectionMd('color'), '', '### Brand colors', '',
     table(['Color', 'Token', 'HEX', 'RGB', 'Dark-theme value', 'Role'], [
@@ -85,8 +96,12 @@ export function buildMarkdown(): string {
     `${fontFamily}. Headings ${lineHeights.heading} line-height, body ${lineHeights.body}. Mobile applies under ${mobileBreakpoint}px.`, '',
     table(['Token', 'Desktop', 'Mobile', 'Use'], typeScale.map((s) => [`\`${s.name}\``, `${s.desktop}px`, s.mobile ? `${s.mobile}px` : `${s.desktop}px`, stepRole(s.name)])), '');
 
-  out.push(sectionMd('imagery'), '', '### Flowing data graphic files', '',
-    table(['File', 'Use'], graphicAssets.map((a) => [`[${a.label}](${site}${a.file})`, a.use])), '',
+  out.push(sectionMd('imagery'), '', '### Background graphics', '',
+    `Every graphic, with its paired background color and text tone, is also listed as JSON at ${site}/graphics/manifest.json. "Dark" tone takes white text; "light" takes ${up(neutrals[neutrals.length - 1]?.resolved ?? '')} text.`, '',
+    table(['Graphic', 'Size', 'Background', 'Tone', 'Full-bleed PNG', 'SVG (transparent)'], graphics.map((g) => [
+      `${g.label}${g.format ? ` (${g.format})` : ''}`, `${g.size[0]}×${g.size[1]}`, `${g.bgHex} (${g.bgToken})`, g.tone,
+      `[PNG](${site}${g.files.fullBleed})`, `[SVG](${site}${g.files.svg})`,
+    ])), '',
     '### Photography examples', '', list(photoExamples.map((p) => `${p.label}: ${p.use}`)), '');
 
   out.push(sectionMd('components'), '', '### Snippets', '', 'See the page for copyable HTML/CSS for each component.', '');
@@ -95,61 +110,144 @@ export function buildMarkdown(): string {
     table(['Module', 'What it is', 'Rule', 'Used on'], modules.map((m) => [m.name, m.summary, m.rule, m.usedOn])), '');
 
   out.push(sectionMd('templates'), '', '### Templates', '',
-    table(['Group', 'Template', 'Size (px)', 'Use', 'File'], templates.map((t) => [t.group, t.name, t.size, t.use, `[Placeholder — ${t.name} file]`])), '');
+    table(['Group', 'Template', 'Size (px)', 'Use', 'File'], templates.map((t) => [t.group, t.name, t.size, t.use, t.group === 'Social' ? `Post builder: ${meta.url}#make` : `[Placeholder — ${t.name} file]`])), '');
 
   out.push(sectionMd('voice'), '', '### Before and after', '',
     ...voiceExamples.flatMap((e) => [`- Before: ${e.before}`, `  After: ${e.after}`]), '');
 
   out.push('## Guiding principles', '', ...principles.map((p, i) => `${i + 1}. **${p.title}.** ${p.text}`), '');
 
-  out.push('## Changelog', '', list(changelog.map((c) => `${c.date}: ${c.note}`)), '');
   return out.join('\n');
 }
+
+const voiceRules = () => `- Third person ("BiomEdit") or "we". Plain, specific, confident.
+- Sentence case for every headline and button. Never title case or all caps (caps only for small eyebrow labels).
+- No emoji. No exclamation points. No hype words ("revolutionary", "game-changing", "cutting-edge").
+- Use numbers, species, sites and stages instead of adjectives.
+- Keep ™ on "Programmable Veterinary Biologics™" and ® on "BiomElix®" and "Guided Biotics®" (first mention).
+- Product name: CPerf LLV* with the asterisk. If you use it, include this footnote: "${approvedLines.footnote}"
+- Species names in italics where the format allows: Clostridium perfringens, Salmonella.
+- Never invent or reword efficacy or regulatory claims, and no "first", "only" or other superlatives beyond these approved lines:
+  - "${approvedLines.licensureHeadline}"
+  - "${approvedLines.licensureFootnote}"
+  - "${approvedLines.efficacy}"`;
 
 export function buildPrompt(): string {
   const navy = brandColors.find((c) => c.key === 'navy')!;
   const teal = brandColors.find((c) => c.key === 'teal')!;
   const accents = brandColors.filter((c) => !['navy', 'teal'].includes(c.key));
   const steps = typeScale.filter((s) => s.name !== '--text-caption').map((s) => s.desktop).sort((a, b) => a - b).join(', ');
-  return `You are creating a digital asset for BiomEdit, an animal health biotechnology company. Follow these brand rules exactly. The full guide is at ${meta.mdUrl}; read it if you can.
+  const ai = kits.find((k) => k.id === 'ai')!;
+  return `You are helping create a social media post or other digital asset for BiomEdit, an animal health biotechnology company. Follow these brand rules exactly. The full guide is at ${meta.mdUrl}.
+
+FILES
+I have attached BiomEdit's own logo and background files (from the AI starter kit, ${site}${kitUrl(ai)}). Use only these files:
+- Logo: biomedit-logo-colour.png on light backgrounds, biomedit-logo-white.png on dark backgrounds.
+- E mark (the double-helix E from the logo): biomedit-mark-colour.png or biomedit-mark-white.png, for small spaces.
+- Backgrounds: the files ending in -fullbleed.png. Each already has its brand background color.
+If you need a file I have not attached, ask me for it. Every file is listed, with its link, at ${site}/graphics/manifest.json (backgrounds) and in the full guide (logos).
+Never redraw, retype, recolor or stretch the logo, and never draw your own version of the background graphic. If you are generating an image and cannot place my files exactly, leave a clear space for the logo and tell me where it goes; do not draw a logo.
 
 VOICE
-- Third person ("BiomEdit") or "we". Plain, specific, confident.
-- Sentence case for every headline and button. Never title case or all caps (caps only for small eyebrow labels).
-- No emoji. No exclamation points. No hype words ("revolutionary", "game-changing", "cutting-edge").
-- Use numbers, species, sites and stages instead of adjectives.
-- Keep ™ on "Programmable Veterinary Biologics™" and ® on "BiomElix®" and "Guided Biotics®" (first mention).
-- Product name: CPerf LLV* with the asterisk. If you use it, include this footnote: "*Clostridium Perfringens Alpha Toxin and NetB Antibody Fragment, Live Limosilactobacillus Vector".
-- Never invent or reword efficacy or regulatory claims. Approved licensure lines: "BiomEdit's First-of-its-Kind Engineered Bacterial Biologic for Poultry Receives Conditional Licensure from USDA" and "USDA has issued a conditional license for the product CPerf LLV* in accordance with regulation 9 CFR 102.6." Approved efficacy line: "Demonstrated 48.7% reduction in NE-associated mortality in broiler chickens, from 13.1% in challenged controls to 6.6% in birds receiving CPerf LLV* in a pivotal study reviewed by USDA Center for Veterinary Biologics (CVB) supporting conditional licensure."
+${voiceRules()}
 
 COLOR (hex)
 - Navy ${up(navy.light.resolved)}: primary action, headings on light, the logo. Teal ${up(teal.light.resolved)}: links, eyebrows, the one highlight.
 - Deep navy ${deepNavy ? up(deepNavy.resolved) : ''}: large full-bleed backgrounds only.
 - Neutrals: ${neutrals.map((n) => up(n.resolved)).join(', ')} (light to dark). Page field ${up(neutrals[0]?.resolved ?? '')}; text ${up(neutrals[neutrals.length - 1]?.resolved ?? '')}.
 - Accents, for labelling categories only, never decoration: ${accents.map((a) => `${a.key} ${up(a.light.resolved)}`).join(', ')}.
-- On dark backgrounds use white text and the dark accents: navy ${up(navy.dark.resolved)}, teal ${up(teal.dark.resolved)}.
-- Light backgrounds are the default. No gradients, no new colors, no tints. Never white text on amber.
+- On dark backgrounds use white text. Never white text on amber.
+- No gradients, no new colors, no tints.
 
 TYPE
 - ${fontFamily} only, Regular 400 and Bold 700. If unavailable, Arial.
-- Sizes from this scale only (px): ${steps}; captions ${px('--text-caption')}.
-- Headlines Bold. Body ${px('--text-body')}px at ${lineHeights.body} line-height.
+- Sizes from this scale only (px, for web): ${steps}; captions ${px('--text-caption')}.
+- Headlines Bold, sentence case, one idea, ideally 8 words or fewer on social graphics.
 - Eyebrows: small Bold uppercase with wide letter-spacing, above the headline.
-- PT Serif italic only for one pull quote, never headlines or body.
 
 LAYOUT
-- Generous space, flat color, 1px hairline borders. Radius 4px on buttons, 6px on cards and images.
-- One idea and one call to action per asset. Primary button: amber ${up(brandColors.find((c) => c.key === 'amber')!.light.resolved)} fill with dark ${up(neutrals[neutrals.length - 1]?.resolved ?? '')} Bold text, 4px radius, sentence case. Secondary: navy outline on white.
-- Photography is real and true to life: cool light for labs, warm light for animals. Never stock "sci-fi" labs, glowing vials, filters or black and white. Do not put text over busy photos.
-- The flowing-data line graphic may sit on flat color, cropped and bleeding off the edge. Never combine it with a photo. Use the supplied files only, never draw your own version: ${site}/styleguide/assets/flowing-data-final.svg (neutral, on light) or flowing-data-white.svg (on dark); other colorways are listed in the full guide.
-- Logo: use the supplied file (${site}/styleguide/assets/biomedit-logo-colour.svg on light, biomedit-logo-white.svg on dark), at least 28px tall, with clear space around it. Never recolor, stretch or add effects.
+- One idea and one call to action per asset. Generous space, flat color.
+- Text sits in the open space of a background graphic, away from its bright focal point.
+- Photos: real and true to life (cool light for labs, warm light for animals). Never put text over a photo; use a 50/50 split with the text on a solid brand color panel. Never combine a photo and the background graphic in one frame.
+- Logo at least 28px tall, with clear space around it.
 
 MUST NOT
 - Emoji, exclamation points, title case, hype words.
-- Gradients, glows, drop shadows, 3D, neon, stock imagery.
-- Invented statistics or claims, including "first", "only" or other superlatives beyond the approved lines, or missing ™/®/* marks.
+- Gradients, glows, drop shadows, 3D, neon, stock imagery, AI-drawn logos.
+- Invented statistics or claims, or missing ™/®/* marks.
 - Any value marked [Placeholder — …] in the guide: leave it as a placeholder, do not guess.
 `;
+}
+
+/** Ready-to-paste prompt for writing the post text itself (LinkedIn first). */
+export function buildCaptionPrompt(): string {
+  return `Write a LinkedIn post for BiomEdit, an animal health biotechnology company.
+
+TOPIC
+[Paste the news, link, press release or your notes here.]
+
+AUDIENCE
+Animal health professionals, poultry and livestock producers, veterinarians, investors and partners.
+
+FORMAT
+- Give me 3 options: one that states the news plainly, one that leads with the problem it solves, and one that leads with a number.
+- First line: the hook, under 140 characters, because LinkedIn cuts off after that.
+- Then 2 to 4 short paragraphs, one idea each. 80 to 200 words in total.
+- End with one call to action in sentence case and the link, if there is one.
+- 3 to 5 relevant hashtags at the very end.
+- For each option, also suggest an image headline (8 words or fewer, sentence case) and an eyebrow (1 to 3 words) for the BiomEdit post builder at ${site}/styleguide/#make.
+
+VOICE
+${voiceRules()}
+
+Use only facts from the topic above. If something is unclear or a claim isn't in the approved lines, ask me instead of guessing.
+`;
+}
+
+/** START-HERE.txt inside each download kit. */
+export function buildStartHere(kit: Kit): string {
+  const lines = [
+    `BiomEdit ${kit.name}`,
+    '='.repeat(`BiomEdit ${kit.name}`.length),
+    '',
+    kit.summary,
+    `Made for: ${kit.for}.`,
+    '',
+    `Style guide and post builder: ${meta.url} (password from the brand team)`,
+    '',
+  ];
+  if (kit.id === 'ai') {
+    lines.push('HOW TO USE IT WITH AI',
+      '1. Unzip this folder.',
+      '2. Open ChatGPT, Claude, Copilot or Gemini and start a new chat.',
+      '3. Drag in prompt.txt and the logo and background PNGs you want to use.',
+      '4. Type what you need, for example: "Write three LinkedIn posts about our USDA conditional license."',
+      '5. To write the post text only, paste caption-prompt.txt instead and fill in the topic.',
+      '',
+      'Tip: AI image tools redraw logos badly. For the image itself, the post builder on the style guide makes a finished, on-brand PNG in a minute. Use AI for the words.',
+      '');
+  }
+  if (kit.files.some((f) => f.dir.startsWith('logos'))) {
+    lines.push('LOGOS',
+      '- Full colour (-colour) on white and light grounds; white (-white) on dark grounds and photos with a clear area.',
+      '- Full logo at least 28px tall on screen. Smaller than that, use the E mark.',
+      ...(kit.files.some((f) => f.src.includes('square')) ? ['- Square E marks are for profile pictures and avatars.'] : []),
+      '- Never recolor, stretch, rotate or add effects.',
+      '');
+  }
+  if (kit.files.some((f) => f.dir.startsWith('backgrounds') || f.dir.startsWith('graphics'))) {
+    lines.push('BACKGROUNDS',
+      '- "-fullbleed" PNGs already include their background color: drop them in as they are.',
+      '- Transparent PNGs and SVGs must sit on their paired background color (in the file name, and in graphics/README.md).',
+      '- Put text in the open space, away from the bright target or crossing.',
+      '- Dark backgrounds take white text. Light backgrounds take #1C1F28 text.',
+      '- Never put a background graphic and a photo in the same frame.',
+      '');
+  }
+  lines.push('FILES', ...kit.files.map((f) => `- ${f.dir}/${f.src.split('/').pop()}`));
+  if (kit.generated.includes('prompt')) lines.push('- prompt.txt (brand rules for AI tools)');
+  if (kit.generated.includes('caption-prompt')) lines.push('- caption-prompt.txt (prompt for writing LinkedIn post text)');
+  return lines.join('\n') + '\n';
 }
 
 export function buildTokensJson() {

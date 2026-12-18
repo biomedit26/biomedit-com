@@ -3,146 +3,44 @@ import FieldNotesLayout from '../layouts/FieldNotesLayout.astro';
 import IntroLead from '../components/modules/IntroLead.astro';
 import ModuleBlueText from '../components/modules/ModuleBlueText.astro';
 
-const publications = [
-  {
-    title: 'Low-Dimensional Coexistence in Complex Microbial Ecosystems',
-    journal: 'PRX Life',
-    date: 'September 15, 2026',
-    description: 'This study shows that the complex environmental exposures shaping host-associated microbiome composition can be summarized by variation along just a handful of effective axes, or dimensions, using a joint species distribution model to infer that dimensionality directly from microbial abundance data. This low dimensionality is tied to differences in environmental complexity, competition, diversity, and ecological strategy across microbiomes, and can be explained by correlated variation in resources like dietary nutrients combined with metabolic trade-offs within individual microbial species. The framework also revealed a strong signature of diet complexity and health status, offering a new ecological lens for understanding gut microbiome dysbiosis, and gives a quantitative bridge between statistical-physics models of microbiomes and long-standing niche theory in macroecology.',
-    link: 'https://doi.org/10.1103/rtht-q5dr',
-    image: '/images/publications/cards/prx-life-rtht-q5dr.jpg',
-  },
-  {
-    title: 'Recombinant Limosilactobacillus reuteri strains expressing nanobodies against Clostridium perfringens toxins improve broiler performance during subclinical necrotic enteritis challenge',
-    journal: 'Journal of Applied Poultry Research',
-    date: 'September 7, 2026',
-    description: 'This study evaluated CPerf LLV* (formerly known as BE-101), an engineered bacteria biologic that combines two recombinant Limosilactobacillus reuteri strains, each expressing a nanobody against a different Clostridium perfringens toxin, in a commercial-like subclinical necrotic enteritis challenge with 2,600 broilers. A two-dose regimen significantly improved feed conversion, numerically increased body weight gain, and numerically reduced mortality compared to untreated challenged controls, while the backbone strains without nanobodies offered only limited benefit on their own. The results show enhanced efficacy from engineering probiotic lactobacilli to neutralize NetB and alpha-toxin, over the modest benefit of probiotics alone, pointing to a practical non-antibiotic approach for reducing subclinical NE losses in commercial broiler production.',
-    link: 'https://www.sciencedirect.com/science/article/pii/S1056617126001169',
-    image: '/images/publications/cards/japr-s1056617126001169.jpg',
-  },
-  {
-    title: 'Lactobacillus-vectored nanobodies improve broiler productivity under sub-clinical necrotic enteritis with associated microbiome and transcriptome changes',
-    journal: 'npj Biofilms and Microbiomes',
-    date: 'January 14, 2026',
-    description: 'This study shows that Limosilactobacillus reuteri strains engineered to secrete nanobodies against Clostridium perfringens toxins improve feed conversion and weight gain in broiler chickens under sub-clinical necrotic enteritis, outperforming a conventional antibiotic. The paper also details how this treatment affects the jejunal microbiome and gene expression in the gut and liver.',
-    link: 'https://doi.org/10.1038/s41522-026-00916-w',
-    image: '/images/publications/cards/featured.jpg',
-  },
-  {
-    title: 'Interactions between time on diet, antibiotic treatment, and liver abscess development on the fecal microbiome of beef cattle',
-    journal: 'Animal Microbiome',
-    date: 'May 12, 2025',
-    description: 'Researchers analyzed the fecal microbiome of feedlot beef cattle across two studies to see whether microbial composition predicts liver abscess development, with and without antibiotic treatment (tylosin or narasin). The results show that fecal microbiome differences between abscessed and healthy cattle are subtle and mostly detectable early in the feeding period among antibiotic-treated animals.',
-    link: 'https://doi.org/10.1186/s42523-025-00413-z',
-    image: '/images/publications/cards/42523-2025-413.jpg',
-  },
-  {
-    title: 'Designing host-associated microbiomes using the consumer/resource model',
-    journal: 'mSystems',
-    date: 'January 21, 2025',
-    description: 'This paper introduces a generative model based on the consumer/resource framework for simulating and designing host-associated microbiomes, tested using rumen, chicken cecum, and human gut microbiome data. The model can predict which host phenotypes most constrain microbiome composition and generate microbial communities matching a desired host phenotype.',
-    link: 'https://doi.org/10.1128/msystems.01068-24',
-    image: '/images/publications/cards/msystems-01068-24.jpg',
-  },
-  {
-    title: 'Effects of Limosilactobacillus reuteri strains PTA-126787 and PTA-126788 on intestinal barrier integrity and immune homeostasis in an alcohol-induced leaky gut model',
-    journal: 'Scientific Reports',
-    date: 'August 23, 2024',
-    description: 'This study evaluates two Limosilactobacillus reuteri strains isolated from poultry (3630 and 3632) for phylogenetic similarity to human-associated strains, safety in a 28-day rat toxicity study, and efficacy against alcohol-induced leaky gut in mice. It also identifies a rare polyketide biosynthetic gene cluster in strain 3632 responsible for an AhR-activating orange pigment linked to its anti-inflammatory effects.',
-    link: 'https://doi.org/10.1038/s41598-024-70549-6',
-    image: '/images/publications/cards/41598-2024-70549.jpg',
-  },
-  {
-    title: 'Evolving understanding of rumen methanogen ecophysiology',
-    journal: 'Frontiers in Microbiology',
-    date: 'November 6, 2023',
-    description: 'This review summarizes current knowledge of rumen methanogen diversity, metabolism, and ecophysiology, covering how these archaea adapt to the rumen environment and contribute to enteric methane emissions in cattle. It outlines research gaps relevant to developing methane mitigation strategies for livestock.',
-    link: 'https://doi.org/10.3389/fmicb.2023.1296008',
-    image: '/images/publications/cards/fmicb-14-1296008.jpg',
-  },
-  {
-    title: 'In silico, in vitro and in vivo characterization of host-associated Latilactobacillus curvatus strains for potential probiotic applications in farmed Atlantic salmon (Salmo salar)',
-    journal: 'Scientific Reports',
-    date: 'November 1, 2022',
-    description: 'Researchers isolated and characterized Latilactobacillus curvatus strains from farmed Atlantic salmon intestines, using genomic, in vitro, and in vivo methods to evaluate them as potential probiotics for aquaculture. The paper covers safety screening and phylogenetic classification of these salmon-associated strains.',
-    link: 'https://doi.org/10.1038/s41598-022-23009-y',
-    image: '/images/publications/cards/41598-2022-23009.jpg',
-  },
-  {
-    title: 'Transcriptome Analyses of Chicken Primary Macrophages Infected With Attenuated Salmonella Typhimurium Mutants',
-    journal: 'Frontiers in Microbiology',
-    date: 'May 3, 2022',
-    description: 'This study profiles the intracellular survival and transcriptome response of chicken primary macrophages infected with attenuated Salmonella Typhimurium mutants related to the commercial MeganVac1 vaccine strain. The findings clarify how specific gene deletions affect bacterial metabolism and macrophage gene expression during infection.',
-    link: 'https://doi.org/10.3389/fmicb.2022.857378',
-    image: '/images/publications/cards/fmicb-13-857378.jpg',
-  },
-  {
-    title: 'Growth promotion and antibiotic induced metabolic shifts in the chicken gut microbiome',
-    journal: 'Communications Biology',
-    date: 'April 1, 2022',
-    description: "This paper compares how four different antimicrobial growth promoters (BMD, avilamycin, virginiamycin, and narasin) alter the cecal microbiome, gene function, and antimicrobial resistance gene profiles of broiler chickens. Metabolic modeling and metabolomics point to altered nitrogen utilization by core cecal microbes as a likely mechanism behind narasin's performance benefits.",
-    link: 'https://doi.org/10.1038/s42003-022-03239-6',
-    image: '/images/publications/cards/42003-2022-3239.jpg',
-  },
-  {
-    title: 'Recombinant Limosilactobacillus (Lactobacillus) delivering nanobodies against Clostridium perfringens NetB and alpha toxin confers potential protection from necrotic enteritis',
-    journal: 'MicrobiologyOpen',
-    date: 'March 16, 2022',
-    description: 'This study describes engineered Limosilactobacillus reuteri strains that deliver nanobodies neutralizing NetB and alpha toxin, two key virulence factors of Clostridium perfringens, as a strategy against necrotic enteritis in poultry. It covers nanobody generation, strain selection, and in vivo protection data.',
-    link: 'https://doi.org/10.1002/mbo3.1270',
-    image: '/images/publications/cards/mbo31270-gra-0001.jpg',
-  },
-  {
-    title: 'In silico, in vitro and in vivo safety evaluation of Limosilactobacillus reuteri strains ATCC PTA-126787 & ATCC PTA-126788 for potential probiotic applications',
-    journal: 'PLoS ONE',
-    date: 'January 26, 2022',
-    description: 'Researchers sequenced and safety-tested two novel Limosilactobacillus reuteri isolates (ATCC PTA-126787 and PTA-126788) using genomic, in vitro, and broiler chicken feeding studies. The strains showed no genetic markers of concern, susceptibility to relevant antibiotics, and safety profiles comparable to a commercial L. reuteri probiotic strain.',
-    link: 'https://doi.org/10.1371/journal.pone.0262663',
-    image: '/images/publications/cards/journal-pone-0262663.jpg',
-  },
-  {
-    title: 'Multi-Omics Characterization of Host-Derived Bacillus spp. Probiotics for Improved Growth Performance in Poultry',
-    journal: 'Frontiers in Microbiology',
-    date: 'October 20, 2021',
-    description: 'This paper presents a multi-omics characterization of host-derived, spore-forming Bacillus probiotic candidates for poultry, screening for genomic safety, metabolite production, and growth performance effects. One strain, Ba PTA84, significantly improved broiler growth performance in the study.',
-    link: 'https://doi.org/10.3389/fmicb.2021.747845',
-    image: '/images/publications/cards/fmicb-12-747845.jpg',
-  },
-];
+import { getCollection, getEntry } from 'astro:content';
+import { resizedSrc, shareImageSrc } from '../utils/images';
+import { closingProps, introProps } from '../utils/pageProps';
+import { inlineText, richParagraphs } from '../utils/richText';
 
+// Page text comes from the CMS (Pages → Publications and Patents), stored
+// in src/content/publications-page/page.yaml. The papers are a CMS
+// collection (Publications), one file each in src/content/publications,
+// shown newest first with the newest featured at the top.
+const page = (await getEntry('publications-page', 'page'))!.data;
+const { seo, patents } = page;
+
+const publications = await Promise.all(
+  (await getCollection('publications'))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.data.title.localeCompare(b.data.title))
+    .map(async ({ data }) => ({
+      ...data,
+      date: data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }),
+      image: await resizedSrc(data.image, 800),
+    })),
+);
 const [featured, ...rest] = publications;
-
-const patents = [
-  { title: 'Genetically Modified Lactobacillus and Uses Thereof', number: 'U.S. Patent 12,599,637' },
-  { title: 'Probiotic Compositions Comprising Lactobacillus reuteri Strains and Methods of Use', number: 'U.S. Patent 12,427,174' },
-];
-
-const patentCoverage = [
-  'Engineered Lactobacillus reuteri strains capable of expressing therapeutic biomolecules in situ.',
-  'Delivery systems enabling localized and sustained payload expression.',
-  'Expression of biologically active proteins, including novel antibodies targeting Clostridium perfringens, a significant pathogen in animal health.',
-  'Applications across multiple species, spanning livestock, pets and human health.',
-];
 ---
-<FieldNotesLayout title="Patents and Publications" description="Peer-reviewed science and intellectual property behind BiomEdit's Programmable Veterinary Biologics™ platform." active="publications">
-  <IntroLead
-    eyebrow="BiomEdit / Patents and Publications"
-    heading="Peer-reviewed science and protected IP behind our platform"
-    paragraphs={['From strain engineering to field performance, our work is published in peer-reviewed scientific journals and covered by a comprehensive intellectual property (IP) strategy.']}
-    variant="dark"
-  />
+<FieldNotesLayout title={seo.title} description={seo.description || undefined} image={await shareImageSrc(seo.image)} active="publications">
+  <IntroLead {...introProps(page.intro)} variant="dark" />
 
   <section class="publications section-divider">
-    <h2>Peer-reviewed publications from our scientists.</h2>
+    <h2 set:html={inlineText(page.publications.heading)} />
 
+    {featured && (
     <a href={featured.link} target="_blank" rel="noopener noreferrer" class="pub-featured">
       <div class="pub-featured-text">
-        <p class="pub-featured-eyebrow">Latest Publication</p>
+        {page.publications.featuredEyebrow && <p class="pub-featured-eyebrow">{page.publications.featuredEyebrow}</p>}
         <h3>{featured.title}</h3>
         <p class="pub-meta">{featured.journal} <span class="pub-meta-dash">&mdash;</span> {featured.date}</p>
-        <p class="pub-featured-description">{featured.description}</p>
+        {featured.description && <p class="pub-featured-description">{featured.description}</p>}
         <span class="pub-featured-cta">
-          Read the paper
+          {page.publications.featuredLinkLabel || 'Read the paper'}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </span>
       </div>
@@ -150,6 +48,7 @@ const patentCoverage = [
         <img src={featured.image} alt="" />
       </div>
     </a>
+    )}
 
     <div class="pub-grid">
       {rest.map((p) => (
@@ -167,11 +66,11 @@ const patentCoverage = [
   </section>
 
   <section class="patents section-divider">
-    <h2>A selection of patents securing our Programmable Veterinary Biologics<sup>&trade;</sup> platform.</h2>
-    <p class="patents-intro">BiomEdit has been issued several patents over the past four years, including two recent U.S. patents: &ldquo;<strong>Genetically Modified Lactobacillus and Uses Thereof</strong>&rdquo; (U.S. Patent 12,599,637) and &ldquo;<strong>Probiotic Compositions Comprising Lactobacillus reuteri Strains and Methods of Use</strong>&rdquo; (U.S. Patent 12,427,174). Each establishes protection for engineered Lactobacillus reuteri strains, including composition of matter and methods of use, and systems used to deliver biologically active molecules directly within the host. These patents are part of our Programmable Veterinary Biologics platform.</p>
+    <h2 set:html={inlineText(patents.heading)} />
+    {richParagraphs(patents.body).map((p) => <p class="patents-intro" set:html={p} />)}
 
     <div class="patent-grid">
-      {patents.map((p) => (
+      {patents.items.map((p) => (
         <div class="patent-card">
           <p class="patent-number">{p.number}</p>
           <h3>&ldquo;{p.title}&rdquo;</h3>
@@ -179,18 +78,18 @@ const patentCoverage = [
       ))}
     </div>
 
-    <div class="patent-coverage">
-      <p class="patent-coverage-heading">These two patents cover:</p>
-      <ul>
-        {patentCoverage.map((item) => <li>{item}</li>)}
-      </ul>
-    </div>
+    {patents.coverage.length > 0 && (
+      <div class="patent-coverage">
+        {patents.coverageHeading && <p class="patent-coverage-heading">{patents.coverageHeading}</p>}
+        <ul>
+          {patents.coverage.map((item) => <li set:html={inlineText(item)} />)}
+        </ul>
+      </div>
+    )}
   </section>
 
   <ModuleBlueText
-    heading="Want to learn more about BiomEdit?"
-    ctaLabel="View our pipeline"
-    ctaHref="/pipeline"
+    {...closingProps(page.closing)}
     ctaStyle="button"
     image="/images/jonakoh-_-NPDRGf0w1lw-unsplash.jpg"
     zoom={1.05}

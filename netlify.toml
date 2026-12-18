@@ -15,3 +15,11 @@
   for = "/styleguide.md"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+[[headers]]
+  for = "/graphics/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+[[headers]]
+  for = "/publish/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

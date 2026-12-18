@@ -9,11 +9,19 @@ import { componentValues as cv } from './componentValues';
 
 export const meta = {
   title: 'BiomEdit digital style guide',
-  lastUpdated: '2026-10-25',
-  version: '1.0',
+  lastUpdated: '2026-11-19',
+  version: '1.1',
   url: 'https://www.biomedit.com/styleguide/',
   mdUrl: 'https://www.biomedit.com/styleguide.md',
   promptUrl: 'https://www.biomedit.com/styleguide/prompt.txt',
+};
+
+/** Approved claim wording, verbatim. Used by the prompts and the post builder. */
+export const approvedLines = {
+  licensureHeadline: "BiomEdit's First-of-its-Kind Engineered Bacterial Biologic for Poultry Receives Conditional Licensure from USDA",
+  licensureFootnote: 'USDA has issued a conditional license for the product CPerf LLV* in accordance with regulation 9 CFR 102.6.',
+  efficacy: 'Demonstrated 48.7% reduction in NE-associated mortality in broiler chickens, from 13.1% in challenged controls to 6.6% in birds receiving CPerf LLV* in a pivotal study reviewed by USDA Center for Veterinary Biologics (CVB) supporting conditional licensure.',
+  footnote: '*Clostridium Perfringens Alpha Toxin and NetB Antibody Fragment, Live Limosilactobacillus Vector',
 };
 
 /** Visible placeholder marker. Same text in the page and the Markdown. */
@@ -40,10 +48,6 @@ export const contact = {
   email: ph('brand contact email'),
   files: ph('shared drive location for source files'),
 };
-
-export const changelog = [
-  { date: '2026-10-25', note: 'First version. Built from the live site code and Brand Guidelines v1.0 (October 2026). Where the deck and the site differ, this guide follows the site.' },
-];
 
 export interface Section {
   id: string;
@@ -82,7 +86,7 @@ export const sections: Record<string, Section> = {
       `Reversed logo: all white. Use on deep navy ${hex('--navy-deep-bg')}, dark surfaces ${hex('--cool-800')}, and photography with a clear area.`,
       'Clear space: keep at least X clear on all four sides, where X is the height of the E. Measure from the edge of the artwork, not the edge of the file. ' + ph('X to be confirmed against the master artwork'),
       'Digital minimum size: 28px tall. Below that, switch to the E mark rather than shrinking further.',
-      'E mark minimum size: ' + ph('E mark minimum, px'),
+      'E mark: the double-helix E on its own, cropped from the master logo. Use it where the full logo would fall under 28px, where the BiomEdit name is already on screen, and for profile pictures (the square versions). E mark minimum size: ' + ph('E mark minimum, px'),
     ],
     dos: [
       'Use the SVG on the web and the PNG only where SVG is not supported.',
@@ -171,8 +175,11 @@ export const sections: Record<string, Section> = {
       'People, in place: producers and veterinarians with their animals. The relationship is the subject, not the camera.',
       'Use photos full-bleed or full-column width inside a module, in clean editorial color, at their native aspect ratio wherever the module allows.',
       'The flowing data graphic reads left to right: raw data (a library of strains, screened at scale), flowing (the engineering resolving into a candidate), the product (one node: a licensed product).',
-      'Crop to one movement. Full artwork is 1920×1080 for 16:9. In square or narrow frames, scale to 250–400%, anchor the movement that matches the copy, and bleed off at least two edges.',
+      'Every background graphic is designed for one background color, named in its file name. Use the full-bleed PNG (color included), or put the transparent file on its paired color. Never mismatch them.',
+      'Dark-tone graphics take white text; light-tone graphics take ' + hex('--cool-900') + ' text. Put text in the open space, away from the bright target or crossing, and keep the graphic quieter than the text.',
+      'Crop to one movement. The full artwork is 1920×1080 for 16:9. For social sizes, start from the social crops, which are already zoomed onto one movement with space for text.',
       'Match the crop to the claim: the data field for library and discovery, the ribbons for platform and engineering, the node for a licensed product.',
+      'Photo posts: split the frame 50/50, photo on one half and the text on a solid brand color on the other. Never set text over the photo.',
       'Image borders: full bleed (0 radius, no stroke) when the image meets the page or module edge; inset (6px radius, no stroke, 40px clear) inside the layout; framed card (6px radius, 1px ' + hex('--cool-200') + ' border, 20px padding) when the image carries a caption or sits in a grid of cards.',
     ],
     dos: [
@@ -236,6 +243,7 @@ export const sections: Record<string, Section> = {
     title: 'Files to start from',
     intro: 'Start from a template rather than a blank canvas. Sizes are in pixels.',
     rules: [
+      'Social posts: make them in the post builder at the top of this page. It handles size, logo, colors and text placement.',
       'Presentations: 1920×1080, seven masters each. Light for internal, scientific and most external decks; dark for investor and partner decks and events.',
       'Social and ad units: one idea, one call to action, the logo at or above its 28px minimum.',
       'Email signature: live text, not an image. Content in order: name, title, BiomEdit, phone, website. Pronouns optional. Falls back to Arial in most email clients. Logo as a hosted PNG at 2× resolution, displayed at 28px tall. No banners, quotes, social icons or legal blocks unless Legal requires them.',
@@ -291,25 +299,6 @@ export const principles = [
 ];
 
 export interface Asset { file: string; label: string; use: string; placeholder?: boolean }
-const A = '/styleguide/assets/';
-export const logoAssets: Asset[] = [
-  { file: `${A}biomedit-logo-colour.svg`, label: 'Full colour logo (SVG)', use: 'Default on white and cool-100 grounds. Use on the web.' },
-  { file: `${A}biomedit-logo-colour.png`, label: 'Full colour logo (PNG, 1687×412)', use: 'Where SVG is not supported: email, some social tools.' },
-  { file: `${A}biomedit-logo-white.svg`, label: 'Reversed logo (SVG)', use: 'On deep navy, dark surfaces and photography with a clear area.' },
-  { file: `${A}biomedit-logo-white.png`, label: 'Reversed logo (PNG, 1687×412)', use: 'Reversed, where SVG is not supported.' },
-  { file: '', label: 'One-color logo, black', use: ph('one-color logo artwork'), placeholder: true },
-  { file: '', label: 'E mark, full colour and reversed', use: ph('E mark artwork'), placeholder: true },
-  { file: '', label: 'App icon / favicon, 512×512', use: ph('app icon artwork'), placeholder: true },
-];
-
-export const graphicAssets: Asset[] = [
-  { file: `${A}flowing-data-final.svg`, label: 'Neutral gray', use: 'The default. Subtle background on white or cool-100; works behind running copy.' },
-  { file: `${A}flowing-data-white.svg`, label: 'White', use: 'Subtle linework on dark or colored fields.' },
-  { file: `${A}flowing-data-sky.svg`, label: 'Teal duotone', use: 'Colorized field for section breaks and bands. White type only; nothing else on the field.' },
-  { file: `${A}flowing-data-navy-teal.svg`, label: 'Navy to teal', use: 'Colorized field in the brand pair.' },
-  { file: `${A}flowing-data-warm-to-cool.svg`, label: 'Warm to cool', use: 'Mixed color, on light. Only where multiple programs, payloads or species are the subject.' },
-  { file: `${A}flowing-data-warm-to-cool-dark.svg`, label: 'Warm to cool, dark', use: 'Mixed color on deep gray. Once per document at most.' },
-];
 
 export const photoExamples: Asset[] = [
   { file: '', label: 'Science, cool: lab bioreactor pair', use: ph('photo lab-bioreactor-pair.jpg'), placeholder: true },

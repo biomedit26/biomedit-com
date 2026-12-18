@@ -1,0 +1,174 @@
+seo:
+  title: Investors & Partners
+  description: BiomEdit is backed by leading investors and partners in agtech, life sciences, and sustainability advancing our animal health platform.
+intro:
+  eyebrow: BiomEdit / Investors
+  heading: Backed by leaders in agtech, life sciences, and sustainability
+  body: |
+    BiomEdit is pioneering [Programmable Veterinary Biologics™](/science), with investors and partners who understand what it takes to bring this category to market. Our first product, [CPerf LLV\*](/products), is on track for commercial launch in Q4 2026, as we continue to advance new solutions across our multi-species pipeline.
+investors:
+  heading: Investors
+  items:
+    - name:
+        name: Anterra Capital
+        slug: anterra-capital
+      logo: /images/investor-partner/investors/items/anterra-capital/logo.svg
+      link: https://anterracapital.com/
+      small: false
+    - name:
+        name: Viking
+        slug: viking
+      logo: /images/investor-partner/investors/items/viking/logo.svg
+      link: https://vikingglobal.com/
+      small: false
+    - name:
+        name: Nutreco NuFrontiers
+        slug: nutreco
+      logo: /images/investor-partner/investors/items/nutreco/logo.svg
+      link: https://www.nutreco.com/en/
+      small: false
+    - name:
+        name: AgriZero
+        slug: agrizero
+      logo: /images/investor-partner/investors/items/agrizero/logo.svg
+      link: https://www.agrizero.nz/
+      small: false
+    - name:
+        name: Betagro Ventures
+        slug: betagro-ventures
+      logo: /images/investor-partner/investors/items/betagro-ventures/logo.png
+      link: https://betagroventures.com/en
+      small: false
+    - name:
+        name: Elevate Ventures
+        slug: elevate-ventures
+      logo: /images/investor-partner/investors/items/elevate-ventures/logo.png
+      link: https://elevateventures.com/
+      small: false
+partnerships:
+  heading: Partnerships & Grants
+  items:
+    - name:
+        name: Nutreco
+        slug: nutreco
+      logo: /images/investor-partner/partnerships/items/nutreco/logo.svg
+      link: https://www.nutreco.com/en/
+      small: false
+    - name:
+        name: Bill & Melinda Gates Foundation
+        slug: bill-and-melinda-gates-foundation
+      logo: /images/investor-partner/partnerships/items/bill-and-melinda-gates-foundation/logo.svg
+      link: https://www.gatesfoundation.org/
+      small: false
+    - name:
+        name: Global Methane Hub
+        slug: global-methane-hub
+      logo: /images/investor-partner/partnerships/items/global-methane-hub/logo.png
+      link: https://www.globalmethanehub.org/
+      small: false
+    - name:
+        name: Bezos Earth Fund
+        slug: bezos-earth-fund
+      logo: /images/investor-partner/partnerships/items/bezos-earth-fund/logo.png
+      link: https://www.bezosearthfund.org/
+      small: false
+    - name:
+        name: USDA NIFA
+        slug: usda-icon
+      logo: /images/investor-partner/partnerships/items/usda-icon/logo.svg
+      link: https://www.usda.gov/
+      small: false
+    - name:
+        name: NIH
+        slug: nih-icon
+      logo: /images/investor-partner/partnerships/items/nih-icon/logo.png
+      link: https://www.nih.gov/
+      small: false
+launchPartners:
+  heading: Launch Partners
+  items:
+    - name:
+        name: Elanco
+        slug: elanco
+      logo: /images/investor-partner/launchPartners/items/elanco/logo.svg
+      link: https://www.elanco.com/us
+      small: false
+    - name:
+        name: Ginkgo Bioworks
+        slug: ginkgo-bioworks
+      logo: /images/investor-partner/launchPartners/items/ginkgo-bioworks/logo.svg
+      link: https://www.ginkgo.bio/
+      small: false
+    - name:
+        name: Ferment
+        slug: ferment
+      logo: /images/investor-partner/launchPartners/items/ferment/logo.png
+      link: https://www.ferment.co/
+      small: true
+quote:
+  text: “BiomEdit is creating a new category in animal health through Programmable Veterinary Biologics. Its differentiated platform brings together deep scientific expertise and the potential to change how the industry approaches disease prevention. We backed Aaron and the BiomEdit team early because they are building more than another product. They are creating an entirely new approach.”
+  attribution: Brett Wong, Partner, Anterra Capital
+  photoOne:
+    image: ../../assets/pages/investors-partners/quote/photoOne/image.jpg
+    imageAlt: BiomEdit scientist examining a sample in the lab
+  photoTwo:
+    image: ../../assets/pages/investors-partners/quote/photoTwo/image.jpg
+    imageAlt: Stacked petri dishes on a lab bench
+newCategory:
+  heading: A new category, built for what’s next in animal health.
+  points:
+    - heading: First-of-its-kind Programmable Veterinary Biologic
+      body: |
+        [CPerf LLV\*](/products) is the first engineered microbial biologic for poultry ever to achieve USDA conditional licensure.
+    - heading: Our Platform
+      body: |
+        Our [Programmable Veterinary Biologics](/science) platform combines strain engineering, computational biology, and a microbial strain library. We engineer beneficial bacteria to perform specific biological functions, as demonstrated by CPerf LLV\*. With the acquisition of Folium Science, the platform also includes CRISPR-based Guided Biotics® technology that selectively targets specific bacterial populations within the microbiome, as demonstrated by BiomElix® One, approved in Brazil.
+    - heading: Foundational Patents
+      body: |
+        We have patents that protect the core delivery mechanism and the nanobody sequences behind CPerf LLV\* and other programs.
+    - heading: Capital Efficiency
+      body: |
+        We have raised over $7M in non-dilutive capital to support sustainability-focused work, including high-profile grant support from the [Bezos Earth Fund](https://www.bezosearthfund.org/) and the [Gates Foundation](https://www.gatesfoundation.org/).
+    - heading: Programmable Architecture
+      body: |
+        We adapt the same strain engineering across payloads, targets, species, and disease areas, spanning poultry, swine, cattle, dogs, and cats, so each new product builds on proven ground instead of starting over.
+    - heading: Durable IP Across the Full Stack
+      body: |
+        We generate protected intellectual property (IP) with every product across strain, delivery mechanism, indication, and process, compounding the platform’s competitive advantage with each release.
+    - heading: A Results-Driven Team
+      body: |
+        Our executive team has over 200 years of combined experience, over 450 publications, and a track record of inventing dozens of commercial animal health innovations.
+  image: ../../assets/pages/investors-partners/newCategory/image.jpg
+  imageAlt: BiomEdit scientist at work in the lab
+recognition:
+  heading: Industry recognition for what we deliver.
+  awardsLabel: Key Awards & Honors
+  awards:
+    - title: 2026 Deal of the Year, TechPoint Mira Awards
+      description: Recognized for BiomEdit's $18.4M Series B round, with AgriZeroNZ joining as a major investor.
+    - title: 2022 Best Start-Up in Animal Health, S&P Global Animal Health
+      description: Awarded shortly after BiomEdit's founding.
+  grantsLabel: Major Grants & Funding Awards
+  grants:
+    - title: 2025 Bezos Earth Fund AI Award
+      description: Nearly $2M to develop the Rumen Digital Twin, an AI model for reducing cattle methane emissions.
+    - title: 2023 Bill & Melinda Gates Foundation Grant
+      description: $4.5M to advance microbiome-based methane reduction for cattle in Africa and South Asia.
+  button:
+    label: Explore our pipeline
+    link: /pipeline
+partnering:
+  heading: How we work with partners and investors.
+  body: |
+    BiomEdit is a private venture funded biotechnology company that targets venture capital and non-dilutive grants. Venture capital typically supports advancement of the pipeline while non-dilutive grants have supported the exploration and establishment of new pipeline projects.
+  image: ../../assets/pages/investors-partners/partnering/image.jpg
+  imageAlt: BiomEdit scientists at work in the lab
+  button:
+    label: Let’s meet
+    link: /contact-us
+closing:
+  heading: Want to learn more about BiomEdit?
+  button:
+    label: Connect with us
+    link: /contact-us
+trademarkNote: All third-party trademarks, service marks, trade names, trade dress, product names, and logos appearing on this page—including Anterra Capital, Viking Global Investors, Betagro Ventures, Elevate Ventures, Nutreco, AgriZeroNZ, Bill & Melinda Gates Foundation, Elanco, USDA, NIH, Ginkgo Bioworks, Ferment, TechPoint, and S&P Global—are the property of their respective owners. Their display on this site does not imply endorsement, sponsorship, or affiliation except as formally contracted.

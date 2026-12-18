@@ -1,4 +1,6 @@
 import { defineCollection, z } from 'astro:content';
+import { teamGroups } from '../data/teamGroups';
+import { pageCollections } from './pages';
 
 // Point your Obsidian vault at src/content/notes.
 // Every markdown file you save there needs this frontmatter:
@@ -65,4 +67,68 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { notes, news };
+// People — edited in the CMS (keystatic.config.tsx; keep the two schemas
+// in sync). Headshots live in src/assets/people and go through `image()`
+// so Astro resizes them at build time, whatever size an editor uploads.
+// `headshotAlt` and `linkedin` are optional: a blank alt falls back to
+// "Portrait of / Headshot of <name>" and a blank LinkedIn hides the link.
+
+// Executive leadership — one markdown file per person in
+// src/content/leadership; the body is the bio shown on /leadership/<slug>.
+// The filename is the URL slug, so it stays put when a name changes.
+// `order` sets the position in the grid on /team (lowest first).
+const leadership = defineCollection({
+  type: 'content',
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      jobTitle: z.string(),
+      headshot: image(),
+      headshotAlt: z.string().optional(),
+      linkedin: z.string().nullish(),
+      order: z.number(),
+      metaDescription: z.string().optional(),
+    }),
+});
+
+// Team members (/team) and board (/board-of-directors) — each is one YAML
+// file holding a list, shown in list order. `name` is a { name, slug }
+// pair because Keystatic files each person's photo under their slug, so
+// reordering the list doesn't move any images.
+const personName = z.object({ name: z.string(), slug: z.string() });
+const teamGroupValues = teamGroups.map((g) => g.value) as [string, ...string[]];
+
+const team = defineCollection({
+  type: 'data',
+  schema: ({ image }) =>
+    z.object({
+      members: z.array(
+        z.object({
+          name: personName,
+          jobTitle: z.string(),
+          group: z.enum(teamGroupValues),
+          headshot: image(),
+          headshotAlt: z.string().optional(),
+          linkedin: z.string().nullish(),
+        }),
+      ),
+    }),
+});
+
+const board = defineCollection({
+  type: 'data',
+  schema: ({ image }) =>
+    z.object({
+      members: z.array(
+        z.object({
+          name: personName,
+          role: z.string(),
+          headshot: image(),
+          headshotAlt: z.string().optional(),
+          linkedin: z.string().nullish(),
+        }),
+      ),
+    }),
+});
+
+export const collections = { notes, news, leadership, team, board, ...pageCollections };

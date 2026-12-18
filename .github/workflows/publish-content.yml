@@ -1,0 +1,132 @@
+# Publishes CMS edits to the live site without a paid Netlify deploy per save.
+#
+# Editors save in Keystatic to the `content` branch. Netlify builds that
+# branch as a free branch deploy (content--biomedit.netlify.app) so they can
+# check their work. This workflow then moves their edits to `main`, which is
+# the only paid production deploy, once:
+#   - there are edits on `content` that aren't on `main`,
+#   - nobody has saved for QUIET_HOURS (so one editing session = one deploy),
+#   - fewer than DAILY_CAP publishes have run in the last 24 hours, and
+#   - the site builds with the edits in it (a broken edit never reaches main).
+# "Publish now" (the /publish page, or Run workflow here with `now` ticked)
+# skips the quiet period and the daily cap, but never the build check.
+#
+# It also keeps `content` up to date with code changes pushed to `main`.
+# If that merge ever conflicts, the run fails and GitHub emails the repo
+# owner; nothing is published until it is resolved by hand.
+
+name: Publish content
+
+on:
+  schedule:
+    - cron: '23 * * * *' # hourly; a check with nothing to publish costs no Netlify credits
+  workflow_dispatch:
+    inputs:
+      now:
+        description: Publish now (skip the quiet period and daily cap)
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-content
+  cancel-in-progress: false
+
+env:
+  CONTENT_BRANCH: content
+  QUIET_HOURS: '2'
+  DAILY_CAP: '3'
+
+jobs:
+  sync:
+    name: Bring site updates into the content branch
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge main into content
+        run: |
+          git config user.name "BiomEdit Publisher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git fetch origin "$CONTENT_BRANCH"; then
+            git push origin "HEAD:refs/heads/$CONTENT_BRANCH"
+            exit 0
+          fi
+          if git merge-base --is-ancestor "origin/$CONTENT_BRANCH" HEAD; then
+            # No unpublished edits: just move content up to main.
+            git push origin "HEAD:refs/heads/$CONTENT_BRANCH"
+          else
+            git checkout -B "$CONTENT_BRANCH" "origin/$CONTENT_BRANCH"
+            git merge --no-edit -m "Bring site updates into content" origin/main
+            git push origin "$CONTENT_BRANCH"
+          fi
+
+  publish:
+    name: Publish waiting edits
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check whether anything is ready
+        id: check
+        env:
+          NOW: ${{ inputs.now || 'false' }}
+        run: |
+          go() { echo "go=$1" >> "$GITHUB_OUTPUT"; echo "$2"; exit 0; }
+          git fetch origin "$CONTENT_BRANCH" || go false "No content branch yet."
+          range="origin/main..origin/$CONTENT_BRANCH"
+          edits=$(git rev-list --no-merges --count "$range")
+          [ "$edits" -gt 0 ] || go false "Nothing waiting to publish."
+          if [ "$NOW" != "true" ]; then
+            last=$(git log -1 --no-merges --format=%ct "$range")
+            quiet=$(( $(date +%s) - last ))
+            [ "$quiet" -ge $(( QUIET_HOURS * 3600 )) ] || go false "$edits edit(s) waiting; last save was $(( quiet / 60 )) min ago, waiting for ${QUIET_HOURS}h of quiet."
+            done_today=$(git log --first-parent --since="24 hours ago" --format=%s origin/main | grep -c '^Publish content' || true)
+            [ "$done_today" -lt "$DAILY_CAP" ] || go false "Daily cap reached ($done_today publishes in 24h); will publish later."
+          fi
+          echo "edits=$edits" >> "$GITHUB_OUTPUT"
+          go true "Publishing $edits edit(s)."
+
+      - name: Merge content into main (locally)
+        if: steps.check.outputs.go == 'true'
+        run: |
+          git config user.name "BiomEdit Publisher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          {
+            echo "Publish content (${{ steps.check.outputs.edits }} edits)"
+            echo
+            # Keystatic commits as its bot; the editor is in the Co-authored-by trailer.
+            git log --no-merges --format='%s%x09%(trailers:key=Co-authored-by,valueonly,separator=%x2C )%x09%an' "origin/main..origin/$CONTENT_BRANCH" \
+              | awk -F'\t' '{ who = ($2 != "") ? $2 : $3; gsub(/ <[^>]*>/, "", who); print "- " $1 " (" who ")" }'
+          } > "$RUNNER_TEMP/msg"
+          git merge --no-ff -F "$RUNNER_TEMP/msg" "origin/$CONTENT_BRANCH"
+
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.go == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check the site builds
+        if: steps.check.outputs.go == 'true'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Push to main
+        if: steps.check.outputs.go == 'true'
+        # content is deliberately left where it is: moving it would make any
+        # open Keystatic tab fail its next save ("Expected branch to point
+        # to ..."). It catches up the next time code is pushed to main.
+        run: git push origin HEAD:main

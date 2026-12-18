@@ -1,0 +1,38 @@
+seo:
+  title: Careers at BiomEdit
+  description: Join BiomEdit's team of pioneers engineering living biologics to prevent disease, treat conditions, and improve animal health.
+intro:
+  eyebrow: BiomEdit / Careers
+  heading: Careers at BiomEdit
+  body: |
+    We’re a team of pioneers who care about the animals, the people who care for them, and the environment we all share. We come from diverse backgrounds, building together, challenging each other and science, to create something genuinely new. We’re united by one mission: to engineer living biologics that prevent disease, treat conditions, and improve animal health.
+vision:
+  eyebrow: Our Vision
+  statement: Transform animal health by creating programmable biologic solutions that advance care and well-being.
+values:
+  eyebrow: Our Values
+  items:
+    - name: Lead With Science
+      description: Evidence comes first. We advance the science, test our assumptions, and let the data determine what we do next.
+    - name: Execute With Clarity
+      description: We move with precision. We are clear about what we are trying to accomplish, what matters most, and who is accountable for delivering it.
+    - name: Build Together
+      description: Complex problems require different disciplines and perspectives to solve them. We are collaborative, we challenge one another, and we share accountability as we work toward better outcomes.
+    - name: Pioneer With Purpose
+      description: We pioneer new approaches in Programmable Veterinary Biologics™, where they can make a meaningful difference in animal health. New technology matters only when it delivers real, measurable impact.
+  image: ../../assets/pages/careers/values/image.jpg
+  imageAlt: BiomEdit scientist in a lab coat and safety glasses using a pipette
+cta:
+  heading: If that speaks to you, we want to hear from you.
+  body: |
+    We’re not actively hiring right now, but we’re always glad to hear from people who believe in what we’re building. Follow us on LinkedIn to stay close to what’s next, or send us a note at [info@biomedit.com](mailto:info@biomedit.com).
+  image: ../../assets/pages/careers/cta/image.jpg
+  imageAlt: BiomEdit team members collaborating in a lab meeting
+  button:
+    label: Email us
+    link: mailto:info@biomedit.com
+address: |
+  BiomEdit, Inc.
+  Indiana Biosciences Research Institute
+  1210 Waterway Blvd., Suite 2000
+  Indianapolis, IN 46202

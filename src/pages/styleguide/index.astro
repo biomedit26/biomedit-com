@@ -1,11 +1,17 @@
 ---
-// /styleguide — unlisted digital style guide for anyone making web, social
-// or digital assets for BiomEdit. Everything renders from the site's own
-// tokens (src/styles/tokens.css), component CSS and components, via
-// src/data/styleguide/*. The same data generates /styleguide.md,
-// /styleguide/prompt.txt, /styleguide/tokens.json and /styleguide/tokens.css.
-// Unlisted: noindex here + X-Robots-Tag in netlify.toml, excluded from the
-// sitemap, not linked from nav/footer. Treat everything on it as public.
+// /styleguide — unlisted digital style guide and toolkit for anyone making
+// web, social or digital assets for BiomEdit. Tools first (post builder,
+// downloads, AI kit), then the full guide. Everything renders from the
+// site's own tokens (src/styles/tokens.css), component CSS and components,
+// via src/data/styleguide/*. The same data generates /styleguide.md,
+// /styleguide/prompt.txt, /styleguide/caption-prompt.txt, the token files,
+// the download kits and /graphics/manifest.json.
+//
+// Behind a light password gate (/styleguide/unlock, shared password): this
+// page is server-rendered so it can check the cookie. The generated files
+// and assets stay ungated so AI tools can fetch them; everything is
+// unlisted (noindex here + X-Robots-Tag in netlify.toml, excluded from the
+// sitemap, not linked from nav/footer). Treat everything on it as public.
 import FieldNotesLayout from '../../layouts/FieldNotesLayout.astro';
 import ModuleSection from '../../components/modules/ModuleSection.astro';
 import Button from '../../components/Button.astro';
@@ -24,26 +30,40 @@ import ModuleBlueText from '../../components/modules/ModuleBlueText.astro';
 import CopyButton from '../../components/styleguide/CopyButton.astro';
 import Placeholder from '../../components/styleguide/Placeholder.astro';
 import DoDont from '../../components/styleguide/DoDont.astro';
+import PostBuilder from '../../components/styleguide/PostBuilder.astro';
+import AssetLibrary from '../../components/styleguide/AssetLibrary.astro';
+import { hasAccess } from '../../utils/styleguideGate';
 import {
   brandColors, deepNavy, neutrals, semanticPairs, typeScale, contrastPairs,
   lineHeights, fontFamily, mobileBreakpoint, hexToRgb, hex,
 } from '../../data/styleguide/tokens';
 import { componentValues as cv } from '../../data/styleguide/componentValues';
 import {
-  meta, contact, changelog, foundation, sections, voiceExamples, principles,
-  logoAssets, graphicAssets, photoExamples, templates, modules, ph, cssText,
+  meta, contact, foundation, sections, voiceExamples, principles,
+  photoExamples, templates, modules, ph, cssText,
 } from '../../data/styleguide/content';
 import { colorRole, neutralRole, stepRole } from '../../data/styleguide/outputs';
+import { kits, kitUrl, logoFiles } from '../../data/styleguide/kits';
+import { coreGraphics } from '../../data/styleguide/graphics';
+
+export const prerender = false;
+if (!hasAccess(Astro.cookies)) return Astro.redirect('/styleguide/unlock/');
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+const aiKit = kits.find((k) => k.id === 'ai')!;
 
 const up = (s: string) => s.toUpperCase();
 const rgb = (h: string) => (hexToRgb(h) ?? []).join(', ');
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
+const tools = [
+  ['make', 'Make a post'], ['assets', 'Download assets'], ['ai', 'Use with AI'],
+];
 const toc = [
-  ['introduction', 'Introduction'], ['foundation', 'Brand foundation'], ['logo', 'Logo'],
+  ['foundation', 'Brand foundation'], ['logo', 'Logo'],
   ['color', 'Color'], ['typography', 'Typography'], ['imagery', 'Imagery and graphics'],
   ['components', 'UI components'], ['modules', 'Content modules'], ['templates', 'Digital templates'],
-  ['voice', 'Voice and copy'], ['principles', 'Guiding principles'],
+  ['voice', 'Voice and copy'], ['principles', 'Guiding principles'], ['about', 'About this guide'],
 ];
 
 // Copyable snippets that reproduce each component outside the codebase,
@@ -100,68 +120,90 @@ const snippets = {
 const labPhoto = '/images/082626_BiomEdit_039.jpg';
 const labAlt = 'BiomEdit scientists in lab coats and safety glasses working at lab equipment';
 
-const graphicBg: Record<string, string> = {
-  'flowing-data-final.svg': 'var(--cool-100)',
-  'flowing-data-white.svg': 'var(--navy-deep-bg)',
-  'flowing-data-sky.svg': 'var(--color-teal)',
-  'flowing-data-navy-teal.svg': '#FFFFFF',
-  'flowing-data-warm-to-cool.svg': '#FFFFFF',
-  'flowing-data-warm-to-cool-dark.svg': 'var(--cool-800)',
-};
-const fileName = (p: string) => p.split('/').pop() ?? '';
 ---
-<FieldNotesLayout title="Digital style guide" description="BiomEdit's digital style guide: brand rules, color, type, components and AI-ready files for building digital assets." noindex>
+<FieldNotesLayout title="Digital style guide" description="BiomEdit's digital style guide: a post builder, logos and graphics, AI-ready files and the brand rules for building digital assets." noindex>
   <div id="sg-live" class="sg-visually-hidden" role="status" aria-live="polite"></div>
 
   <div class="sg-header">
     <p class="sg-eyebrow">Version {meta.version} · Updated {meta.lastUpdated}</p>
     <h1>BiomEdit digital style guide</h1>
-    <p class="sg-lead">For anyone creating web, social or digital assets for BiomEdit, by hand or with an AI tool. Every value here comes from the live website code. Print and stationery are covered in the Brand Guidelines deck.</p>
+    <p class="sg-lead">Make an on-brand social post in a minute, download logos and graphics, or brief an AI tool. The full brand rules follow below. Print and stationery are covered in the Brand Guidelines deck.</p>
+    <ul class="sg-quick">
+      <li><a href="#make"><strong>Make a post</strong><span>Pick a size, a background or photo, type your words, download.</span></a></li>
+      <li><a href="#assets"><strong>Download assets</strong><span>Logos, E mark, 30 background graphics and ready-made kits.</span></a></li>
+      <li><a href="#ai"><strong>Use with AI</strong><span>A kit and prompts for ChatGPT, Claude and Copilot.</span></a></li>
+    </ul>
   </div>
 
   <div class="sg-layout">
     <nav class="sg-toc" aria-label="Style guide sections">
       <details open>
         <summary>On this page</summary>
+        <p class="sg-toc-h">Tools</p>
+        <ol>{tools.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+        <p class="sg-toc-h">Brand guide</p>
         <ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
       </details>
     </nav>
 
     <div class="sg-body">
 
-      <!-- 1. Introduction -->
+      <!-- Tools: post builder -->
       <ModuleSection>
-        <section id="introduction" class="sg-section" aria-labelledby="introduction-h">
-          <p class="sg-eyebrow">Introduction</p>
-          <h2 id="introduction-h">How to use this guide</h2>
-
-          <div class="sg-ai" id="ai">
-            <h3 id="ai-h">Using this guide with AI</h3>
-            <ul class="sg-ai-list">
-              <li>
-                <div><strong>prompt.txt</strong>: a short brief to paste into ChatGPT, Claude, Copilot or Canva before your request. Covers voice, color, type, layout and the must-nots.</div>
-                <div class="sg-ai-actions"><CopyButton src="/styleguide/prompt.txt" label="prompt.txt" visibleLabel="Copy prompt" /><a href="/styleguide/prompt.txt">View</a></div>
-              </li>
-              <li>
-                <div><strong>styleguide.md</strong>: the whole guide as one Markdown file, every rule and value in plain text. Attach or paste it when the tool accepts long context.</div>
-                <div class="sg-ai-actions"><CopyButton src="/styleguide.md" label="styleguide.md" visibleLabel="Copy guide" /><a href="/styleguide.md">View</a></div>
-              </li>
-              <li>
-                <div><strong>tokens.json</strong> and <strong>tokens.css</strong>: the design tokens for developers and design tools.</div>
-                <div class="sg-ai-actions"><a href="/styleguide/tokens.json">tokens.json</a><a href="/styleguide/tokens.css">tokens.css</a></div>
-              </li>
-            </ul>
-          </div>
-
-          <p>Each section gives the rule in words with exact values, then shows it. Anything marked <Placeholder text="[Placeholder — …]" /> is not decided yet. Leave it flagged and don&rsquo;t invent a value.</p>
-          <dl class="sg-contact">
-            <dt>Contact</dt><dd><Placeholder text={contact.name} /> · <Placeholder text={contact.email} /></dd>
-            <dt>Source files</dt><dd><Placeholder text={contact.files} /></dd>
-          </dl>
-          <h3 id="changelog">Changelog</h3>
-          <ul>{changelog.map((c) => <li><strong>{c.date}</strong>: {c.note}</li>)}</ul>
+        <section id="make" class="sg-section" aria-labelledby="make-h">
+          <p class="sg-eyebrow">Make a post</p>
+          <h2 id="make-h">Make a social post in five steps</h2>
+          <p>Pick a size, a background graphic or your own photo, and type your words. The logo, colors, type sizes and layout follow the brand rules for you, and the checklist flags anything off-brand before you post.</p>
+          <PostBuilder />
         </section>
       </ModuleSection>
+
+      <!-- Tools: downloads -->
+      <ModuleSection>
+        <section id="assets" class="sg-section" aria-labelledby="assets-h">
+          <p class="sg-eyebrow">Download assets</p>
+          <h2 id="assets-h">Logos, graphics and kits</h2>
+          <AssetLibrary />
+        </section>
+      </ModuleSection>
+
+      <!-- Tools: AI -->
+      <ModuleSection>
+        <section id="ai" class="sg-section" aria-labelledby="ai-h">
+          <p class="sg-eyebrow">Use with AI</p>
+          <h2 id="ai-h">AI for the words, our files for the look</h2>
+          <ol class="sg-steps">
+            <li><strong>Download the AI starter kit.</strong> The brand prompt, the logos and four backgrounds, in one small zip. <a class="sg-inline-btn" href={kitUrl(aiKit)} download>Download AI starter kit</a></li>
+            <li><strong>Start a new chat</strong> in ChatGPT, Claude, Copilot or Gemini and drag in <code>prompt.txt</code> plus the logo and background files you want.</li>
+            <li><strong>Ask for what you need</strong>, for example: &ldquo;Write three LinkedIn posts about our USDA conditional license.&rdquo;</li>
+          </ol>
+          <p class="sg-note">AI image tools redraw logos and invent their own graphics, so don&rsquo;t ask them for the finished image. Make the image in the <a href="#make">post builder</a> and use AI to write the post.</p>
+          <ul class="sg-ai-list">
+            <li>
+              <div><strong>LinkedIn post prompt</strong>: paste it, fill in the topic, and get three versions of the post, each with an image headline for the post builder.</div>
+              <div class="sg-ai-actions"><CopyButton src="/styleguide/caption-prompt.txt" label="caption-prompt.txt" visibleLabel="Copy prompt" /><a href="/styleguide/caption-prompt.txt">View</a></div>
+            </li>
+            <li>
+              <div><strong>Brand prompt</strong> (prompt.txt): the brand rules for any AI tool. Paste it before your request, or attach it with the files.</div>
+              <div class="sg-ai-actions"><CopyButton src="/styleguide/prompt.txt" label="prompt.txt" visibleLabel="Copy prompt" /><a href="/styleguide/prompt.txt">View</a></div>
+            </li>
+            <li>
+              <div><strong>Full guide</strong> (styleguide.md): every rule and value in one text file, with links to every asset. For tools that accept long documents.</div>
+              <div class="sg-ai-actions"><CopyButton src="/styleguide.md" label="styleguide.md" visibleLabel="Copy guide" /><a href="/styleguide.md">View</a></div>
+            </li>
+            <li>
+              <div><strong>tokens.json</strong>, <strong>tokens.css</strong> and <strong>manifest.json</strong>: design tokens and the graphics list, for developers and design tools.</div>
+              <div class="sg-ai-actions"><a href="/styleguide/tokens.json">tokens.json</a><a href="/styleguide/tokens.css">tokens.css</a><a href="/graphics/manifest.json">manifest.json</a></div>
+            </li>
+          </ul>
+        </section>
+      </ModuleSection>
+
+      <div class="sg-divider">
+        <p class="sg-eyebrow">The full brand guide</p>
+        <h2>Rules and reference</h2>
+        <p>Everything the tools above follow, for anyone building something bigger: web pages, decks and campaigns. Each section gives the rule in words with exact values, then shows it.</p>
+      </div>
 
       <!-- 2. Brand foundation -->
       <ModuleSection>
@@ -197,8 +239,14 @@ const fileName = (p: string) => p.split('/').pop() ?? '';
               <img src="/styleguide/assets/biomedit-logo-white.svg" alt="BiomEdit logo, reversed in white" width="246" height="60" />
               <figcaption class="is-dark">Reversed, on dark</figcaption>
             </figure>
-            <div><Placeholder block text={ph('one-color logo artwork')} /></div>
-            <div><Placeholder block text={ph('E mark artwork')} /></div>
+            <figure class="sg-logo-tile" style="background:#FFFFFF;">
+              <img class="is-mark" src="/styleguide/assets/biomedit-mark-colour.svg" alt="BiomEdit E mark, full colour" width="38" height="80" />
+              <figcaption>E mark, full colour</figcaption>
+            </figure>
+            <figure class="sg-logo-tile" style={`background:${hex('--navy-deep-bg')};`}>
+              <img class="is-mark" src="/styleguide/assets/biomedit-mark-white.svg" alt="BiomEdit E mark, reversed in white" width="38" height="80" />
+              <figcaption class="is-dark">E mark, reversed</figcaption>
+            </figure>
           </div>
 
           <h3 id="logo-files">Files</h3>
@@ -206,10 +254,10 @@ const fileName = (p: string) => p.split('/').pop() ?? '';
             <table>
               <thead><tr><th scope="col">File</th><th scope="col">When to use it</th></tr></thead>
               <tbody>
-                {logoAssets.map((a) => (
+                {logoFiles.map((a) => (
                   <tr>
-                    <td>{a.placeholder ? a.label : <a href={a.file} download>{a.label}</a>}</td>
-                    <td>{a.placeholder ? <Placeholder text={a.use} /> : a.use}</td>
+                    <td><a href={a.file} download>{a.label}</a></td>
+                    <td>{a.use}</td>
                   </tr>
                 ))}
               </tbody>
@@ -384,19 +432,10 @@ const fileName = (p: string) => p.split('/').pop() ?? '';
           </div>
 
           <h3 id="imagery-graphic">The flowing data graphic</h3>
-          <p>Reads left to right: raw data, then the engineering, then one node, the licensed product.</p>
-          <div class="sg-graphics">
-            {graphicAssets.map((g) => (
-              <figure class="sg-graphic">
-                <div class="sg-graphic-art" style={`background:${graphicBg[fileName(g.file)] ?? '#FFFFFF'};`}>
-                  <img src={g.file} alt={`Flowing data graphic, ${g.label.toLowerCase()} colorway`} width="1920" height="1080" loading="lazy" />
-                </div>
-                <figcaption>
-                  <strong>{g.label}</strong> <a href={g.file} download>Download SVG</a>
-                  <span class="sg-path"><code>{g.file}</code> <CopyButton text={`${meta.url.replace(/\/styleguide\/$/, '')}${g.file}`} label={`${fileName(g.file)} URL`} /></span>
-                  <span>{g.use}</span>
-                </figcaption>
-              </figure>
+          <p>Reads left to right: raw data, then the engineering, then one node, the licensed product. Each version is made for one background color, and the social crops zoom in on one movement with space for text. All 30 are in <a href="#assets-backgrounds">Download assets</a>.</p>
+          <div class="sg-graphic-strip">
+            {coreGraphics.filter((g) => g.category === 'duotone' || g.name.includes('neutral-white')).map((g) => (
+              <img src={g.files.thumb} alt={`Flowing data graphic, ${g.label.toLowerCase()} version`} width="1920" height="1080" loading="lazy" style={`background:${g.bgHex};`} />
             ))}
           </div>
 
@@ -520,7 +559,7 @@ const fileName = (p: string) => p.split('/').pop() ?? '';
                   <h3 class="sg-template-name">{t.name}</h3>
                   <p class="sg-template-size">{t.size} px</p>
                   <p>{t.use}</p>
-                  <Placeholder text={ph(`${t.name} file`)} />
+                  {t.group === 'Social' ? <a href="#make">Make it in the post builder</a> : <Placeholder text={ph(`${t.name} file`)} />}
                 </div>
               );
             })}
@@ -554,6 +593,19 @@ const fileName = (p: string) => p.split('/').pop() ?? '';
           <ol class="sg-principles">
             {principles.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
           </ol>
+        </section>
+      </ModuleSection>
+
+      <!-- 12. About -->
+      <ModuleSection>
+        <section id="about" class="sg-section" aria-labelledby="about-h">
+          <p class="sg-eyebrow">About this guide</p>
+          <h2 id="about-h">Version {meta.version}</h2>
+          <p>Every value here comes from the live website code. Anything marked <Placeholder text="[Placeholder — …]" /> is not decided yet. Leave it flagged and don&rsquo;t invent a value.</p>
+          <dl class="sg-contact">
+            <dt>Contact</dt><dd><Placeholder text={contact.name} /> · <Placeholder text={contact.email} /></dd>
+            <dt>Source files</dt><dd><Placeholder text={contact.files} /></dd>
+          </dl>
         </section>
       </ModuleSection>
     </div>
@@ -603,9 +655,26 @@ const fileName = (p: string) => p.split('/').pop() ?? '';
   .sg-role { color: var(--text-secondary); font-size: 14px; }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; }
 
-  .sg-ai { background: #FFFFFF; border: 1px solid var(--cool-200); border-radius: 6px; padding: 24px 28px; margin: 1.5rem 0 2rem; }
-  .sg-ai h3 { margin-top: 0; }
-  .sg-ai-list { list-style: none; padding: 0; margin: 0; }
+  .sg-quick { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: none; }
+  .sg-quick a { display: flex; flex-direction: column; gap: 6px; height: 100%; box-sizing: border-box; padding: 18px 20px; background: #FFFFFF; border: 1px solid var(--cool-200); border-radius: 6px; text-decoration: none; color: var(--cool-900); }
+  .sg-quick a:hover { border-color: var(--color-navy); }
+  .sg-quick a:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; }
+  .sg-quick strong { color: var(--color-navy); font-size: 18px; }
+  .sg-quick span { font-size: 14px; line-height: 1.45; color: var(--text-secondary); }
+  .sg-toc-h { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); margin: 1rem 0 0.5rem; }
+  .sg-divider { padding: 2.5rem 0 1rem; border-top: 3px solid var(--color-navy); margin-top: 1rem; }
+  .sg-divider h2 { font-size: var(--text-h4); line-height: 1.2; margin: 0 0 1rem; }
+  .sg-divider p { font-size: 16px; line-height: 1.5; max-width: 72ch; }
+  .sg-steps { padding-left: 1.25rem; margin: 1rem 0; }
+  .sg-steps li { margin-bottom: 0.75rem; }
+  .sg-inline-btn { display: inline-block; margin: 8px 0 0; font-weight: 700; font-size: 15px; padding: 10px 16px; border-radius: 4px; background: var(--color-amber); color: var(--cool-900); text-decoration: none; }
+  .sg-inline-btn:hover { opacity: 0.75; }
+  .sg-note { background: #FFFFFF; border: 1px solid var(--cool-200); border-left: 3px solid var(--color-teal); border-radius: 4px; padding: 12px 16px; }
+  .sg-graphic-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 1rem 0 1.5rem; }
+  .sg-graphic-strip img { width: 100%; height: auto; border-radius: 4px; display: block; }
+  .sg-logo-tile img.is-mark { height: 80px; width: auto; margin-top: -10px; margin-bottom: 22px; }
+  .sg-ai-list { list-style: none; padding: 0; margin: 1.5rem 0 0; background: #FFFFFF; border: 1px solid var(--cool-200); border-radius: 6px; padding: 0 20px; }
+  .sg-ai-list li:first-child { border-top: 0; }
   .sg-ai-list li { display: flex; justify-content: space-between; gap: 24px; align-items: center; padding: 14px 0; border-top: 1px solid var(--cool-200); max-width: none; }
   .sg-ai-actions { display: flex; gap: 12px; align-items: center; flex-shrink: 0; font-size: 14px; font-weight: 700; }
   .sg-contact { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 1.5rem 0; }
@@ -663,12 +732,6 @@ const fileName = (p: string) => p.split('/').pop() ?? '';
   .sg-serif { font-family: 'PT Serif', serif; font-style: italic; font-size: var(--text-h4); line-height: 1.25; border-left: none; padding: 0; margin: 1rem 0; }
   .sg-caption-note { font-size: 14px; color: var(--text-secondary); }
 
-  .sg-graphics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  .sg-graphic { margin: 0; }
-  .sg-graphic-art { border: 1px solid var(--cool-200); border-radius: 6px; overflow: hidden; }
-  .sg-graphic-art img { display: block; width: 100%; height: auto; }
-  .sg-graphic figcaption { display: flex; flex-direction: column; gap: 6px; font-size: 14px; margin-top: 10px; }
-  .sg-path { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--text-secondary); }
   .sg-photo-ph { margin: 0; }
   .sg-photo-ph figcaption { font-size: 14px; margin-top: 8px; }
 
@@ -718,9 +781,10 @@ const fileName = (p: string) => p.split('/').pop() ?? '';
     .sg-toc details { border: 1px solid var(--cool-200); border-radius: 6px; background: #FFFFFF; padding: 12px 16px; }
     .sg-grid-4 { grid-template-columns: repeat(2, 1fr); }
     .sg-borders { grid-template-columns: 1fr; }
+    .sg-quick { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 700px) {
-    .sg-grid-2, .sg-graphics, .sg-grid-4, .sg-misuse { grid-template-columns: 1fr; }
+    .sg-grid-2, .sg-grid-4, .sg-misuse { grid-template-columns: 1fr; }
     .sg-ai-list li { flex-direction: column; align-items: flex-start; }
     .sg-scale-row, .sg-clearspace { grid-template-columns: 1fr; }
     .sg-module-frame { padding: 0 12px 12px; }

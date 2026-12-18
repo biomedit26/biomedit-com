@@ -1,0 +1,32 @@
+seo:
+  title: Patents and Publications
+  description: Peer-reviewed science and intellectual property behind BiomEdit's Programmable Veterinary Biologics™ platform.
+intro:
+  eyebrow: BiomEdit / Patents and Publications
+  heading: Peer-reviewed science and protected IP behind our platform
+  body: |
+    From strain engineering to field performance, our work is published in peer-reviewed scientific journals and covered by a comprehensive intellectual property (IP) strategy.
+publications:
+  heading: Peer-reviewed publications from our scientists.
+  featuredEyebrow: Latest Publication
+  featuredLinkLabel: Read the paper
+patents:
+  heading: A selection of patents securing our Programmable Veterinary Biologics™ platform.
+  body: |
+    BiomEdit has been issued several patents over the past four years, including two recent U.S. patents: “**Genetically Modified Lactobacillus and Uses Thereof**” (U.S. Patent 12,599,637) and “**Probiotic Compositions Comprising Lactobacillus reuteri Strains and Methods of Use**” (U.S. Patent 12,427,174). Each establishes protection for engineered Lactobacillus reuteri strains, including composition of matter and methods of use, and systems used to deliver biologically active molecules directly within the host. These patents are part of our Programmable Veterinary Biologics platform.
+  items:
+    - number: U.S. Patent 12,599,637
+      title: Genetically Modified Lactobacillus and Uses Thereof
+    - number: U.S. Patent 12,427,174
+      title: Probiotic Compositions Comprising Lactobacillus reuteri Strains and Methods of Use
+  coverageHeading: 'These two patents cover:'
+  coverage:
+    - Engineered Lactobacillus reuteri strains capable of expressing therapeutic biomolecules in situ.
+    - Delivery systems enabling localized and sustained payload expression.
+    - Expression of biologically active proteins, including novel antibodies targeting Clostridium perfringens, a significant pathogen in animal health.
+    - Applications across multiple species, spanning livestock, pets and human health.
+closing:
+  heading: Want to learn more about BiomEdit?
+  button:
+    label: View our pipeline
+    link: /pipeline
