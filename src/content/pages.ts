@@ -3,6 +3,7 @@
 // fixed; these schemas mirror src/cms/<page>.ts field for field. Images
 // live in src/assets/pages/<page> and are resized at build.
 import { defineCollection, z } from 'astro:content';
+import { focusAreas, speciesOptions, STAGE_COUNT, type FocusArea, type Species } from '../data/pipelineOptions';
 import { button, closing, imageWithAlt, intro, optionalText, photo, richText, seo } from './pageSchema';
 
 const home = defineCollection({
@@ -226,6 +227,48 @@ const contact = defineCollection({
     }),
 });
 
+// Mirrors src/cms/pipeline.ts. The focus area and species lists live in
+// src/data/pipelineOptions.ts.
+const pipeline = defineCollection({
+  type: 'data',
+  schema: ({ image }) => {
+    const stage = z.object({ eyebrow: z.string(), label: z.string() });
+    return z.object({
+      seo: seo(image),
+      intro: z.object({ eyebrow: optionalText, heading: z.string(), body: richText, button, secondButton: button }),
+      spotlight: z.object({
+        eyebrow: optionalText,
+        heading: z.string(),
+        facts: z.array(z.object({ text: richText })),
+        ...imageWithAlt(image),
+        button,
+      }),
+      focus: z.object({ heading: z.string(), body: richText }),
+      stages: z.object({ stage1: stage, stage2: stage, stage3: stage, stage4: stage, stage5: stage, stage6: stage }),
+      programs: z.object({
+        cards: z.array(
+          z.object({
+            name: z.string(),
+            region: optionalText,
+            focusArea: z.enum(focusAreas.map((f) => f.value) as [FocusArea, ...FocusArea[]]),
+            species: z.enum(speciesOptions.map((s) => s.value) as [Species, ...Species[]]),
+            // The CMS dropdown stores the column as text ('1' to '6').
+            stage: z.coerce.number().int().min(1).max(STAGE_COUNT),
+            mechanism: z.string(),
+            stageNote: optionalText,
+            description: richText,
+            link: button,
+            homeName: optionalText,
+          }),
+        ),
+        legend: optionalText,
+        speciesNote: optionalText,
+      }),
+      closing,
+    });
+  },
+});
+
 export const pageCollections = {
   careers,
   contact,
@@ -235,6 +278,7 @@ export const pageCollections = {
   'team-page': teamPage,
   'board-page': boardPage,
   science,
+  pipeline,
   products,
   publications,
   'publications-page': publicationsPage,

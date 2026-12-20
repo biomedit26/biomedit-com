@@ -4,8 +4,9 @@
 //
 // Not editable here, on purpose:
 //  - Section order, layout, icons and the background artwork (design).
-//  - The pipeline rows under the lead program: they will come from the
-//    Pipeline content model (CMS phase 4).
+//  - The pipeline rows under the lead program: they list the cards on
+//    the Pipeline page that have a "Name on the Home page", so they're
+//    edited there.
 //  - The partner logo grid: it shows the logos from the Investors &
 //    Partners page, so they're edited there.
 //  - The news list: always the three most recent posts.

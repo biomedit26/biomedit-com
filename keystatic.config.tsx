@@ -6,6 +6,7 @@ import { about } from './src/cms/about';
 import { teamPage, boardPage } from './src/cms/teamPage';
 import { science } from './src/cms/science';
 import { publications, publicationsPage } from './src/cms/publications';
+import { pipeline } from './src/cms/pipeline';
 import { products } from './src/cms/products';
 import { investors } from './src/cms/investors';
 import { careers, contact } from './src/cms/careersContact';
@@ -63,7 +64,7 @@ export default config({
   ui: {
     navigation: {
       // Site navigation order.
-      Pages: ['home', 'about', 'teamPage', 'boardPage', 'science', 'publicationsPage', 'products', 'investors', 'careers', 'contact'],
+      Pages: ['home', 'about', 'teamPage', 'boardPage', 'science', 'publicationsPage', 'pipeline', 'products', 'investors', 'careers', 'contact'],
       News: ['news'],
       Publications: ['publications'],
       People: ['leadership', 'team', 'board'],
@@ -203,6 +204,7 @@ export default config({
     boardPage,
     science,
     publicationsPage,
+    pipeline,
     products,
     investors,
     careers,

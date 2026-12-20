@@ -19,6 +19,8 @@
 // Expand/collapse uses native <details>/<summary> so multiple cards can be
 // open independently; the chevron rotates via the [open] attribute, no JS.
 
+import { focusAreas, speciesOptions, type FocusArea, type Species } from '../../data/pipelineOptions';
+
 interface Stage {
   eyebrow: string;
   label: string;
@@ -26,9 +28,9 @@ interface Stage {
 
 interface Candidate {
   id: string;
-  category: 'infectious-disease' | 'chronic-disease' | 'sustainability';
+  category: FocusArea;
   species: string;
-  speciesKey: 'poultry' | 'swine' | 'cattle' | 'cats' | 'dogs';
+  speciesKey: Species;
   mechanism: string;
   description: string;
   stage: number; // 1-indexed, matches `stages` position
@@ -56,19 +58,10 @@ interface Props {
 
 const { stages, candidates, footnote, legend, idPrefix = 'pt', labelFootnote } = Astro.props;
 
-const categories = [
-  { key: 'infectious-disease', label: 'Infectious Disease', color: 'var(--color-teal)' },
-  { key: 'chronic-disease', label: 'Chronic Disease', color: 'var(--color-amber)' },
-  { key: 'sustainability', label: 'Sustainability', color: 'var(--color-green)' },
-] as const;
-
-const speciesList = [
-  { key: 'poultry', label: 'Poultry' },
-  { key: 'swine', label: 'Swine' },
-  { key: 'cattle', label: 'Cattle' },
-  { key: 'cats', label: 'Cats' },
-  { key: 'dogs', label: 'Dogs' },
-] as const;
+// The focus areas and species are one shared list (also the CMS dropdowns).
+// Each needs a matching filter rule in the styles below.
+const categories = focusAreas.map((f) => ({ key: f.value, label: f.label, color: `var(--color-${f.color})` }));
+const speciesList = speciesOptions.map((s) => ({ key: s.value, label: s.label }));
 ---
 <div class="pipeline-tracker">
   <input type="radio" name={`${idPrefix}-filter`} id={`${idPrefix}-all`} class="filter-input" checked />

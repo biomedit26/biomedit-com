@@ -13,6 +13,7 @@
 
 import { Image } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
+import { focusAreas } from '../data/pipelineOptions';
 import { responsiveProps, resizedSrc } from '../utils/images';
 import { inlineText, linkAttrs, richParagraphs } from '../utils/richText';
 import ModuleDarkText from './modules/ModuleDarkText.astro';
@@ -46,23 +47,20 @@ const quotePhotos = [
   { src: await resizedSrc(quote.photoTwo.image), alt: quote.photoTwo.imageAlt, ratio: '2/3' as const },
 ];
 
-// Not in the CMS yet: these rows will come from the Pipeline content
-// model (CMS phase 4).
-const pipelineRows = [
-  {
-    category: 'Infectious Disease',
-    slug: 'infectious-disease',
-    codes: [
-      { code: 'CPerf LLV*', href: '/products' },
-      { code: 'BE-118' },
-      { code: 'BE-119' },
-      { code: 'BEX1 (BiomElix® One)' },
-    ],
-    color: 'teal' as const,
-  },
-  { category: 'Sustainability', slug: 'sustainability', codes: [{ code: 'BE-017' }, { code: 'BE-117' }], color: 'green' as const },
-  { category: 'Chronic Disease', slug: 'chronic-disease', codes: [{ code: 'BE-105' }, { code: 'BE-122' }], color: 'amber' as const },
-];
+// The rows under the lead program come from the Pipeline page's cards
+// (Pages → Pipeline in the CMS): a card is listed here when it has a
+// "Name on the Home page", once per name, in the cards' order. A focus
+// area with nothing to list is left out.
+const pipelineCards = (await getEntry('pipeline', 'page'))!.data.programs.cards;
+const PIPELINE_ROW_ORDER = ['infectious-disease', 'sustainability', 'chronic-disease'] as const;
+const pipelineRows = PIPELINE_ROW_ORDER.map((slug) => {
+  const area = focusAreas.find((f) => f.value === slug)!;
+  const names = new Set<string>();
+  const codes = pipelineCards
+    .filter((card) => card.focusArea === slug && card.homeName && !names.has(card.homeName) && names.add(card.homeName))
+    .map((card) => ({ code: card.homeName!, href: shows(card.link) ? card.link.link : undefined }));
+  return { category: area.label, slug, codes, color: area.color };
+}).filter((row) => row.codes.length > 0);
 
 const categoryLabels: Record<'press-release' | 'article' | 'event' | 'in-the-news' | 'videos-podcasts', string> = {
   'press-release': 'Press Release',

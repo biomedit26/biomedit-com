@@ -13,20 +13,22 @@ Start each work session from this file; tick items off as they land.
 
 ## Publishing (phase 0)
 
+All in place and in use (checked 2026-12-20: `content` exists and is the default branch, its branch deploy is live, `/publish` shows the sign-in form, and content has been published to `main` twice).
+
 | Piece | Where | Status |
 |---|---|---|
-| `content` branch, where editors save | GitHub | to do: create from `main` |
-| Free branch deploy at `content--biomedit.netlify.app` | Netlify: Site configuration → Build & deploy → Branches and deploy contexts → Branch deploys → add `content` | to do (Netlify dashboard) |
+| `content` branch, where editors save | GitHub | done |
+| Free branch deploy at `content--biomedit.netlify.app` | Netlify: Site configuration → Build & deploy → Branches and deploy contexts → Branch deploys → add `content` | done |
 | Publish workflow: hourly check; publishes after 2h of no saves, max 3/day, only if the site builds; also merges `main` into `content` after code pushes | `.github/workflows/publish-content.yml` | built |
-| Editor page: what's waiting, when it goes live, "Publish now" | `/publish` (`src/pages/publish.astro`, `src/utils/publishing.ts`) | built; needs env vars |
-| Netlify env vars `PUBLISH_PASSWORD` and `GITHUB_PUBLISH_TOKEN` | Netlify: Site configuration → Environment variables | to do |
-| Fine-grained GitHub token: this repo only; Actions read/write, Contents read | GitHub: Settings → Developer settings → Fine-grained tokens | to do |
-| Editors open Keystatic on `content` by default: make `content` the repo's default branch (Keystatic opens the default branch; Netlify's production branch stays `main`) | GitHub: repo Settings → General → Default branch | to do, after `content` exists |
+| Editor page: what's waiting, when it goes live, "Publish now" | `/publish` (`src/pages/publish.astro`, `src/utils/publishing.ts`) | built |
+| Netlify env vars `PUBLISH_PASSWORD` and `GITHUB_PUBLISH_TOKEN` | Netlify: Site configuration → Environment variables | done |
+| Fine-grained GitHub token: this repo only; Actions read/write, Contents read | GitHub: Settings → Developer settings → Fine-grained tokens | done |
+| Editors open Keystatic on `content` by default: make `content` the repo's default branch (Keystatic opens the default branch; Netlify's production branch stays `main`) | GitHub: repo Settings → General → Default branch | done |
 | Keystatic preview links point at the `content` branch deploy | `keystatic.config.tsx` | built |
 
 Cost: one production deploy (15 Netlify credits) per editing session, not per save. Branch deploys, failed deploys and checks with nothing to publish are free. GitHub Actions: the hourly check takes seconds; a publish run (with build check) takes about 2 to 3 minutes.
 
-`preview` stays the design/development review branch (currently holding Pipeline Rev 1). It is never merged automatically.
+`preview` stays the design/development review branch, at `preview--biomedit.netlify.app`. It is never merged automatically. Pipeline Rev 1 was reviewed there and went to `main` on 2026-12-20.
 
 ## Phases
 
@@ -64,7 +66,7 @@ How it's built (carry these into later phases):
   - [x] Investors & Partners (`src/cms/investors.ts`): the three logo groups, quote, numbered points, awards and grants, partnering section, trademark note. Home's logo grid reads the same logos.
   - [x] Careers and Contact us (`src/cms/careersContact.ts`): copy, values, images, addresses. The LinkedIn buttons, map and form stay in code.
 
-  Not in this phase: Pipeline (phase 4, page copy included), News (phase 1), FAQ and legal pages (phase 5). The 3 future pages aren't defined yet, so they're out of scope until they are; each would follow the same pattern.
+  Not in this phase: Pipeline (phase 4, page copy included; done), News (phase 1), FAQ and legal pages (phase 5). The 3 future pages aren't defined yet, so they're out of scope until they are; each would follow the same pattern.
 - [x] Page metadata (title, description, share image) on every page above; leadership profiles have an optional search description.
 - [ ] Admin save tests, to run together (with the phase 2 test above):
   - Home: edit a heading, a formatted body and one image; the commit should touch only `src/content/home/page.yaml` and that image.
@@ -80,8 +82,16 @@ How it's built (the pattern every remaining page follows):
 - Blank means hidden: a button with a blank label or link, a blank eyebrow or a blank highlight line is left out of the page.
 - Character limits are the current copy length plus roughly a third to a half, rounded. Adjust per field in `src/cms/<page>.ts` if a limit proves too tight or too loose.
 
+How the CMS screens are laid out (approved 2026-12-20; use it for every new screen):
+- Three levels: a page section is a white card with a large title; smaller groups inside it (a button, a card) keep Keystatic's smaller label; then the fields.
+- `group(label, fields, description?)` in `src/cms/fields.ts` makes a section card. `section()`, `intro()`, `closing()` and `seo()` already use it. Pass `nested: true` to `section()` for a section inside another section.
+- `cardHeading(title, { fields: n })` draws a card around the next n fields that aren't in a group: a lone field at the foot of a page, or the fields of a collection entry (leadership, publications).
+- Both are display-only fields in `src/cms/sectionHeading.tsx`: they store nothing, so content files are unchanged (checked with real saves of Home and a leadership profile). Their keys start with an underscore.
+- The cards rely on how Keystatic nests fields. If a Keystatic update changes that, the cards disappear and the headings stay. `@keystar/ui` (Keystatic's design library) is pinned to the version Keystatic uses.
+- Not restyled: News entries (they use Keystatic's content layout, with fields in a side panel) and the Team members and Board lists (one list each).
+- The first save of a page from the CMS re-wraps long lines in its YAML file. The values don't change; the diff is just larger than the edit.
+
 Left in code, on purpose:
-- Home's pipeline rows under the lead program: they come from the Pipeline content model in phase 4.
 - Icons, section order, colours, background artwork, and Home's news list (always the three most recent posts).
 - The LinkedIn buttons, the Contact page's map and form.
 - Footnote text (`src/data/footnotes.ts`) until phase 5. In CMS text a footnote number is typed as `[^1]`; phase 5 should replace the number with a stable ID.
@@ -94,14 +104,27 @@ Notes for later phases:
 Decided: one set of stats for the site. They're edited under Home → Team and experience, and the Team page reads the same four.
 
 ### 4. Pipeline (built on Rev 1)
-- [ ] Stages: 6 fixed columns, label + name editable.
-- [ ] Cards: product code/name, focus area (dropdown), species (dropdown), mechanism, column (Stage 1 to 6), status note, description, optional link, order within column.
-- [ ] Built against the uncommitted Rev 1 design. Rev 1 isn't approved, so this phase is developed on `preview` (or locally) and ships with Rev 1, never to `main` before approval.
+- [x] Stages: 6 fixed columns, label + name editable.
+- [x] Cards: program name, region, focus area (dropdown), species (dropdown), stage column (1 to 6), mechanism, status line, description, optional link, name on Home. One card per program and region; order within a column is the order of the list.
+- [x] Page copy and metadata: intro and its two buttons, featured-program spotlight (facts, photo, link), focus-area text, key below the grid, species line, closing band.
+- [x] Home's pipeline rows read the same cards: a card is listed on Home when it has a "Name on the Home page", once per name, in card order.
+- [ ] Admin save test: open a card, change its stage column and save; it should move columns on the preview and the commit should touch only `src/content/pipeline/page.yaml`. Then blank one card's "Name on the Home page" and confirm it leaves Home.
+
+How it's built:
+- CMS: `src/cms/pipeline.ts` (Pages → Pipeline). Content: `src/content/pipeline/page.yaml`, schema in `src/content/pages.ts`. The page (`src/pages/pipeline.astro`) maps the cards onto the props `PipelineTracker.astro` already took.
+- Focus areas, species and the column count are one list in `src/data/pipelineOptions.ts`, read by the CMS dropdowns, the page's filters and Home. Adding one is a code change (each needs a colour or a filter rule).
+- Checked against the previous build: the Pipeline page is pixel-identical apart from the spotlight photo, which is now resized (667 KB PNG to a 46 KB WebP). The three bold links in the focus-area text are now link-then-bold in the markup, which is how Keystatic saves them; they look the same.
+- One visible change on Home: the infectious-disease row now follows the Pipeline order (CPerf LLV*, BEX1, BE-119, BE-118; it was CPerf LLV*, BE-118, BE-119, BEX1).
+- `page.yaml` is stored exactly as Keystatic writes it, so an editor's first save changes only what they edited.
+
+Open content questions (not code):
+- Home still lists "BE-119". Rev 1 split it into BE-119-S and BE-119-D, and added BE-101 for Brazil & ROW. Each is now a "Name on the Home page" field on its card.
+- The FAQ answer on BE-119 and the pipeline footnote (below) predate Rev 1.
 
 ### 5. Remaining scope
-- [ ] FAQ (question, short answer, further paragraphs, optional item list, button, order)
+- [ ] FAQ (question, short answer, further paragraphs, optional item list, button, order). The BE-119 answer still uses the pre-Rev 1 name and wording.
 - [ ] Legal/utility pages (title, last updated, body). Excludes the Cookie Policy, which comes from Termly.
-- [ ] Footnotes with stable IDs; the displayed number comes from order.
+- [ ] Footnotes with stable IDs; the displayed number comes from order. Open copy question from Rev 1: the pipeline disclaimer covers only Stages 1-3 and the FDA/USDA, which leaves out the Brazil and ROW cards at Stages 4 and 5.
 - [ ] Alert bar: on/off, message, link, pages, version ID (maps onto `AnnouncementBar.astro`).
 - [ ] QA pass in the admin, launch checks.
 - [ ] Editor guide + 90-minute walkthrough.
@@ -109,6 +132,7 @@ Decided: one set of stats for the site. They're edited under Home → Team and e
 ## Working notes (Claude Code)
 
 - Model: Fable 5.2 for design-heavy steps (phase 0, content-model decisions, the first page of each pattern). Opus 5.5 for repeat work (moving pages and collections in once the pattern exists). Effort: high.
-- One phase per session; `/clear` between phases and restart from this file. Check `/usage` at the end of each phase.
+- One phase per session by default; `/clear` between phases and restart from this file. More than one is fine when the session is going well (the user's call). Check `/usage` at the end of each phase.
 - No subagents unless asked; build checks and quick click-throughs rather than heavy browser testing.
-- Never commit `src/pages/pipeline.astro` or `src/components/modules/PipelineTracker.astro` to `main` until Rev 1 is approved.
+- To look at the CMS locally without signing in, switch `storage` in `keystatic.config.tsx` to `{ kind: 'local' }` and run a dev server. Saves then write to local files. Switch it back to `cloud` before any commit: local mode must never reach `main`.
+- Don't run a code formatter over the repo: it has no formatter config, and one restyles every file it touches.

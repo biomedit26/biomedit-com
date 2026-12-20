@@ -1,0 +1,231 @@
+seo:
+  title: Pipeline
+  description: >-
+    BiomEdit's pipeline spans infectious disease, sustainability, and chronic
+    disease, built on our Programmable Veterinary Biologics™ platform.
+intro:
+  eyebrow: BiomEdit / Pipeline
+  heading: Making biology programmable for animal health
+  body: >
+    We innovate. We target unmet needs in animal health and develop
+    [Programmable Veterinary Biologics™](/science) to address them.
+  button:
+    label: Explore CPerf LLV* (BE-101)
+    link: /products
+  secondButton:
+    label: Explore Our Platform
+    link: /science
+spotlight:
+  eyebrow: Featured Program — Infectious Disease
+  heading: CPerf LLV* (BE-101) granted USDA Conditional Licensure.[^1]
+  facts:
+    - text: >
+        First [Programmable Veterinary Biologic](/science) to reach commercial
+        launch (Q4 2026).
+    - text: >
+        First engineered probiotic bacterial biologic to achieve conditional
+        licensure for poultry in the United States.
+    - text: >
+        A new non-antibiotic approach for reducing the impact of necrotic
+        enteritis.
+  image: ../../assets/pages/pipeline/spotlight/image.png
+  imageAlt: Close-up of broiler chickens
+  button:
+    label: Learn about CPerf LLV*
+    link: /products
+focus:
+  heading: Three focus areas. One BiomEdit platform.
+  body: >
+    Our [Programmable Veterinary Biologics](/science) platform spans three focus
+    areas: [**infectious disease**](/science#focus-areas),
+    [**sustainability**](/science#focus-areas), and [**chronic
+    disease**](/science#focus-areas). We engineer beneficial bacteria to perform
+    specific biological functions, including producing nanobodies, peptides, or
+    enzymes, or working together as microbial consortia. Our platform also
+    incorporates technology acquired from Folium Science that selectively
+    targets specific bacterial populations already present in the microbiome.
+    These complementary approaches can be applied across livestock and companion
+    animals, with in-house capabilities spanning discovery, development,
+    regulatory, and commercialization.
+stages:
+  stage1:
+    eyebrow: Stage 1
+    label: Discovery / Design
+  stage2:
+    eyebrow: Stage 2
+    label: Candidate Optimization
+  stage3:
+    eyebrow: Stage 3
+    label: In Vivo Proof of Concept
+  stage4:
+    eyebrow: Stage 4
+    label: Pivotal Studies / Scale up
+  stage5:
+    eyebrow: Stage 5
+    label: Regulatory Approval / Launch Readiness
+  stage6:
+    eyebrow: Stage 6
+    label: Commercial
+programs:
+  cards:
+    - name: CPerf LLV*/(BE-101)
+      region: US
+      focusArea: infectious-disease
+      species: poultry
+      stage: '6'
+      mechanism: Nanobody
+      stageNote: Commercial / Conditional USDA licensure
+      description: >
+        A first-in-class engineered probiotic that secretes nanobodies against
+        *Clostridium perfringens* toxins in the broiler gut, helping reduce the
+        impact of necrotic enteritis (NE) on broilers without antibiotics. Has
+        been shown to reduce NE-associated mortality and other NE effects.
+      link:
+        label: Read more
+        link: /products
+      homeName: CPerf LLV*
+    - name: BE-101
+      region: Brazil & ROW
+      focusArea: infectious-disease
+      species: poultry
+      stage: '5'
+      mechanism: Nanobody
+      stageNote: Regulatory Approval / Launch Readiness
+      description: >
+        An engineered probiotic that secretes nanobodies against *Clostridium
+        perfringens* toxins in the broiler gut. A non-antibiotic approach to
+        necrotic enteritis (NE). Regulatory approval for BE-101 as a feed
+        additive in Brazil is in progress.
+      link: {}
+    - name: BEX1 (BiomElix® One)
+      region: Brazil
+      focusArea: infectious-disease
+      species: poultry
+      stage: '5'
+      mechanism: CRISPR-based editing (Guided Biotics®)
+      stageNote: Regulatory Approval / Launch Readiness. Approved by Brazil's MAPA.
+      description: >
+        Built on CRISPR-based technology that is designed to selectively target
+        and remove *Salmonella* by its DNA sequence, while preserving beneficial
+        microbes in the poultry gut microbiome. The BiomElix® One feed
+        ingredient was approved by Brazil's Ministry of Agriculture and
+        Livestock (MAPA) and determined as non-GMO by the Brazil Biotech
+        authority (CTNBio). This product is part of BiomEdit's acquisition of
+        the technology of Folium Science.
+      link: {}
+      homeName: BEX1 (BiomElix® One)
+    - name: BEX1 (BiomElix® One)
+      region: ROW
+      focusArea: infectious-disease
+      species: poultry
+      stage: '4'
+      mechanism: CRISPR-based editing (Guided Biotics®)
+      stageNote: Pivotal Studies / Scale up
+      description: >
+        A feed ingredient built on CRISPR-based technology that is designed to
+        selectively target and remove *Salmonella* by its DNA sequence, while
+        preserving beneficial microbes in the poultry gut microbiome. Regulatory
+        strategy and planning for additional geographies is underway. This
+        product is part of BiomEdit's acquisition of the technology of Folium
+        Science.
+      link: {}
+    - name: BE-119-S
+      region: US
+      focusArea: infectious-disease
+      species: swine
+      stage: '3'
+      mechanism: Enzyme
+      stageNote: In Vivo Proof of Concept
+      description: >
+        A probiotic vectored enzyme therapeutic being developed as a feed
+        additive that aims to reduce *E. coli*-driven diarrhea in piglets and
+        scours in calves, supporting gut health and growth without relying on
+        antibiotics.
+      link: {}
+      homeName: BE-119
+    - name: BE-017
+      region: US
+      focusArea: sustainability
+      species: cattle
+      stage: '3'
+      mechanism: Microbial Consortia
+      stageNote: In Vivo Proof of Concept
+      description: >
+        A tailored microbial consortium that reshapes the rumen microbiome to
+        lower methane emissions in dairy and beef cattle, improving productivity
+        with potential for infrequent dosing in grazing herds.
+      link: {}
+      homeName: BE-017
+    - name: BE-118
+      region: US
+      focusArea: infectious-disease
+      species: poultry
+      stage: '2'
+      mechanism: Nanobody
+      stageNote: Candidate Optimization
+      description: >
+        Probiotic vectored antibodies targeting HA antigens on the avian
+        influenza (HPAI) virus, designed to reduce viral burden and shedding in
+        poultry as a complement or alternative to conventional HPAI prevention.
+      link: {}
+      homeName: BE-118
+    - name: BE-119-D
+      region: US
+      focusArea: infectious-disease
+      species: dogs
+      stage: '2'
+      mechanism: Enzyme
+      stageNote: Candidate Optimization
+      description: >
+        A probiotic vectored enzyme being developed as a pet supplement that
+        aims to promote normal, healthy GI function in dogs, as an alternative
+        to established approaches (antibiotics, steroids, etc.).
+      link: {}
+    - name: BE-117
+      region: US
+      focusArea: sustainability
+      species: cattle
+      stage: '2'
+      mechanism: Nanobody & Peptide
+      stageNote: Candidate Optimization
+      description: >
+        A first-in-class engineered rumen strain that continuously delivers
+        anti-methanogen peptide and nanobody biomolecules directly in the rumen
+        of dairy and beef cattle, reducing enteric methane emissions while
+        improving feed efficiency and productivity.
+      link: {}
+      homeName: BE-117
+    - name: BE-105
+      region: US
+      focusArea: chronic-disease
+      species: cats
+      stage: '2'
+      mechanism: Peptide
+      stageNote: Candidate Optimization / In Vivo Study
+      description: >
+        A first-in-class engineered oral biologic that is designed to deliver
+        sustained GLP-1 receptor agonism effects supporting chronic weight
+        management in cats, with obesity as the initial target and diabetes and
+        dog applications as potential future extensions.
+      link: {}
+      homeName: BE-105
+    - name: BE-122
+      region: US
+      focusArea: chronic-disease
+      species: dogs
+      stage: '1'
+      mechanism: Nanobody
+      stageNote: Discovery / Design
+      description: >
+        Probiotic vectored antibodies designed to treat inflammatory bowel
+        disease (IBD) in dogs, offering a potential alternative or complement to
+        chronic corticosteroid therapy, with possible extension to cats.
+      link: {}
+      homeName: BE-122
+  legend: 'Geography: Countries are named; ROW (Rest of World).'
+  speciesNote: Our programs target challenges in poultry, swine, cattle, dogs, and cats.
+closing:
+  heading: Interested in what’s next for BiomEdit?
+  button:
+    label: Partner with us
+    link: /investors-partners

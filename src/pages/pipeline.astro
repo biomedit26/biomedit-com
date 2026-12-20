@@ -9,210 +9,78 @@ import ModuleBlueText from '../components/modules/ModuleBlueText.astro';
 import Button from '../components/Button.astro';
 import CTALink from '../components/CTALink.astro';
 
-const stages = [
-  { eyebrow: 'Stage 1', label: 'Discovery / Design' },
-  { eyebrow: 'Stage 2', label: 'Candidate Optimization' },
-  { eyebrow: 'Stage 3', label: 'In Vivo Proof of Concept' },
-  { eyebrow: 'Stage 4', label: 'Pivotal Studies / Scale up' },
-  { eyebrow: 'Stage 5', label: 'Regulatory Approval / Launch Readiness' },
-  { eyebrow: 'Stage 6', label: 'Commercial' },
-];
+import { getEntry } from 'astro:content';
+import { speciesLabel } from '../data/pipelineOptions';
+import { resizedSrc, shareImageSrc } from '../utils/images';
+import { closingProps, introProps, shows } from '../utils/pageProps';
+import { inlineText, richInline, richParagraphs } from '../utils/richText';
 
-// Species coverage note: the sitemap indicates humans will be added as a
-// future species — not reflected here or in the footnote below yet.
-const candidates = [
-  // Ordered as in the Throughline Pipeline Rev 1 grid: most advanced stage
-  // first. Every card carries its region (US, Brazil, ROW).
-  {
-    id: 'CPerf LLV*/(BE-101)',
-    region: 'US',
-    category: 'infectious-disease' as const,
-    species: 'Poultry',
-    speciesKey: 'poultry' as const,
-    mechanism: 'Nanobody',
-    stage: 6,
-    stageNote: 'Commercial / Conditional USDA licensure',
-    description: 'A first-in-class engineered probiotic that secretes nanobodies against <em>Clostridium perfringens</em> toxins in the broiler gut, helping reduce the impact of necrotic enteritis (NE) on broilers without antibiotics. Has been shown to reduce NE-associated mortality and other NE effects.',
-    ctaLabel: 'Read more',
-    ctaHref: '/products',
-  },
-  {
-    id: 'BE-101',
-    region: 'Brazil & ROW',
-    category: 'infectious-disease' as const,
-    species: 'Poultry',
-    speciesKey: 'poultry' as const,
-    mechanism: 'Nanobody',
-    stage: 5,
-    stageNote: 'Regulatory Approval / Launch Readiness',
-    description: 'An engineered probiotic that secretes nanobodies against <em>Clostridium perfringens</em> toxins in the broiler gut. A non-antibiotic approach to necrotic enteritis (NE). Regulatory approval for BE-101 as a feed additive in Brazil is in progress.',
-  },
-  {
-    id: 'BEX1 (BiomElix® One)',
-    region: 'Brazil',
-    category: 'infectious-disease' as const,
-    species: 'Poultry',
-    speciesKey: 'poultry' as const,
-    mechanism: 'CRISPR-based editing (Guided Biotics®)',
-    stage: 5,
-    stageNote: "Regulatory Approval / Launch Readiness. Approved by Brazil's MAPA.",
-    description: "Built on CRISPR-based technology that is designed to selectively target and remove <em>Salmonella</em> by its DNA sequence, while preserving beneficial microbes in the poultry gut microbiome. The BiomElix&reg; One feed ingredient was approved by Brazil's Ministry of Agriculture and Livestock (MAPA) and determined as non-GMO by the Brazil Biotech authority (CTNBio). This product is part of BiomEdit's acquisition of the technology of Folium Science.",
-  },
-  {
-    id: 'BEX1 (BiomElix® One)',
-    region: 'ROW',
-    category: 'infectious-disease' as const,
-    species: 'Poultry',
-    speciesKey: 'poultry' as const,
-    mechanism: 'CRISPR-based editing (Guided Biotics®)',
-    stage: 4,
-    stageNote: 'Pivotal Studies / Scale up',
-    description: "A feed ingredient built on CRISPR-based technology that is designed to selectively target and remove <em>Salmonella</em> by its DNA sequence, while preserving beneficial microbes in the poultry gut microbiome. Regulatory strategy and planning for additional geographies is underway. This product is part of BiomEdit's acquisition of the technology of Folium Science.",
-  },
-  {
-    id: 'BE-119-S',
-    region: 'US',
-    category: 'infectious-disease' as const,
-    species: 'Swine',
-    speciesKey: 'swine' as const,
-    mechanism: 'Enzyme',
-    stage: 3,
-    stageNote: 'In Vivo Proof of Concept',
-    description: 'A probiotic vectored enzyme therapeutic being developed as a feed additive that aims to reduce <em>E. coli</em>-driven diarrhea in piglets and scours in calves, supporting gut health and growth without relying on antibiotics.',
-  },
-  {
-    id: 'BE-017',
-    region: 'US',
-    category: 'sustainability' as const,
-    species: 'Cattle',
-    speciesKey: 'cattle' as const,
-    mechanism: 'Microbial Consortia',
-    stage: 3,
-    stageNote: 'In Vivo Proof of Concept',
-    description: 'A tailored microbial consortium that reshapes the rumen microbiome to lower methane emissions in dairy and beef cattle, improving productivity with potential for infrequent dosing in grazing herds.',
-  },
-  {
-    id: 'BE-118',
-    region: 'US',
-    category: 'infectious-disease' as const,
-    species: 'Poultry',
-    speciesKey: 'poultry' as const,
-    mechanism: 'Nanobody',
-    stage: 2,
-    stageNote: 'Candidate Optimization',
-    description: 'Probiotic vectored antibodies targeting HA antigens on the avian influenza (HPAI) virus, designed to reduce viral burden and shedding in poultry as a complement or alternative to conventional HPAI prevention.',
-  },
-  {
-    id: 'BE-119-D',
-    region: 'US',
-    category: 'infectious-disease' as const,
-    species: 'Dogs',
-    speciesKey: 'dogs' as const,
-    mechanism: 'Enzyme',
-    stage: 2,
-    stageNote: 'Candidate Optimization',
-    description: 'A probiotic vectored enzyme being developed as a pet supplement that aims to promote normal, healthy GI function in dogs, as an alternative to established approaches (antibiotics, steroids, etc.).',
-  },
-  {
-    id: 'BE-117',
-    region: 'US',
-    category: 'sustainability' as const,
-    species: 'Cattle',
-    speciesKey: 'cattle' as const,
-    mechanism: 'Nanobody & Peptide',
-    stage: 2,
-    stageNote: 'Candidate Optimization',
-    description: 'A first-in-class engineered rumen strain that continuously delivers anti-methanogen peptide and nanobody biomolecules directly in the rumen of dairy and beef cattle, reducing enteric methane emissions while improving feed efficiency and productivity.',
-  },
-  {
-    id: 'BE-105',
-    region: 'US',
-    category: 'chronic-disease' as const,
-    species: 'Cats',
-    speciesKey: 'cats' as const,
-    mechanism: 'Peptide',
-    stage: 2,
-    stageNote: 'Candidate Optimization / In Vivo Study',
-    description: 'A first-in-class engineered oral biologic that is designed to deliver sustained GLP-1 receptor agonism effects supporting chronic weight management in cats, with obesity as the initial target and diabetes and dog applications as potential future extensions.',
-  },
-  {
-    id: 'BE-122',
-    region: 'US',
-    category: 'chronic-disease' as const,
-    species: 'Dogs',
-    speciesKey: 'dogs' as const,
-    mechanism: 'Nanobody',
-    stage: 1,
-    stageNote: 'Discovery / Design',
-    description: 'Probiotic vectored antibodies designed to treat inflammatory bowel disease (IBD) in dogs, offering a potential alternative or complement to chronic corticosteroid therapy, with possible extension to cats.',
-  },
-];
+// Copy, the stage columns and the program cards come from the CMS
+// (Pages → Pipeline), stored in src/content/pipeline/page.yaml; see
+// src/cms/pipeline.ts for what's editable. Home's pipeline rows read the
+// same cards. Footnote text stays in src/data/footnotes.ts for now.
+const page = (await getEntry('pipeline', 'page'))!.data;
+const { seo, intro, spotlight, focus, programs } = page;
+
+const { stage1, stage2, stage3, stage4, stage5, stage6 } = page.stages;
+const stages = [stage1, stage2, stage3, stage4, stage5, stage6];
+
+// One card per program and region; within a column they keep this order.
+const candidates = programs.cards.map((card) => ({
+  id: card.name,
+  region: card.region || undefined,
+  category: card.focusArea,
+  species: speciesLabel(card.species),
+  speciesKey: card.species,
+  mechanism: card.mechanism,
+  stage: card.stage,
+  stageNote: card.stageNote || undefined,
+  description: richInline(card.description),
+  ...(shows(card.link) ? { ctaLabel: card.link.label, ctaHref: card.link.link } : {}),
+}));
 ---
-<FieldNotesLayout title="Pipeline" description="BiomEdit's pipeline spans infectious disease, sustainability, and chronic disease, built on our Programmable Veterinary Biologics™ platform." active="pipeline">
-  <IntroLead
-    eyebrow="BiomEdit / Pipeline"
-    heading="Making biology programmable for animal health"
-    paragraphs={[
-      "We innovate. We target unmet needs in animal health and develop <a href=\"/science\">Programmable Veterinary Biologics<sup>&trade;</sup></a> to address them.",
-    ]}
-    variant="dark"
-  >
-    <div class="header-ctas">
-      <Button color="amber" variant="filled" href="/products">Explore CPerf LLV* (BE-101)</Button>
-      <CTALink href="/science" tone="onDark">Explore Our Platform</CTALink>
-    </div>
+<FieldNotesLayout title={seo.title} description={seo.description || undefined} image={await shareImageSrc(seo.image)} active="pipeline">
+  <IntroLead {...introProps(intro)} variant="dark">
+    {(shows(intro.button) || shows(intro.secondButton)) && (
+      <div class="header-ctas">
+        {shows(intro.button) && <Button color="amber" variant="filled" href={intro.button.link}>{intro.button.label}</Button>}
+        {shows(intro.secondButton) && <CTALink href={intro.secondButton.link} tone="onDark">{intro.secondButton.label}</CTALink>}
+      </div>
+    )}
   </IntroLead>
-
   <section class="spotlight-section">
     <div class="spotlight">
       <div class="spotlight-text">
-        <p class="eyebrow">Featured Program — Infectious Disease</p>
-        <h2>CPerf LLV* (BE-101) granted USDA Conditional Licensure.<sup>1</sup></h2>
+        {spotlight.eyebrow && <p class="eyebrow" set:html={inlineText(spotlight.eyebrow)} />}
+        <h2 set:html={inlineText(spotlight.heading)} />
         <div class="spotlight-facts">
-          <div class="spotlight-fact">
-            <svg class="fact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12 11 15 16 9"></polyline></svg>
-            <p>First <a href="/science">Programmable Veterinary Biologic</a> to reach commercial launch (Q4 2026).</p>
-          </div>
-          <div class="spotlight-fact">
-            <svg class="fact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12 11 15 16 9"></polyline></svg>
-            <p>First engineered probiotic bacterial biologic to achieve conditional licensure for poultry in the United States.</p>
-          </div>
-          <div class="spotlight-fact">
-            <svg class="fact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12 11 15 16 9"></polyline></svg>
-            <p>A new non-antibiotic approach for reducing the impact of necrotic enteritis.</p>
-          </div>
+          {spotlight.facts.map((fact) => (
+            <div class="spotlight-fact">
+              <svg class="fact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12 11 15 16 9"></polyline></svg>
+              <p set:html={richInline(fact.text)} />
+            </div>
+          ))}
         </div>
-        <CTALink href="/products">Learn about CPerf LLV*</CTALink>
+        {shows(spotlight.button) && <CTALink href={spotlight.button.link}>{spotlight.button.label}</CTALink>}
       </div>
-      <img src="/images/selective-focus-shot-of-indoors-chicken-farm-chic-2023-11-27-05-20-42-utc.png" alt="Close-up of broiler chickens" />
+      <img src={await resizedSrc(spotlight.image)} alt={spotlight.imageAlt} />
     </div>
   </section>
-
   <div class="focus-text">
-    <ModulePlainText
-      heading="Three focus areas. One BiomEdit platform."
-      paragraphs={[
-        'Our <a href="/science">Programmable Veterinary Biologics</a> platform spans three focus areas: <strong><a href="/science#focus-areas">infectious disease</a></strong>, <strong><a href="/science#focus-areas">sustainability</a></strong>, and <strong><a href="/science#focus-areas">chronic disease</a></strong>. We engineer beneficial bacteria to perform specific biological functions, including producing nanobodies, peptides, or enzymes, or working together as microbial consortia. Our platform also incorporates technology acquired from Folium Science that selectively targets specific bacterial populations already present in the microbiome. These complementary approaches can be applied across livestock and companion animals, with in-house capabilities spanning discovery, development, regulatory, and commercialization.',
-      ]}
-    />
+    <ModulePlainText heading={focus.heading} paragraphs={richParagraphs(focus.body)} />
   </div>
-
   <section class="tracker-section">
     <PipelineTracker
       stages={stages}
       candidates={candidates}
-      footnote="Our programs target challenges in poultry, swine, cattle, dogs, and cats."
-      legend="Geography: Countries are named; ROW (Rest of World)."
+      footnote={programs.speciesNote || undefined}
+      legend={programs.legend || undefined}
       labelFootnote={3}
     />
   </section>
-
   <FootnoteList items={[footnotes[1], footnotes[3]]} />
-
   <ModuleBlueText
-    heading="Interested in what&rsquo;s next for BiomEdit?"
-    ctaLabel="Partner with us"
-    ctaHref="/investors-partners"
+    {...closingProps(page.closing)}
     noDivider
     image="/images/jonakoh-_-NPDRGf0w1lw-unsplash.jpg"
     zoom={1.05}
@@ -246,7 +114,7 @@ const candidates = [
   .spotlight-text { padding: 2.5rem 40px; display: flex; flex-direction: column; justify-content: center; }
   .spotlight-text .eyebrow { font-size: var(--text-eyebrow); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-teal); margin: 0 0 1rem; }
   .spotlight-text h2 { font-size: var(--text-h4); margin: 0 0 1rem; color: var(--text-primary); line-height: 1.2; }
-  .spotlight-text h2 sup { font-size: 0.4em; }
+  .spotlight-text h2 :global(sup) { font-size: 0.4em; }
   .spotlight-facts { display: flex; flex-direction: column; gap: 1rem; margin: 0 0 1.5rem; }
   .spotlight-fact { display: flex; align-items: flex-start; gap: 12px; }
   .fact-icon { flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; color: var(--color-teal); }
