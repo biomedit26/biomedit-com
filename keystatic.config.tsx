@@ -1,6 +1,6 @@
 import { config, fields, collection, singleton } from '@keystatic/core';
 import { teamGroups } from './src/data/teamGroups';
-import { PREVIEW } from './src/cms/fields';
+import { PREVIEW, cardHeading } from './src/cms/fields';
 import { home } from './src/cms/home';
 import { about } from './src/cms/about';
 import { teamPage, boardPage } from './src/cms/teamPage';
@@ -145,6 +145,7 @@ export default config({
       columns: ['jobTitle', 'order'],
       previewUrl: `${PREVIEW}/leadership/{slug}`,
       schema: {
+        _profile: cardHeading('Profile', { fields: 2 }),
         name: fields.slug({
           name: { label: 'Name', validation: { isRequired: true } },
           slug: {
@@ -153,20 +154,24 @@ export default config({
           },
         }),
         jobTitle: fields.text({ label: 'Job title', validation: { isRequired: true } }),
+        _photo: cardHeading('Photo', { fields: 2 }),
         headshot: headshot('leadership', 'landscape (3:2)', '1200 × 800 px'),
         headshotAlt: headshotAlt('Portrait of'),
+        _placement: cardHeading('LinkedIn and position', { fields: 2 }),
         linkedin,
         order: fields.integer({
           label: 'Display order',
           description: 'Position on the Team page. 1 comes first.',
           validation: { isRequired: true, min: 1 },
         }),
+        _search: cardHeading('Search and sharing'),
         metaDescription: fields.text({
           label: 'Search description (optional)',
           description: 'One sentence shown under the name in search results and link previews. Leave blank to use “[Name], [job title] at BiomEdit.”',
           multiline: true,
           validation: { length: { max: 200 } },
         }),
+        _bio: cardHeading('Bio'),
         bio: fields.markdoc({
           label: 'Bio',
           description: 'Shown on the person’s profile page. Leave a blank line between paragraphs. Type ™ as a normal character; the site raises it automatically.',

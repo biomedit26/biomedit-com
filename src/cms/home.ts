@@ -10,7 +10,7 @@
 //    Partners page, so they're edited there.
 //  - The news list: always the three most recent posts.
 import { fields, singleton } from '@keystatic/core';
-import { PREVIEW, button, heading, imageWithAlt, richText, section, seo, text } from './fields';
+import { PREVIEW, button, cardHeading, group, heading, imageWithAlt, richText, section, seo, text } from './fields';
 
 const FOLDER = 'home';
 
@@ -56,6 +56,7 @@ export const home = singleton({
       extra: {
         subheading: text('Subheading', 80),
         leadProgram: section('Lead program', {
+          nested: true,
           folder: FOLDER,
           eyebrow: 60,
           heading: 40,
@@ -72,19 +73,16 @@ export const home = singleton({
       button: true,
     }),
 
-    quote: fields.object(
-      {
-        text: text('Quote', 280, {
-          description: 'Include the quotation marks.',
-          multiline: true,
-          required: true,
-        }),
-        attribution: text('Attribution', 80, { description: 'Name, title, company. Leave blank to hide it.' }),
-        photoOne: photo('Photo 1 (landscape)', 'landscape (3:2)', '1200 × 800 px'),
-        photoTwo: photo('Photo 2 (portrait)', 'portrait (2:3)', '800 × 1200 px'),
-      },
-      { label: 'Quote' },
-    ),
+    quote: group('Quote', {
+      text: text('Quote', 280, {
+        description: 'Include the quotation marks.',
+        multiline: true,
+        required: true,
+      }),
+      attribution: text('Attribution', 80, { description: 'Name, title, company. Leave blank to hide it.' }),
+      photoOne: photo('Photo 1 (landscape)', 'landscape (3:2)', '1200 × 800 px'),
+      photoTwo: photo('Photo 2 (portrait)', 'portrait (2:3)', '800 × 1200 px'),
+    }),
 
     partners: section('Investors and partners', { folder: FOLDER, heading: 90, body: 'rich', button: true }),
 
@@ -110,6 +108,7 @@ export const home = singleton({
 
     closing: section('Closing call to action', { folder: FOLDER, heading: 70, button: true }),
 
+    _smallPrint: cardHeading('Small print'),
     trademarkNote: text('Third-party trademark note', 900, {
       description: 'Small print at the foot of the page. Update it when the partner logos change.',
       multiline: true,

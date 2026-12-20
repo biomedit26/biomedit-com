@@ -6,7 +6,7 @@
 // entry. The rest of the page (headings, patents) is the singleton below,
 // stored in src/content/publications-page/page.yaml.
 import { collection, fields, singleton } from '@keystatic/core';
-import { PREVIEW, closing, heading, intro, richText, seo, text } from './fields';
+import { PREVIEW, cardHeading, closing, group, heading, intro, richText, seo, text } from './fields';
 
 export const publications = collection({
   label: 'Publications',
@@ -16,6 +16,7 @@ export const publications = collection({
   columns: ['journal', 'date'],
   previewUrl: `${PREVIEW}/publications`,
   schema: {
+    _paper: cardHeading('Paper', { fields: 4 }),
     title: fields.slug({
       name: { label: 'Title', description: 'The paper’s full title.', validation: { isRequired: true } },
       slug: { label: 'File name', description: 'Filled in from the title. Leave as is.' },
@@ -30,6 +31,7 @@ export const publications = collection({
       description: 'A few sentences. Shown only while this is the newest (featured) paper.',
       multiline: true,
     }),
+    _link: cardHeading('Link and cover', { fields: 2 }),
     link: fields.url({ label: 'Link to the paper', description: 'Full address, e.g. https://doi.org/…', validation: { isRequired: true } }),
     image: fields.image({
       label: 'Journal cover or logo',
@@ -49,31 +51,29 @@ export const publicationsPage = singleton({
   schema: {
     seo: seo('publications'),
     intro: intro('publications'),
-    publications: fields.object(
+    publications: group(
+      'Publications section',
       {
         heading: heading(70),
         featuredEyebrow: text('Label on the newest paper', 30),
         featuredLinkLabel: text('Link label on the newest paper', 30),
       },
-      { label: 'Publications section', description: 'The papers themselves are under Publications in the sidebar.' },
+      'The papers themselves are under Publications in the sidebar.',
     ),
-    patents: fields.object(
-      {
-        heading: heading(110),
-        body: richText('Intro'),
-        items: fields.array(
-          fields.object({ number: text('Patent number', 40, { required: true }), title: text('Title', 140, { required: true, description: 'Without quotation marks; the page adds them.' }) }),
-          { label: 'Patent cards', itemLabel: (props) => `${props.fields.number.value} · ${props.fields.title.value}` },
-        ),
-        coverageHeading: text('Coverage list heading', 60),
-        coverage: fields.array(text('Point', 200, { required: true }), {
-          label: 'Coverage list',
-          description: 'Leave empty to hide the list. Drag to reorder.',
-          itemLabel: (props) => props.value,
-        }),
-      },
-      { label: 'Patents section' },
-    ),
+    patents: group('Patents section', {
+      heading: heading(110),
+      body: richText('Intro'),
+      items: fields.array(
+        fields.object({ number: text('Patent number', 40, { required: true }), title: text('Title', 140, { required: true, description: 'Without quotation marks; the page adds them.' }) }),
+        { label: 'Patent cards', itemLabel: (props) => `${props.fields.number.value} · ${props.fields.title.value}` },
+      ),
+      coverageHeading: text('Coverage list heading', 60),
+      coverage: fields.array(text('Point', 200, { required: true }), {
+        label: 'Coverage list',
+        description: 'Leave empty to hide the list. Drag to reorder.',
+        itemLabel: (props) => props.value,
+      }),
+    }),
     closing: closing(),
   },
 });

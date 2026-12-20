@@ -7,40 +7,37 @@
 // in this order. Logos are stored in public/images/investor-partner as
 // they are (SVGs and small PNGs need no resizing).
 import { fields, singleton } from '@keystatic/core';
-import { PREVIEW, button, closing, heading, imageWithAlt, intro, photo, richText, section, seo, text } from './fields';
+import { PREVIEW, button, cardHeading, closing, group, heading, imageWithAlt, intro, photo, richText, section, seo, text } from './fields';
 
 const FOLDER = 'investors-partners';
 
 const logoGroup = (label: string) =>
-  fields.object(
-    {
-      heading: heading(40),
-      items: fields.array(
-        fields.object({
-          name: fields.slug({
-            name: { label: 'Organisation name', description: 'Read by screen readers in place of the logo.', validation: { isRequired: true } },
-            slug: { label: 'Logo file name', description: 'Filled in from the name. Leave as is; it only needs to be different for each logo in this group.' },
-          }),
-          logo: fields.image({
-            label: 'Logo',
-            description: 'SVG preferred, or a PNG with a transparent background at least 400 px wide.',
-            directory: 'public/images/investor-partner',
-            publicPath: '/images/investor-partner/',
-            validation: { isRequired: true },
-          }),
-          link: fields.url({ label: 'Website (optional)', description: 'Leave blank for a logo that doesn’t link anywhere.' }),
-          small: fields.checkbox({ label: 'Show smaller', description: 'For a logo that looks oversized next to the others.', defaultValue: false }),
+  group(label, {
+    heading: heading(40),
+    items: fields.array(
+      fields.object({
+        name: fields.slug({
+          name: { label: 'Organisation name', description: 'Read by screen readers in place of the logo.', validation: { isRequired: true } },
+          slug: { label: 'Logo file name', description: 'Filled in from the name. Leave as is; it only needs to be different for each logo in this group.' },
         }),
-        {
-          label: 'Logos',
-          description: 'Also shown in the logo grid on Home. Drag to reorder.',
-          slugField: 'name',
-          itemLabel: (props) => props.fields.name.value.name,
-        },
-      ),
-    },
-    { label },
-  );
+        logo: fields.image({
+          label: 'Logo',
+          description: 'SVG preferred, or a PNG with a transparent background at least 400 px wide.',
+          directory: 'public/images/investor-partner',
+          publicPath: '/images/investor-partner/',
+          validation: { isRequired: true },
+        }),
+        link: fields.url({ label: 'Website (optional)', description: 'Leave blank for a logo that doesn’t link anywhere.' }),
+        small: fields.checkbox({ label: 'Show smaller', description: 'For a logo that looks oversized next to the others.', defaultValue: false }),
+      }),
+      {
+        label: 'Logos',
+        description: 'Also shown in the logo grid on Home. Drag to reorder.',
+        slugField: 'name',
+        itemLabel: (props) => props.fields.name.value.name,
+      },
+    ),
+  });
 
 const entries = (label: string) =>
   fields.array(
@@ -59,15 +56,12 @@ export const investors = singleton({
     investors: logoGroup('Logos: investors (large, top row)'),
     partnerships: logoGroup('Logos: partnerships and grants'),
     launchPartners: logoGroup('Logos: launch partners'),
-    quote: fields.object(
-      {
-        text: text('Quote', 480, { description: 'Include the quotation marks.', multiline: true, required: true }),
-        attribution: text('Attribution', 80, { description: 'Name, title, company. Leave blank to hide it.' }),
-        photoOne: photo(FOLDER, 'Photo 1 (large)', 'landscape (cropped to fit)', '1200 px wide'),
-        photoTwo: photo(FOLDER, 'Photo 2 (small)', 'landscape (cropped to fit)', '800 px wide'),
-      },
-      { label: 'Quote' },
-    ),
+    quote: group('Quote', {
+      text: text('Quote', 480, { description: 'Include the quotation marks.', multiline: true, required: true }),
+      attribution: text('Attribution', 80, { description: 'Name, title, company. Leave blank to hide it.' }),
+      photoOne: photo(FOLDER, 'Photo 1 (large)', 'landscape (cropped to fit)', '1200 px wide'),
+      photoTwo: photo(FOLDER, 'Photo 2 (small)', 'landscape (cropped to fit)', '800 px wide'),
+    }),
     newCategory: section('Why BiomEdit', {
       folder: FOLDER,
       heading: 90,
@@ -81,17 +75,14 @@ export const investors = singleton({
       },
       image: { shape: 'portrait (cropped to fit)', minSize: '1000 px wide' },
     }),
-    recognition: fields.object(
-      {
-        heading: heading(70),
-        awardsLabel: text('Awards column label', 40, { required: true }),
-        awards: entries('Awards'),
-        grantsLabel: text('Grants column label', 40, { required: true }),
-        grants: entries('Grants'),
-        button: button(),
-      },
-      { label: 'Recognition' },
-    ),
+    recognition: group('Recognition', {
+      heading: heading(70),
+      awardsLabel: text('Awards column label', 40, { required: true }),
+      awards: entries('Awards'),
+      grantsLabel: text('Grants column label', 40, { required: true }),
+      grants: entries('Grants'),
+      button: button(),
+    }),
     partnering: section('How we work with partners', {
       folder: FOLDER,
       heading: 70,
@@ -100,6 +91,7 @@ export const investors = singleton({
       button: true,
     }),
     closing: closing(),
+    _smallPrint: cardHeading('Small print'),
     trademarkNote: text('Third-party trademark note', 900, {
       description: 'Small print at the foot of the page. Update it when the logos change (Home has the same note).',
       multiline: true,

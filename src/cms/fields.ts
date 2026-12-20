@@ -13,6 +13,17 @@
 //
 // The content schema in src/content/pageSchema.ts mirrors these shapes.
 import { fields } from '@keystatic/core';
+import { cardHeading, sectionHeading } from './sectionHeading';
+
+export { cardHeading };
+
+/**
+ * A top-level group of fields: one section of a page. Drawn in the CMS as a
+ * card with a large title, so sections stand apart from the smaller groups
+ * inside them (buttons, cards), which keep Keystatic's own label.
+ */
+export const group = <T extends Record<string, any>>(label: string, groupFields: T, description?: string) =>
+  fields.object({ _title: sectionHeading(label, description), ...groupFields });
 
 // Editors save to the `content` branch; this is its Netlify branch deploy,
 // where they can see a change before it's published (see
@@ -109,22 +120,22 @@ type SectionParts = {
   extra?: Record<string, any>;
   image?: ImageOptions;
   button?: boolean;
+  /** True for a section inside another section: it keeps the small label. */
+  nested?: boolean;
 };
 
 /** The shared section field set: eyebrow, heading, body, extras, image, button. */
 export function section(label: string, parts: SectionParts) {
-  return fields.object(
-    {
-      ...(parts.eyebrow ? { eyebrow: eyebrow(parts.eyebrow) } : {}),
-      heading: heading(parts.heading),
-      ...(parts.body === 'rich' ? { body: richText() } : {}),
-      ...(typeof parts.body === 'number' ? { body: text('Body', parts.body, { multiline: true, description: MARKS_NOTE }) } : {}),
-      ...(parts.extra ?? {}),
-      ...(parts.image ? imageWithAlt(parts.folder, parts.image) : {}),
-      ...(parts.button ? { button: button() } : {}),
-    },
-    { label },
-  );
+  const sectionFields = {
+    ...(parts.eyebrow ? { eyebrow: eyebrow(parts.eyebrow) } : {}),
+    heading: heading(parts.heading),
+    ...(parts.body === 'rich' ? { body: richText() } : {}),
+    ...(typeof parts.body === 'number' ? { body: text('Body', parts.body, { multiline: true, description: MARKS_NOTE }) } : {}),
+    ...(parts.extra ?? {}),
+    ...(parts.image ? imageWithAlt(parts.folder, parts.image) : {}),
+    ...(parts.button ? { button: button() } : {}),
+  };
+  return parts.nested ? fields.object(sectionFields, { label }) : group(label, sectionFields);
 }
 
 /** The band at the top of every page except Home: eyebrow, heading, intro paragraphs, optional image. */
@@ -137,14 +148,15 @@ export const photo = (folder: string, label: string, shape: string, minSize: str
 
 /** The navy call-to-action band at the foot of a page. */
 export const closing = ({ body = false, secondButton = false } = {}) =>
-  fields.object(
+  group(
+    'Closing call to action',
     {
       heading: heading(70),
       ...(body ? { body: text('Body', 160, { description: 'One short line under the heading. Leave blank to hide it.' }) } : {}),
       button: button(),
       ...(secondButton ? { secondButton: button('Second button') } : {}),
     },
-    { label: 'Closing call to action' },
+    'The navy band at the foot of the page.',
   );
 
 /** The company values cards (About and Careers): a name and a short description each. */
@@ -164,7 +176,8 @@ export const valueCards = () =>
 
 /** Search and social-share details for a page. */
 export const seo = (folder: string) =>
-  fields.object(
+  group(
+    'Search and sharing',
     {
       title: text('Page title', 60, {
         description: 'Shown in the browser tab and search results, followed by “· BiomEdit”.',
@@ -181,5 +194,5 @@ export const seo = (folder: string) =>
         publicPath: `../../assets/pages/${folder}/`,
       }),
     },
-    { label: 'Search and sharing' },
+    'How this page appears in search results and when its link is shared.',
   );

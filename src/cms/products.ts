@@ -4,7 +4,7 @@
 // The numbered footnotes under the page stay in src/data/footnotes.ts
 // until CMS phase 5; type [^1] or [^2] where a footnote number belongs.
 import { fields, singleton } from '@keystatic/core';
-import { PREVIEW, button, closing, eyebrow, heading, imageWithAlt, intro, photo, richText, section, seo, text } from './fields';
+import { PREVIEW, button, cardHeading, closing, eyebrow, group, heading, imageWithAlt, intro, photo, richText, section, seo, text } from './fields';
 
 const FOLDER = 'products';
 
@@ -26,20 +26,14 @@ export const products = singleton({
   schema: {
     seo: seo(FOLDER),
     intro: intro(FOLDER, { heading: 120 }),
-    problem: fields.object(
-      { eyebrow: eyebrow(30), stat: text('Big number', 8, { required: true }), body: richText() },
-      { label: 'The problem' },
-    ),
-    solution: fields.object(
-      {
-        eyebrow: eyebrow(30),
-        lead: richText('Lead paragraph'),
-        highlight: richText('Availability line', 'One line, shown beside the tick icon.'),
-        factNumber: text('Fact number', 6, { description: 'e.g. “1st”.' }),
-        factText: text('Fact text', 170, { multiline: true }),
-      },
-      { label: 'The solution' },
-    ),
+    problem: group('The problem', { eyebrow: eyebrow(30), stat: text('Big number', 8, { required: true }), body: richText() }),
+    solution: group('The solution', {
+      eyebrow: eyebrow(30),
+      lead: richText('Lead paragraph'),
+      highlight: richText('Availability line', 'One line, shown beside the tick icon.'),
+      factNumber: text('Fact number', 6, { description: 'e.g. “1st”.' }),
+      factText: text('Fact text', 170, { multiline: true }),
+    }),
     production: section('What it means for production', {
       folder: FOLDER,
       heading: 60,
@@ -59,19 +53,14 @@ export const products = singleton({
       body: 'rich',
       image: { shape: 'diagram or illustration, any shape', minSize: '1200 px wide' },
     }),
-    quote: fields.object(
-      {
-        text: text('Quote', 280, { description: 'Include the quotation marks.', multiline: true, required: true }),
-        attribution: text('Attribution', 80, { description: 'Name, title, company. Leave blank to hide it.' }),
-        photoOne: photo(FOLDER, 'Photo 1 (landscape)', 'landscape (3:2)', '1200 × 800 px'),
-        photoTwo: photo(FOLDER, 'Photo 2 (portrait)', 'portrait (2:3)', '800 × 1200 px'),
-      },
-      { label: 'Quote' },
-    ),
-    otherProducts: fields.object(
-      { heading: heading(60), cardOne: productCard('Card 1'), cardTwo: productCard('Card 2'), button: button() },
-      { label: 'Other products' },
-    ),
+    quote: group('Quote', {
+      text: text('Quote', 280, { description: 'Include the quotation marks.', multiline: true, required: true }),
+      attribution: text('Attribution', 80, { description: 'Name, title, company. Leave blank to hide it.' }),
+      photoOne: photo(FOLDER, 'Photo 1 (landscape)', 'landscape (3:2)', '1200 × 800 px'),
+      photoTwo: photo(FOLDER, 'Photo 2 (portrait)', 'portrait (2:3)', '800 × 1200 px'),
+    }),
+    otherProducts: group('Other products', { heading: heading(60), cardOne: productCard('Card 1'), cardTwo: productCard('Card 2'), button: button() }),
+    _smallPrint: cardHeading('Small print'),
     disclaimer: richText('Legal disclaimer', 'Small print above the footnotes.'),
     closing: closing({ secondButton: true }),
   },
