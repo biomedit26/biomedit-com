@@ -6,19 +6,21 @@
 // - richInline(): a formatted field used as a single run of text.
 // - inlineText(): plain single-line fields (headings, eyebrows, labels).
 //
-// Both raise ™ into <sup>, matching the hand-written copy (see the `sup`
+// All raise ™ into <sup>, matching the hand-written copy (see the `sup`
 // rule in src/styles/global.css); ® is left as typed, as it is across the
-// site. Links to other sites open in a new tab.
+// site. A footnote marker ([^id]) becomes the footnote's number. Links to
+// other sites open in a new tab.
 import Markdoc, { type Config, type RenderableTreeNode } from '@markdoc/markdoc';
+import { FOOTNOTE_MARKER, footnoteNumber } from './footnotes';
 
 // @markdoc/markdoc is a CommonJS package: take Tag from the default export.
 const { Tag } = Markdoc;
 
 const MARKS = /(™)/;
-// A footnote reference typed as [^1] becomes a raised 1. (Footnote text
-// itself is still in src/data/footnotes.ts; see CMS phase 5.)
-const FOOTNOTE_REF = /\[\^(\w+)\]/;
-const RAISED = new RegExp(`${MARKS.source}|${FOOTNOTE_REF.source}`);
+// A footnote marker typed as [^usda-license] becomes that footnote's raised
+// number (src/utils/footnotes.ts). A marker that matches no footnote is
+// left as typed, so a mistyped ID is plain to see on the preview site.
+const RAISED = new RegExp(`${MARKS.source}|${FOOTNOTE_MARKER.source}`);
 const OWN_HOSTS = ['biomedit.com', 'www.biomedit.com'];
 
 /** True for a full address on another site (not a /path, #anchor or mailto:). */
@@ -31,9 +33,9 @@ export function isExternal(href: string) {
   }
 }
 
-/** Attributes for a link or button: other sites open in a new tab. */
+/** Attributes for a link or button: other sites, and PDFs, open in a new tab. */
 export const linkAttrs = (href: string) =>
-  isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+  isExternal(href) || /\.pdf([?#]|$)/i.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 
 const config: Config = {
   nodes: {
@@ -48,14 +50,15 @@ const config: Config = {
   },
 };
 
-function raiseMarks(node: RenderableTreeNode, insideSup = false): RenderableTreeNode[] {
+function raiseMarks(node: RenderableTreeNode, trademark = true, insideSup = false): RenderableTreeNode[] {
   if (typeof node === 'string') {
     if (insideSup || !RAISED.test(node)) return [node];
     const out: RenderableTreeNode[] = [];
     let rest = node;
     for (let m = RAISED.exec(rest); m; m = RAISED.exec(rest)) {
       if (m.index > 0) out.push(rest.slice(0, m.index));
-      out.push(new Tag('sup', {}, [m[1] ?? m[2]]));
+      const raised = m[1] ? (trademark ? m[1] : undefined) : footnoteNumber(m[2]);
+      out.push(raised === undefined ? m[0] : new Tag('sup', {}, [String(raised)]));
       rest = rest.slice(m.index + m[0].length);
     }
     if (rest) out.push(rest);
@@ -63,7 +66,7 @@ function raiseMarks(node: RenderableTreeNode, insideSup = false): RenderableTree
   }
   if (Tag.isTag(node)) {
     const inSup = insideSup || node.name === 'sup';
-    node.children = node.children.flatMap((child) => raiseMarks(child, inSup));
+    node.children = node.children.flatMap((child) => raiseMarks(child, trademark, inSup));
   }
   return [node];
 }
@@ -79,6 +82,18 @@ export function richParagraphs(markdown: string | null | undefined): string[] {
     .filter((html) => html.trim() !== '');
 }
 
+/**
+ * Long-form CMS text (section headings, bulleted lists, paragraphs) → one
+ * HTML string, for the legal pages. Pass `trademark: false` to leave ™ as
+ * typed instead of raising it.
+ */
+export function richBlocks(markdown: string | null | undefined, { trademark = true } = {}): string {
+  if (!markdown?.trim()) return '';
+  const doc = Markdoc.transform(Markdoc.parse(markdown), config);
+  const blocks = Tag.isTag(doc) ? doc.children : [doc];
+  return Markdoc.renderers.html(blocks.flatMap((block) => raiseMarks(block, trademark)));
+}
+
 /** Formatted CMS text as one run (paragraph breaks become spaces), for a single <p> or heading. */
 export const richInline = (markdown: string | null | undefined) => richParagraphs(markdown).join(' ');
 
@@ -87,7 +102,10 @@ const escapeHtml = (text: string) =>
 
 /** Plain CMS text → HTML-safe text with ™ raised. Use with set:html. */
 export const inlineText = (text: string | null | undefined) =>
-  escapeHtml(text ?? '').replace(new RegExp(RAISED.source, 'g'), (_all, mark, ref) => `<sup>${mark ?? ref}</sup>`);
+  escapeHtml(text ?? '').replace(new RegExp(RAISED.source, 'g'), (all, mark, ref) => {
+    const raised = mark ?? footnoteNumber(ref);
+    return raised === undefined ? all : `<sup>${raised}</sup>`;
+  });
 
 /** Multi-line plain text (an address) → lines joined with <br>. Use with set:html. */
 export const linesText = (text: string | null | undefined) =>

@@ -1,25 +1,30 @@
 ---
-// Dismissible announcement bar, rendered on every page by FieldNotesLayout
-// (that's where its copy/href/id live).
+// Dismissible announcement bar, rendered by FieldNotesLayout. Its copy,
+// link, pages and id come from the CMS (Site-wide → Alert bar; see
+// src/cms/siteWide.ts).
 //
 // Dismissal is remembered with a session cookie keyed by `id`: once closed,
 // it stays hidden on every page and tab for the rest of the visit, and
 // comes back on the visitor's next browser session. Changing `id` when the
 // message changes makes a new announcement show even mid-visit.
+import { linkAttrs } from '../utils/richText';
+
 interface Props {
   id: string;
   message: string;
+  // The small amber label before the message; leave out to hide it.
+  badge?: string;
   ctaLabel?: string;
   ctaHref?: string;
 }
-const { id, message, ctaLabel, ctaHref } = Astro.props;
+const { id, message, badge, ctaLabel, ctaHref } = Astro.props;
 ---
 <div class="announcement-bar" data-announcement-id={id} hidden>
   <div class="announcement-inner">
     <p class="announcement-text">
-      <span class="announcement-badge">New</span>
+      {badge && <span class="announcement-badge">{badge}</span>}
       {message}
-      {ctaLabel && ctaHref && <a href={ctaHref} class="announcement-cta">{ctaLabel}</a>}
+      {ctaLabel && ctaHref && <a href={ctaHref} class="announcement-cta" {...linkAttrs(ctaHref)}>{ctaLabel}</a>}
     </p>
     <button type="button" class="announcement-dismiss" aria-label="Dismiss announcement">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>

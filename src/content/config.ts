@@ -138,4 +138,18 @@ const publishing = defineCollection({
   schema: z.object({ paused: z.boolean().default(false), note: z.string().nullish() }),
 });
 
-export const collections = { notes, news, leadership, team, board, publishing, ...pageCollections };
+// Footnotes (src/cms/siteWide.ts). The site imports the file directly
+// (src/utils/footnotes.ts); declaring it here checks its shape at build.
+const footnotes = defineCollection({
+  type: 'data',
+  schema: z.object({
+    items: z.array(
+      z.object({
+        name: z.object({ name: z.string(), slug: z.string().regex(/^[\w-]+$/) }),
+        text: z.string(),
+      }),
+    ),
+  }),
+});
+
+export const collections = { notes, news, leadership, team, board, publishing, footnotes, ...pageCollections };

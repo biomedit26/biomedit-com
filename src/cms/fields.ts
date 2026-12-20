@@ -30,7 +30,9 @@ export const group = <T extends Record<string, any>>(label: string, groupFields:
 // .github/workflows/publish-content.yml).
 export const PREVIEW = 'https://content--biomedit.netlify.app';
 
-const MARKS_NOTE = 'Type ™ as a normal character; the site raises it automatically. For a footnote number, type [^1].';
+/** Shown under every text field that accepts ™ and footnote markers. */
+export const MARKS_NOTE =
+  'Type ™ as a normal character; the site raises it automatically. For a footnote number, type the footnote’s marker, e.g. [^usda-license]: the markers are listed under Site-wide → Footnotes.';
 
 type TextOptions = { description?: string; multiline?: boolean; required?: boolean };
 
@@ -48,18 +50,37 @@ export const heading = (max: number, label = 'Heading') => text(label, max, { re
 export const eyebrow = (max: number) =>
   text('Eyebrow', max, { description: 'Small label above the heading. Leave blank to hide it.' });
 
-/** Paragraphs with bold, italic and links: the only formatting the page designs support. */
-export const richText = (label = 'Body', description?: string) =>
+type RichTextOptions = {
+  /** Long-form text (FAQ-style and legal pages): also allows section headings and bulleted lists. */
+  blocks?: boolean;
+  /** A field that holds one paragraph: leaves out the hint about blank lines. */
+  single?: boolean;
+  /** The closing note about ™ and footnotes; pass '' to leave it out. */
+  note?: string;
+};
+
+/**
+ * Paragraphs with bold, italic and links: the only formatting the page
+ * designs support. `blocks` adds headings and bulleted lists for the
+ * long-form pages.
+ */
+export const richText = (label = 'Body', description?: string, { blocks = false, single = false, note = MARKS_NOTE }: RichTextOptions = {}) =>
   fields.markdoc.inline({
     label,
-    description: [description, 'Leave a blank line between paragraphs. Bold, italic and links only.', MARKS_NOTE]
+    description: [
+      description,
+      blocks
+        ? 'Leave a blank line between paragraphs. Section headings, bulleted lists, bold, italic and links only.'
+        : `${single ? '' : 'Leave a blank line between paragraphs. '}Bold, italic and links only.`,
+      note,
+    ]
       .filter(Boolean)
       .join(' '),
     options: {
-      heading: false,
+      heading: blocks ? [2, 3] : false,
       blockquote: false,
       orderedList: false,
-      unorderedList: false,
+      unorderedList: blocks,
       table: false,
       image: false,
       divider: false,

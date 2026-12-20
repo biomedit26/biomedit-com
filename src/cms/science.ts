@@ -1,6 +1,6 @@
 // Our Platform (/science). Content in src/content/science/page.yaml,
 // rendered by src/pages/science.astro. The numbered footnote under the
-// page stays in src/data/footnotes.ts until CMS phase 5.
+// page comes from Site-wide → Footnotes, via the [^id] marker in the text.
 import { fields, singleton } from '@keystatic/core';
 import { PREVIEW, closing, heading, intro, richText, section, seo, text } from './fields';
 

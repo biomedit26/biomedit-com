@@ -4,7 +4,7 @@ import IntroLead from '../components/modules/IntroLead.astro';
 import ModulePlainText from '../components/modules/ModulePlainText.astro';
 import PipelineTracker from '../components/modules/PipelineTracker.astro';
 import FootnoteList from '../components/FootnoteList.astro';
-import { footnotes } from '../data/footnotes';
+import { footnotesIn } from '../utils/footnotes';
 import ModuleBlueText from '../components/modules/ModuleBlueText.astro';
 import Button from '../components/Button.astro';
 import CTALink from '../components/CTALink.astro';
@@ -18,7 +18,8 @@ import { inlineText, richInline, richParagraphs } from '../utils/richText';
 // Copy, the stage columns and the program cards come from the CMS
 // (Pages → Pipeline), stored in src/content/pipeline/page.yaml; see
 // src/cms/pipeline.ts for what's editable. Home's pipeline rows read the
-// same cards. Footnote text stays in src/data/footnotes.ts for now.
+// same cards. The footnotes listed are the ones the page's text refers to
+// with [^id] markers (Site-wide → Footnotes in the CMS).
 const page = (await getEntry('pipeline', 'page'))!.data;
 const { seo, intro, spotlight, focus, programs } = page;
 
@@ -75,10 +76,10 @@ const candidates = programs.cards.map((card) => ({
       candidates={candidates}
       footnote={programs.speciesNote || undefined}
       legend={programs.legend || undefined}
-      labelFootnote={3}
+      label={programs.label ? inlineText(programs.label) : undefined}
     />
   </section>
-  <FootnoteList items={[footnotes[1], footnotes[3]]} />
+  <FootnoteList items={footnotesIn(page)} />
   <ModuleBlueText
     {...closingProps(page.closing)}
     noDivider

@@ -18,6 +18,8 @@ import { responsiveProps, resizedSrc } from '../utils/images';
 import { inlineText, linkAttrs, richParagraphs } from '../utils/richText';
 import ModuleDarkText from './modules/ModuleDarkText.astro';
 import ModuleBlueText from './modules/ModuleBlueText.astro';
+import FootnoteList from './FootnoteList.astro';
+import { footnotesIn } from '../utils/footnotes';
 import FloatingCard from './modules/FloatingCard.astro';
 import StatBlock from './StatBlock.astro';
 import CTALink from './CTALink.astro';
@@ -250,6 +252,9 @@ const partners = [logoPage.investors, logoPage.partnerships, logoPage.launchPart
     ))}
   </div>
 </section>
+
+{/* Footnotes for any [^id] markers in Home's text; nothing when there are none. */}
+<FootnoteList items={footnotesIn(page)} />
 
 <ModuleBlueText
   heading={closing.heading}

@@ -1,0 +1,62 @@
+---
+// The shared frame for the long-form legal pages (Legal, Privacy Policy,
+// Compliance): optional "last updated" line, heading, and one body of CMS
+// text with section headings and bulleted lists (src/cms/legalPages.ts).
+// Anything a page adds after the body (Legal's footnote list, Compliance's
+// meeting minutes) goes in the default slot.
+import type { ImageMetadata } from 'astro';
+import FieldNotesLayout from '../layouts/FieldNotesLayout.astro';
+import { copyrightYear } from '../utils/copyrightYear';
+import { shareImageSrc } from '../utils/images';
+import { richBlocks } from '../utils/richText';
+
+interface Props {
+  page: {
+    seo: { title: string; description?: string | null; image?: ImageMetadata | null };
+    heading: string;
+    lastUpdated?: Date | null;
+    body: string;
+  };
+  // Less space under the page, for one that ends in small print.
+  tight?: boolean;
+}
+const { page, tight = false } = Astro.props;
+const { seo } = page;
+
+// "26 Jan, 2024", the form the Privacy Policy has always used.
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const d = page.lastUpdated;
+const lastUpdated = d ? `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}, ${d.getUTCFullYear()}` : '';
+
+// On these pages ™ stays as typed (they have never raised it), and {year}
+// stands for the current year.
+const body = richBlocks(page.body, { trademark: false }).replaceAll('{year}', String(copyrightYear()));
+---
+<FieldNotesLayout title={seo.title} description={seo.description || undefined} image={await shareImageSrc(seo.image)}>
+  <div class:list={['legal-page', { 'is-tight': tight }]}>
+    {lastUpdated && <p class="overline">Last updated: {lastUpdated}</p>}
+    <h1>{page.heading}</h1>
+
+    <div class="legal-body">
+      <div class="legal-text" set:html={body} />
+      <slot />
+    </div>
+  </div>
+</FieldNotesLayout>
+
+<style>
+  .legal-page { padding: 4rem 0 5rem; }
+  .legal-page.is-tight { padding-bottom: 3rem; }
+  .legal-page .overline { margin: 0 0 1rem; }
+  .legal-page h1 { font-size: var(--text-h3); margin: 0 0 2.5rem; }
+
+  /* The body is CMS text and the slot is another component's markup, so
+     these reach in with :global. */
+  .legal-body { max-width: 680px; }
+  .legal-body :global(h2) { font-size: var(--text-h6); margin: 2.5rem 0 1rem; }
+  .legal-body :global(h2:first-child) { margin-top: 0; }
+  .legal-body :global(h3) { font-size: 17px; margin: 1.75rem 0 0.75rem; }
+  .legal-text :global(p) { font-size: var(--text-body); line-height: 1.6; color: var(--text-primary); margin: 0 0 1.25rem; }
+  .legal-text :global(ul) { margin: 0 0 1.25rem; padding-left: 1.25rem; }
+  .legal-text :global(li) { font-size: var(--text-body); line-height: 1.6; color: var(--text-primary); margin: 0 0 0.5rem; }
+</style>

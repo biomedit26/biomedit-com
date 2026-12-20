@@ -18,7 +18,9 @@
 import '../styles/tokens.css';
 import '../styles/global.css';
 import { copyrightYear } from '../utils/copyrightYear';
+import { getEntry } from 'astro:content';
 import AnnouncementBar from '../components/AnnouncementBar.astro';
+import { alertShowsOn } from '../data/alertPages';
 
 interface Props {
   title: string;
@@ -59,6 +61,14 @@ const nav = [
 ];
 
 const year = copyrightYear();
+
+// The alert bar is edited in the CMS (Site-wide → Alert bar): on or off,
+// its message and link, and whether it shows everywhere or only on chosen
+// pages. `version` keys the visitor's "closed it" cookie.
+const alert = (await getEntry('alert-bar', 'settings'))?.data;
+const showAlert =
+  Boolean(alert?.enabled && alert.message) &&
+  (alert!.where.discriminant === 'all' || alertShowsOn(Astro.url.pathname, alert!.where.value ?? []));
 
 // Legal: wherever the CPerf LLV* asterisk appears, its footnote must appear on
 // that same page. Detecting it from the rendered page content means new pages
@@ -388,14 +398,15 @@ const hasAsterisk = mainHtml.includes('CPerf LLV*');
     </symbol>
   </svg>
 
-  <!-- Site-wide announcement — swap the copy/href/id here when the
-       message changes. -->
-  <AnnouncementBar
-    id="cperf-llv-usda-conditional-licensure"
-    message="CPerf LLV*, BiomEdit&rsquo;s first-of-its-kind engineered bacterial biologic for poultry, receives conditional licensure from USDA."
-    ctaLabel="Read more"
-    ctaHref="/products"
-  />
+  {showAlert && alert && (
+    <AnnouncementBar
+      id={alert.version}
+      badge={alert.badge || undefined}
+      message={alert.message ?? ''}
+      ctaLabel={alert.link.label || undefined}
+      ctaHref={alert.link.link || undefined}
+    />
+  )}
 
   <div role="banner">
     <div class="masthead">

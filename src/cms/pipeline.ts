@@ -7,10 +7,12 @@
 //    species (src/data/pipelineOptions.ts): each has a colour or a filter.
 //  - The filter labels, section order, icons and the closing band's
 //    background image (design).
-//  - Footnote text (src/data/footnotes.ts) until CMS phase 5.
+//
+// Footnotes are edited under Site-wide → Footnotes; a [^id] marker in any
+// text here shows the number, and the page lists the footnotes it uses.
 import { fields, singleton } from '@keystatic/core';
 import { focusAreas, speciesOptions, STAGE_COUNT } from '../data/pipelineOptions';
-import { PREVIEW, button, closing, eyebrow, group, heading, imageWithAlt, richText, seo, text } from './fields';
+import { MARKS_NOTE, PREVIEW, button, closing, eyebrow, group, heading, imageWithAlt, richText, seo, text } from './fields';
 
 const FOLDER = 'pipeline';
 
@@ -83,7 +85,7 @@ export const pipeline = singleton({
       eyebrow: eyebrow(60),
       heading: text('Heading', 110, {
         required: true,
-        description: 'Type ™ as a normal character; the site raises it automatically. For a footnote number, type [^1].',
+        description: MARKS_NOTE,
       }),
       facts: fields.array(fields.object({ text: richText('Fact', 'One line, shown beside a tick icon.') }), {
         label: 'Facts',
@@ -119,6 +121,9 @@ export const pipeline = singleton({
             'One card per program and region, so a program at different stages in two regions has two cards. Within a column, cards appear in this order. Drag to reorder.',
           itemLabel: (props) =>
             `${props.fields.name.value}${props.fields.region.value ? ` (${props.fields.region.value})` : ''} · Column ${props.fields.stage.value}`,
+        }),
+        label: text('Label above the grid', 60, {
+          description: `The small label on the band above the filters. Leave blank to hide it. ${MARKS_NOTE}`,
         }),
         legend: text('Key below the grid', 120, { description: 'Explains the region names. Leave blank to hide it.' }),
         speciesNote: text('Species coverage line', 160, { description: 'Shown under “Species Coverage”. Leave blank to hide it.' }),

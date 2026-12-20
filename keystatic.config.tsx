@@ -9,10 +9,13 @@ import { publications, publicationsPage } from './src/cms/publications';
 import { pipeline } from './src/cms/pipeline';
 import { products } from './src/cms/products';
 import { publishing } from './src/cms/publishing';
+import { faqs } from './src/cms/faqs';
+import { legal, privacyPolicy, compliance } from './src/cms/legalPages';
+import { alertBar, footnotes } from './src/cms/siteWide';
 import { investors } from './src/cms/investors';
 import { careers, contact } from './src/cms/careersContact';
 
-// CMS for News, People and top-level pages, backed by Keystatic Cloud: editors log in at
+// CMS for News, People, pages and site-wide content, backed by Keystatic Cloud: editors log in at
 // the /keystatic route on the live site (https://biomedit.netlify.app for
 // now, until DNS cuts over to biomedit.com) and edits are committed to
 // GitHub on their behalf via the Keystatic GitHub App — no local dev
@@ -65,10 +68,12 @@ export default config({
   ui: {
     navigation: {
       // Site navigation order.
-      Pages: ['home', 'about', 'teamPage', 'boardPage', 'science', 'publicationsPage', 'pipeline', 'products', 'investors', 'careers', 'contact'],
+      Pages: ['home', 'about', 'teamPage', 'boardPage', 'science', 'publicationsPage', 'pipeline', 'products', 'investors', 'careers', 'contact', 'faqs'],
+      'Legal pages': ['legal', 'privacyPolicy', 'compliance'],
       News: ['news'],
       Publications: ['publications'],
       People: ['leadership', 'team', 'board'],
+      'Site-wide': ['alertBar', 'footnotes'],
       Publishing: ['publishing'],
     },
   },
@@ -211,6 +216,14 @@ export default config({
     investors,
     careers,
     contact,
+    faqs,
+    // The long-form legal pages; the Cookie Policy comes from Termly.
+    legal,
+    privacyPolicy,
+    compliance,
+    // Site-wide: the alert bar and the footnotes every page shares.
+    alertBar,
+    footnotes,
     publishing,
     team: singleton({
       label: 'Team members',

@@ -10,7 +10,7 @@ import ModuleBlueText from '../components/modules/ModuleBlueText.astro';
 import FactList from '../components/modules/FactList.astro';
 import CTALink from '../components/CTALink.astro';
 import FootnoteList from '../components/FootnoteList.astro';
-import { footnotes } from '../data/footnotes';
+import { footnotesIn } from '../utils/footnotes';
 
 import { getEntry } from 'astro:content';
 import { resizedSrc, shareImageSrc } from '../utils/images';
@@ -113,7 +113,7 @@ const productCard = async (card: typeof otherProducts.cardOne) => ({
     </section>
   )}
 
-  <FootnoteList items={[footnotes[1], footnotes[2]]} />
+  <FootnoteList items={footnotesIn(page)} />
 
   <ModuleBlueText
     {...closingProps(page.closing)}

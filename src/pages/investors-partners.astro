@@ -9,6 +9,8 @@ import ModuleBlueText from '../components/modules/ModuleBlueText.astro';
 import CTALink from '../components/CTALink.astro';
 
 import { getEntry } from 'astro:content';
+import FootnoteList from '../components/FootnoteList.astro';
+import { footnotesIn } from '../utils/footnotes';
 import { resizedSrc, shareImageSrc } from '../utils/images';
 import { closingProps, introProps, shows } from '../utils/pageProps';
 import { inlineText, linkAttrs, richInline, richParagraphs } from '../utils/richText';
@@ -149,6 +151,9 @@ const POINT_COLORS = ['teal', 'navy', 'orange', 'green'];
       image={{ src: await resizedSrc(partnering.image), alt: partnering.imageAlt }}
     />
   </div>
+
+  {/* Footnotes for any [^id] markers in this page's text; nothing when there are none. */}
+  <FootnoteList items={footnotesIn(page)} />
 
   <ModuleBlueText
     {...closingProps(page.closing)}

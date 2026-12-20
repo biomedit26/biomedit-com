@@ -1,0 +1,11 @@
+enabled: true
+badge: New
+message: >-
+  CPerf LLV*, BiomEdit’s first-of-its-kind engineered bacterial biologic for
+  poultry, receives conditional licensure from USDA.
+link:
+  label: Read more
+  link: /products
+where:
+  discriminant: all
+version: cperf-llv-usda-conditional-licensure

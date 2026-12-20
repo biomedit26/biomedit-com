@@ -1,0 +1,220 @@
+seo:
+  title: FAQs
+  description: >-
+    Answers to common questions about BiomEdit, our Programmable Veterinary
+    Biologics™ platform, and our first product, CPerf LLV*.
+heading: Frequently Asked Questions
+items:
+  - question: What does BiomEdit do?
+    answer: >
+      BiomEdit creates Programmable Veterinary Biologics™, living biologics
+      built from strains delivering payloads designed to prevent and treat
+      disease across species, including poultry, livestock, and companion
+      animals. With the acquisition of Folium Science, the platform also
+      includes CRISPR-based Guided Biotics® technology that selectively targets
+      specific bacterial populations within the microbiome.
+    more: >
+      Together, these technologies offer a new approach to animal health:
+      engineering beneficial bacteria to deliver specific biological functions,
+      and selectively targeting bacteria already present in the microbiome. Both
+      approaches are designed to address specific disease mechanisms while
+      fitting within established animal health and production practices.
+
+
+      Our mission is to engineer living biologics to prevent disease, treat
+      conditions, and improve animal health. In practice, that means we combine
+      strain engineering, computational biology, and our proprietary microbial
+      strain library to build a repeatable engine for animal health products.
+    list: []
+    button: {}
+  - question: Who has invested in BiomEdit?
+    answer: >
+      BiomEdit is backed by leading global investors including Anterra Capital,
+      Viking Global Investors, Nutreco, AgriZeroNZ, Elevate Ventures, Betagro
+      Ventures and others. We are engineering a new chapter in animal health
+      through our Programmable Veterinary Biologics platform. Our backers are
+      listed on our [Investor & Partners](/investors-partners) page.
+    more: ''
+    list: []
+    button: {}
+  - question: When did BiomEdit launch?
+    answer: >
+      BiomEdit launched in April 2022 as a carve out of Elanco Animal Health,
+      founded by CEO Aaron Schacht with members of Elanco’s former microbiome
+      R&D team. We are headquartered at the Indiana Biosciences Research
+      Institute (IBRI) at 16 Tech Innovation District in Indianapolis, giving
+      our team access to state-of-the-art lab space and a broader life sciences
+      network.
+    more: ''
+    list: []
+    button: {}
+  - question: What are BiomEdit’s mission and vision?
+    answer: >
+      BiomEdit’s mission is to engineer living biologics that prevent disease,
+      treat conditions, and improve animal health. Our vision is to transform
+      animal health by creating programmable biologic solutions that advance
+      care and well-being.
+    more: ''
+    list: []
+    button:
+      label: Learn more
+      link: /about
+  - question: >-
+      What is the science behind BiomEdit’s Programmable Veterinary Biologics
+      platform?
+    answer: >
+      BiomEdit’s Programmable Veterinary Biologics platform spans three focus
+      areas, infectious disease, sustainability, and *chronic* disease, and
+      every program moves through a defined five-stage lifecycle: Data-Driven
+      Species & Chassis Matching, Strain Engineering & Payload Design,
+      High-throughput Sequencing and Computational Biology, Regulatory
+      Navigation & Product Development, and Seamless Veterinary & Producer
+      Integration. This lifecycle draws on a proprietary microbial strain
+      library that provides a discovery foundation competitors can’t easily
+      replicate.
+    more: ''
+    list: []
+    button:
+      label: Read more
+      link: /science
+  - question: What are BiomEdit’s products?
+    answer: >
+      BiomEdit’s product pipeline spans infectious disease, sustainability, and
+      chronic disease programs from our Programmable Veterinary Biologics
+      platform. Our leading product is CPerf LLV*, a first-of-its-kind
+      engineered bacterial biologic for poultry that has received conditional
+      USDA licensure. Our pipeline of products includes:
+    more: ''
+    list:
+      - name: CPerf LLV*/Optavant
+        description: >
+          A first-in-class engineered probiotic that secretes nanobodies
+          neutralizing *Clostridium perfringens* toxins in the broiler gut,
+          protecting chickens from necrotic enteritis without antibiotics.
+          Reduces mortality and supports flock performance.
+      - name: BE-118
+        description: >
+          Probiotic vectored antibodies targeting antigens of the avian
+          influenza (HPAI) virus, designed to reduce viral burden and shedding
+          in poultry as a complement or alternative to conventional HPAI
+          prevention.
+      - name: BE-119
+        description: >
+          A probiotic vectored enzyme therapeutic that aims to reduce *E.
+          coli*-driven diarrhea in piglets and scours in calves, supporting gut
+          health and growth without relying on antibiotics.
+      - name: BEX1 (BiomElix® One)
+        description: >
+          Built on CRISPR-based technology that selectively targets harmful
+          bacteria, including Salmonella, while preserving beneficial microbes
+          in the poultry gut microbiome. The BiomElix® One feed ingredient was
+          approved by Brazil's Ministry of Agriculture and Livestock (MAPA) and
+          determined as non-GMO by the Brazil Biotech authority (CTNBio). This
+          product is part of BiomEdit's acquisition of the technology of Folium
+          Science.
+      - name: BE-017
+        description: >
+          A tailored microbial consortium that reshapes the rumen microbiome to
+          lower methane emissions and improve productivity in dairy and beef
+          cattle, with potential for infrequent dosing in grazing herds.
+      - name: BE-117
+        description: >
+          A first-in-class engineered rumen strain that continuously delivers
+          anti-methanogen peptide and nanobody biomolecules directly in the
+          rumen of dairy and beef cattle, reducing enteric methane emissions
+          while improving feed efficiency and productivity.
+      - name: BE-105
+        description: >
+          A first-in-class engineered oral biologic that delivers a sustained
+          GLP-1 receptor agonist directly in the gut, supporting chronic weight
+          management in cats, with obesity as the initial target and diabetes
+          and dog applications as future extensions.
+      - name: BE-122
+        description: >
+          Probiotic vectored antibodies designed to treat inflammatory bowel
+          disease (IBD) in dogs, offering a potential alternative or complement
+          to chronic corticosteroid therapy, with potential extension to other
+          species.
+    button:
+      label: Read more
+      link: /pipeline
+  - question: What is pvAb (Probiotic Vectored Antibody)?
+    answer: >
+      BiomEdit’s Probiotic Vectored Antibody (pvAb) is a specific delivery
+      mechanism within our Programmable Veterinary Biologics platform, where
+      engineered probiotic strains secrete antibody fragments directly in the
+      gut to combat disease and protect animals. We use pvAb technology in CPerf
+      LLV*, BE-118, BE-122, and BE-117.
+    more: ''
+    list: []
+    button: {}
+  - question: What is CPerf LLV* or Optavant?
+    answer: >
+      BiomEdit created CPerf LLV*, the first engineered bacterial biologic from
+      our Programmable Veterinary Biologics platform to achieve USDA conditional
+      licensure in poultry. It’s a first-in-class engineered probiotic for
+      chickens that secretes nanobodies against *Clostridium perfringens* toxins
+      in the broiler gut, reducing the impact of necrotic enteritis without
+      antibiotics. CPerf LLV* has been shown to reduce NE-associated mortality
+      and supports flock performance. It will be marketed as Optavant in the US
+      when the full license is issued for the product.
+    more: ''
+    list: []
+    button: {}
+  - question: Does BiomEdit hold patents for its technology?
+    answer: >
+      BiomEdit holds foundational patents protecting our engineered probiotic
+      delivery platform, including “Genetically Modified Lactobacillus and Uses
+      Thereof” (U.S. Patent 12,599,637) and “Probiotic Compositions Comprising
+      Lactobacillus *reuteri* Strains and Methods of Use” (U.S. Patent
+      12,427,174), issued April 2026. These patents cover the engineered
+      *Lactobacillus reuteri* strains and delivery systems underlying CPerf LLV*
+      and future pipeline products.
+    more: ''
+    list: []
+    button: {}
+  - question: What species does BiomEdit’s platform address?
+    answer: >
+      BiomEdit’s platform addresses poultry, swine, cattle, dogs, and cats,
+      spanning infectious disease, sustainability, and chronic disease programs.
+    more: ''
+    list: []
+    button: {}
+  - question: Who works at BiomEdit?
+    answer: >
+      BiomEdit brings together scientists, engineers, product developers, and
+      regulatory experts who have worked through setbacks and breakthroughs
+      together across careers at the intersection of biology and commercial
+      animal health. That combination of backgrounds, and a shared mission in
+      animal health, is part of what makes this platform possible. Collectively,
+      we have over 450 peer-reviewed publications, 20 doctoral degrees, 10
+      patents, and over 200 years of combined leadership experience in animal
+      health, led by CEO Aaron Schacht.
+    more: ''
+    list: []
+    button:
+      label: Learn more
+      link: /team
+  - question: Is BiomEdit hiring?
+    answer: >
+      BiomEdit hires periodically for leadership, research, development,
+      regulatory, and operational roles as our pipeline advances, in keeping
+      with our commitment to attract exceptional teammates who share our mission
+      in animal health. Recent openings have included research scientist,
+      microbiologist, and internship roles in strain engineering and synthetic
+      biology. Current openings will be posted on BiomEdit’s LinkedIn company
+      page.
+    more: ''
+    list: []
+    button:
+      label: Connect with us
+      link: https://www.linkedin.com/company/biomeditinc
+  - question: How do I contact BiomEdit for press or partnership inquiries?
+    answer: >
+      Visit BiomEdit’s Contact Us page and submit an inquiry. Someone from the
+      team will respond within 1-2 business days.
+    more: ''
+    list: []
+    button:
+      label: Visit Contact Us
+      link: /contact-us

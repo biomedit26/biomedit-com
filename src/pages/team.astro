@@ -5,6 +5,8 @@ import ModuleBlueText from '../components/modules/ModuleBlueText.astro';
 import StatBlock from '../components/StatBlock.astro';
 import { Image } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
+import FootnoteList from '../components/FootnoteList.astro';
+import { footnotesIn } from '../utils/footnotes';
 import { teamGroupLabel } from '../data/teamGroups';
 import { headshotProps, HEADSHOT_SIZES } from '../utils/headshot';
 import { resizedSrc, shareImageSrc } from '../utils/images';
@@ -82,6 +84,9 @@ const teamMembers = (await getEntry('team', 'members'))?.data.members ?? [];
       ))}
     </div>
   </section>
+
+  {/* Footnotes for any [^id] markers in this page's text; nothing when there are none. */}
+  <FootnoteList items={footnotesIn(page)} />
 
   <ModuleBlueText
     {...closingProps(page.closing)}

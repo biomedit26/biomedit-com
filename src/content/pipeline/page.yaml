@@ -17,7 +17,7 @@ intro:
     link: /science
 spotlight:
   eyebrow: Featured Program — Infectious Disease
-  heading: CPerf LLV* (BE-101) granted USDA Conditional Licensure.[^1]
+  heading: CPerf LLV* (BE-101) granted USDA Conditional Licensure.[^usda-license]
   facts:
     - text: >
         First [Programmable Veterinary Biologic](/science) to reach commercial
@@ -222,6 +222,7 @@ programs:
         chronic corticosteroid therapy, with possible extension to cats.
       link: {}
       homeName: BE-122
+  label: Our pipeline[^pipeline-stages]
   legend: 'Geography: Countries are named; ROW (Rest of World).'
   speciesNote: Our programs target challenges in poultry, swine, cattle, dogs, and cats.
 closing:

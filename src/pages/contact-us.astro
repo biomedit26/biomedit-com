@@ -3,6 +3,8 @@ import FieldNotesLayout from '../layouts/FieldNotesLayout.astro';
 import IntroLead from '../components/modules/IntroLead.astro';
 import Button from '../components/Button.astro';
 import { getEntry } from 'astro:content';
+import FootnoteList from '../components/FootnoteList.astro';
+import { footnotesIn } from '../utils/footnotes';
 import { shareImageSrc } from '../utils/images';
 import { introProps } from '../utils/pageProps';
 import { inlineText, linesText } from '../utils/richText';
@@ -76,6 +78,9 @@ const page = (await getEntry('contact', 'page'))!.data;
       </div>
     </div>
   </section>
+  {/* Footnotes for any [^id] markers in this page's text; nothing when there are none. */}
+  <FootnoteList items={footnotesIn(page)} />
+
 </FieldNotesLayout>
 
 <style>

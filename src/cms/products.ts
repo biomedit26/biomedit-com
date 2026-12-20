@@ -1,8 +1,8 @@
 // Products (/products) — the CPerf LLV page. Content in
 // src/content/products/page.yaml, rendered by src/pages/products.astro.
 // Much of this copy is regulatory language: change it only with approval.
-// The numbered footnotes under the page stay in src/data/footnotes.ts
-// until CMS phase 5; type [^1] or [^2] where a footnote number belongs.
+// The numbered footnotes under the page are edited under Site-wide →
+// Footnotes; the page lists the ones its text refers to with [^id] markers.
 import { fields, singleton } from '@keystatic/core';
 import { PREVIEW, button, cardHeading, closing, eyebrow, group, heading, imageWithAlt, intro, photo, richText, section, seo, text } from './fields';
 

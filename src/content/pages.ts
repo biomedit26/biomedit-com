@@ -261,12 +261,83 @@ const pipeline = defineCollection({
             homeName: optionalText,
           }),
         ),
+        label: optionalText,
         legend: optionalText,
         speciesNote: optionalText,
       }),
       closing,
     });
   },
+});
+
+// FAQs: one list of questions, shown in list order (src/cms/faqs.ts).
+const faqs = defineCollection({
+  type: 'data',
+  schema: ({ image }) =>
+    z.object({
+      seo: seo(image),
+      heading: z.string(),
+      items: z
+        .array(
+          z.object({
+            question: z.string(),
+            answer: richText,
+            more: richText,
+            list: z.array(z.object({ name: z.string(), description: richText })).default([]),
+            button,
+          }),
+        )
+        .default([]),
+    }),
+});
+
+// The long-form legal pages (src/cms/legalPages.ts): a heading, an
+// optional "last updated" date and one formatted body. Legal adds the
+// heading over the full footnote list; Compliance adds the IBC minutes.
+const legalPage = (image: Parameters<typeof seo>[0]) => ({
+  seo: seo(image),
+  heading: z.string(),
+  lastUpdated: z.coerce.date().nullish(),
+  body: richText,
+});
+
+const legal = defineCollection({
+  type: 'data',
+  schema: ({ image }) => z.object({ ...legalPage(image), footnotesHeading: optionalText }),
+});
+
+const privacyPolicy = defineCollection({
+  type: 'data',
+  schema: ({ image }) => z.object(legalPage(image)),
+});
+
+const compliance = defineCollection({
+  type: 'data',
+  schema: ({ image }) =>
+    z.object({
+      ...legalPage(image),
+      minutesHeading: optionalText,
+      'ibc-minutes': z
+        .array(z.object({ name: z.object({ name: z.string(), slug: z.string() }), date: z.coerce.date(), minutes: z.string() }))
+        .default([]),
+    }),
+});
+
+// The alert bar across the top of the site (src/cms/siteWide.ts). `where`
+// is the CMS's "every page / only these pages" choice: `value` holds the
+// chosen pages (keys from src/data/alertPages.ts) when it is 'selected'.
+const alertBar = defineCollection({
+  type: 'data',
+  schema: z.object({
+    enabled: z.boolean().default(false),
+    badge: optionalText,
+    message: optionalText,
+    link: button,
+    where: z
+      .object({ discriminant: z.enum(['all', 'selected']).default('all'), value: z.array(z.string()).nullish() })
+      .default({}),
+    version: z.string().default('alert'),
+  }),
 });
 
 export const pageCollections = {
@@ -282,4 +353,9 @@ export const pageCollections = {
   products,
   publications,
   'publications-page': publicationsPage,
+  faqs,
+  legal,
+  'privacy-policy': privacyPolicy,
+  compliance,
+  'alert-bar': alertBar,
 };

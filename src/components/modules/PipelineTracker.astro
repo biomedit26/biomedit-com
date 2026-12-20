@@ -52,11 +52,12 @@ interface Props {
   // Small key under the grid, e.g. explaining the region tags.
   legend?: string;
   idPrefix?: string;
-  // Footnote marker shown after the "Our pipeline" label.
-  labelFootnote?: number;
+  // The small label on the band above the filters, as HTML (it may carry
+  // a footnote number). Leave out to hide it.
+  label?: string;
 }
 
-const { stages, candidates, footnote, legend, idPrefix = 'pt', labelFootnote } = Astro.props;
+const { stages, candidates, footnote, legend, idPrefix = 'pt', label } = Astro.props;
 
 // The focus areas and species are one shared list (also the CMS dropdowns).
 // Each needs a matching filter rule in the styles below.
@@ -75,7 +76,7 @@ const speciesList = speciesOptions.map((s) => ({ key: s.value, label: s.label })
 
   <div class="tracker-panel">
     <div class="tracker-band">
-      <p class="tracker-label">Our pipeline{labelFootnote && <sup>{labelFootnote}</sup>}</p>
+      {label && <p class="tracker-label" set:html={label} />}
     </div>
     <div class="tracker-top">
       <div class="filter-row">

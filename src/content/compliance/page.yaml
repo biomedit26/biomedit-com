@@ -1,0 +1,38 @@
+seo:
+  title: Compliance
+  description: >-
+    BiomEdit's biosafety compliance program, Institutional Biosafety Committee
+    (IBC), and meeting minutes.
+heading: Compliance
+body: >
+  ## Biosafety
+
+
+  The NIH Guidelines establish safety and containment requirements for research
+  involving recombinant or synthetic nucleic acid molecules, and BiomEdit’s
+  Institutional Biosafety Committee (IBC) reviews, approves, and monitors
+  applicable projects to support compliance with those requirements.
+
+
+  The IBC meets on a scheduled basis and includes subject matter experts, an
+  animal health expert, and community members.
+
+
+  Approved IBC meeting minutes, beginning with the January 2026 initial IBC
+  meeting, are posted on this site after approval by the IBC.
+
+
+  For questions about IBC meetings, please contact
+  [ibc@biomedit.com](mailto:ibc@biomedit.com).
+minutesHeading: IBC Meeting Minutes
+ibc-minutes:
+  - name:
+      name: Thursday, March 12, 2026
+      slug: thursday-march-12-2026
+    date: 2026-03-12
+    minutes: /resources/ibc-minutes/thursday-march-12-2026/minutes.pdf
+  - name:
+      name: Thursday, January 22, 2026
+      slug: thursday-january-22-2026
+    date: 2026-01-22
+    minutes: /resources/ibc-minutes/thursday-january-22-2026/minutes.pdf
