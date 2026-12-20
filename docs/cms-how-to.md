@@ -1,6 +1,6 @@
 # How to edit and publish the BiomEdit website
 
-A guide for CMS authors. It explains where your edits go when you save, how to check them, when they go live, and how to hold edits back until they are approved.
+A guide for CMS authors. It explains where your edits go when you save, how to check them, when they go live, how to hold edits back until they are approved, and what each screen in the CMS is for.
 
 ## The short version
 
@@ -41,16 +41,24 @@ Before any publish, the site is test-built with the new changes in it. If the te
 
 ## Make an edit
 
-1. Open the CMS and choose what to edit from the sidebar: a page under **Pages**, or an entry under **News**, **Publications** or **People**.
+1. Open the CMS and choose what to edit from the sidebar. [What's in the CMS](#whats-in-the-cms) lists every screen.
 2. Make your change. Each field says what it is for and how long the text can be.
 3. Press **Save** (top right). A save covers the whole screen you're on.
+
+Each screen is a stack of cards, in the same order as the sections on the page. The first card, **Search and sharing**, is the page's title and description in search results and link previews.
 
 A few rules apply everywhere:
 
 - **Blank means hidden.** Leave a button's label or link empty, or an optional line empty, and it disappears from the page.
-- **Images are resized for you.** Upload a large original; follow the shape noted on the field.
-- **Type ™ as a normal character.** The site raises it automatically.
 - **Sections are fixed.** You can change the text and images in a section, and add, remove or reorder items in a list. Adding a new section or page is a job for the web team.
+- **Lists.** Press **Add** for a new item, click an item to edit it, drag the handle on its left to reorder, and use the bin to remove it. Press **Done** in the item, then **Save** on the screen.
+- **Character limits.** The limit is shown under each field. The screen won't save while a field is over its limit or a required field (marked with a red asterisk) is empty.
+- **Formatting.** A text box with a toolbar takes bold, italic and links, and a blank line starts a new paragraph. The legal pages also take section headings and bulleted lists. A box without a toolbar is plain text.
+- **Links.** For a page on this site, type its address from the slash, such as `/pipeline`. For another site, type the full address starting with `https://`. Links to other sites and to PDFs open in a new tab on their own.
+- **Buttons** use sentence case: “Explore our pipeline”, not “Explore Our Pipeline”.
+- **Images are resized for you.** Upload a large original and follow the shape noted on the field. Fill in the image description: screen readers and search engines read it.
+- **Type ™ as a normal character.** The site raises it automatically. ® stays as typed.
+- **Footnote numbers.** Type the footnote's marker, such as `[^usda-license]`, where the number belongs. See [Footnotes](#footnotes).
 
 ## Check it on the preview site
 
@@ -103,6 +111,109 @@ Two related tools:
 - **A news post that isn't ready.** Tick **Draft (hide from site)** on the post. It is stored but hidden everywhere, including the preview site, until you untick it. The same box takes a live post down.
 - **No scheduling.** There is no way to set a change to go live at a date and time. To publish on a particular day, pause, and release that morning.
 
+## What's in the CMS
+
+The sidebar has seven groups.
+
+| Group | What's in it |
+|---|---|
+| **Pages** | The text and images of each main page, and the FAQs |
+| **Legal pages** | Legal, Privacy Policy and Compliance |
+| **News** | News posts |
+| **Publications** | The scientific papers listed on Publications and Patents |
+| **People** | Executive leadership, team members and the board |
+| **Site-wide** | The alert bar and the footnotes |
+| **Publishing** | The pause switch (see [Holding edits for approval](#holding-edits-for-approval)) |
+
+### Pages
+
+One screen per page. Some content appears on more than one page but is edited in one place:
+
+| To change | Edit it under |
+|---|---|
+| The four statistics on Home and Our Team | Pages → Home → **Team and experience** |
+| The partner logos on Home | Pages → Investors & Partners (the three logo groups) |
+| The program names in Home's pipeline section | Pages → Pipeline → each card's **Name on the Home page** |
+| The news list on Home | Nothing to edit: it always shows the three newest posts |
+| The people on Our Team and Board of Directors | People |
+| The papers on Publications and Patents | Publications |
+
+Notes on particular pages:
+
+- **About.** Add milestones in any order. The page sorts them by year and month.
+- **Pipeline.** The six stage columns are fixed; you can rename them. Each program has one card per region, so a program at different stages in two regions has two cards. To move a program along, open its card and change **Stage column**. Within a column, cards appear in list order.
+- **Products.** Much of this page is regulatory language. Change it only with approval.
+- **Careers and Contact us.** The office address is on both screens. Change it in both, and tell the web team: the map on Contact us is fixed.
+- **FAQs.** One list of questions, shown in list order. Each has an **Answer** that always shows. **More** and **List** are optional and sit behind “Show more” on the page. **Link** adds an arrow link under the answer.
+
+### Legal pages
+
+Legal, Privacy Policy and Compliance each have a page heading, an optional **Last updated** date and one **Body**. These are legal texts: change them only with approval.
+
+- In the body, use **Heading 2** for a section heading and **Heading 3** for a sub-heading. Don't use bold in place of a heading.
+- Update **Last updated** whenever you change the Privacy Policy. Leave the date blank to hide the line.
+- Type `{year}` where the current year belongs, as in the copyright line on Legal. It updates itself each January.
+- **Legal** ends with a list of every footnote on the site. The list fills itself in from Site-wide → Footnotes.
+- The **Cookie Policy** isn't in the CMS. It comes from Termly and is managed there.
+
+**To post IBC meeting minutes:** open Legal pages → Compliance and scroll to **IBC meeting minutes**. Press **Add**, type the link text (the meeting date written out, such as “Thursday, March 12, 2026”), pick the meeting date, upload the PDF, press **Done**, then **Save**. The page sorts meetings by date and groups them by year. Leave **File name** as it is filled in.
+
+### News
+
+One entry per post. To add one, open **News**, press **Add**, and fill in:
+
+| Field | What to enter |
+|---|---|
+| **Title** | The headline. The post's web address is made from it when you create the post. Don't change the address after the post is live: links to it would break. |
+| **Date** | The publication date. Posts are listed newest first. |
+| **Category**, **Secondary category** | Which filter on the News page the post appears under. Use the second only when a post belongs under two. |
+| **Draft (hide from site)** | Tick to keep the post off the site, the preview site included, until it is ready. |
+| **Image**, **Image alt text**, **Image caption** | Optional. Without an image, the post uses its video thumbnail or a placeholder. |
+| **Lead / summary** | One or two sentences shown at the top of the post, and in search results unless you fill in a meta description. |
+| **Source** | Only for coverage from another publication, such as “Feedstuffs”. |
+| **Video URL** | A YouTube link or a video file address. The post then shows a player. |
+| **Meta title**, **Meta description** | Optional. They replace the title and lead in search results. |
+| **Body** | The article. |
+
+Footnote markers and automatic ™ don't work in news posts.
+
+### Publications
+
+One entry per paper: title, journal, publication date, summary, link and a journal cover or logo. The page orders papers by date and features the newest at the top, so adding a paper with a newer date changes the featured one. The summary shows only while a paper is the featured one.
+
+The page's own headings and the patents list are under Pages → Publications and Patents.
+
+### People
+
+- **Executive leadership.** One entry per person: name, job title, headshot, LinkedIn, display order and bio. Each has a profile page. Its **Profile web address** is set when the entry is created. Don't change it afterwards, even if the name changes.
+- **Team members** and **Board of directors.** One list each, shown in list order. Drag to reorder.
+- **Headshots.** Follow the shape and size noted on the field and keep the face centred. To replace a photo, open the person and choose a new file.
+- **Photo file name** fills itself in from the name. Leave it as it is.
+- A blank **LinkedIn profile** hides the LinkedIn link.
+
+### Site-wide
+
+#### Alert bar
+
+The navy strip across the top of the site. Visitors can close it, and it stays closed for the rest of their visit.
+
+- **Show the alert bar** turns it on and off. The message is kept while it is off.
+- **Badge** is the small amber label before the message, such as “New”. Leave it blank for none.
+- **Message** is one sentence. **Link** adds a link after it.
+- **Show on** is either every page, or only the pages you tick.
+- **Message ID** is a short label for the message, such as `series-c-close`. Change it each time you post a new message, so that visitors who closed the previous one see the new one. Leave it alone when you are only fixing a typo.
+
+#### Footnotes
+
+The numbered notes at the foot of a page, such as the USDA conditional license note. They are kept in one list so the wording is the same everywhere.
+
+- **To use a footnote,** type its marker in any text field on a page: `[^usda-license]`. The site shows the footnote's number there and adds the footnote at the foot of that page. Each footnote's marker is shown beside its name in the list.
+- **The number is the footnote's position in the list,** and it is the same on every page. Dragging a footnote to a new position renumbers it everywhere.
+- **To add a footnote,** press **Add** and give it a name (for the list only), a short **Marker ID** and the text. Set the Marker ID once. Changing it later breaks every marker that uses it.
+- **Before deleting a footnote,** remove its marker from the pages that use it.
+- **If a marker shows on the page as you typed it,** its ID doesn't match any footnote. Check the spelling against the list.
+- A marker counts toward a field's character limit.
+
 ## If something looks wrong
 
 | What you see | What to do |
@@ -112,6 +223,9 @@ Two related tools:
 | The preview site doesn't show my change. | Wait a few minutes and refresh. The preview rebuilds after every save. |
 | The Publish page says the last publish was stopped. | A saved change stopped the site from building. Nothing broken went live. Contact the web team. |
 | Saving fails with a message such as "Expected branch to point to…". | The site was updated while your screen was open. Copy any text you've typed, reload the page, and make the edit again. |
+| A footnote marker such as `[^usda-licence]` shows on the page as typed. | The ID doesn't match a footnote. Check the spelling against Site-wide → Footnotes. |
+| The screen won't save and a field is outlined in red. | That field is over its character limit, or it is required and empty. |
+| I changed the alert bar, but it doesn't reappear for people who closed it. | Give it a new **Message ID** and save. |
 | Someone else's changes are in the waiting list. | That's normal: publishing sends everything waiting. If theirs isn't ready, don't press "Publish now"; check with them first. |
 | I published something by mistake. | Edit it back and publish again, or contact the web team, who can restore the previous version. |
 
@@ -130,6 +244,8 @@ How the pieces map to the repository:
 - **Code flows the other way.** A push to `main` triggers the same workflow to merge `main` into `content`, so the preview site and the CMS always have the current code. If that merge conflicts, the run fails and GitHub emails the repository owner.
 - **The Publish page** is `src/pages/publish.astro` with `src/utils/publishing.ts`. It needs the Netlify environment variables `PUBLISH_PASSWORD` and `GITHUB_PUBLISH_TOKEN`.
 - **Cost.** One production deploy per publish, not per save. Branch deploys and checks with nothing to publish are free.
+- **Where content lives.** Each CMS screen is defined in `src/cms/` and saves to one file under `src/content/`. Pages are `src/content/<page>/page.yaml`. Footnotes are `src/content/footnotes/list.json`, the alert bar is `src/content/alert-bar/settings.yaml`, and uploaded IBC minutes go to `public/resources/ibc-minutes/`.
+- **Things only code can change.** Character limits (`src/cms/`), the pages the alert bar can be limited to (`src/data/alertPages.ts`), pipeline focus areas and species (`src/data/pipelineOptions.ts`), team groups (`src/data/teamGroups.ts`), and anything about layout.
 
 ### Known gap
 

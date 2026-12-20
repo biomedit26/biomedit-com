@@ -68,7 +68,7 @@ How it's built (carry these into later phases):
   - [x] Investors & Partners (`src/cms/investors.ts`): the three logo groups, quote, numbered points, awards and grants, partnering section, trademark note. Home's logo grid reads the same logos.
   - [x] Careers and Contact us (`src/cms/careersContact.ts`): copy, values, images, addresses. The LinkedIn buttons, map and form stay in code.
 
-  Not in this phase: Pipeline (phase 4, page copy included; done), News (phase 1), FAQ and legal pages (phase 5). The 3 future pages aren't defined yet, so they're out of scope until they are; each would follow the same pattern.
+  Not in this phase: Pipeline (phase 4, page copy included; done), News (phase 1), FAQ and legal pages (phase 5; done). The 3 future pages aren't defined yet, so they're out of scope until they are; each would follow the same pattern.
 - [x] Page metadata (title, description, share image) on every page above; leadership profiles have an optional search description.
 - [ ] Admin save tests, to run together (with the phase 2 test above):
   - Home: edit a heading, a formatted body and one image; the commit should touch only `src/content/home/page.yaml` and that image.
@@ -96,12 +96,12 @@ How the CMS screens are laid out (approved 2026-12-20; use it for every new scre
 Left in code, on purpose:
 - Icons, section order, colours, background artwork, and Home's news list (always the three most recent posts).
 - The LinkedIn buttons, the Contact page's map and form.
-- Footnote text (`src/data/footnotes.ts`) until phase 5. In CMS text a footnote number is typed as `[^1]`; phase 5 should replace the number with a stable ID.
+- Nothing else: footnote text moved into the CMS in phase 5 (Site-wide → Footnotes).
 
 Notes for later phases:
 - Two addresses (Careers, Contact) and two trademark notes (Home, Investors & Partners) are edited separately. If they drift in practice, share them the way the stats are shared.
 - The original photos are still in `public/images/` as well as `src/assets/pages/`. Nothing on the converted pages uses the `public/` copies; they're kept so old links and the style guide keep working, and can be pruned later.
-- `[^1]`-style markers and automatic ™ work in every CMS text field on these pages, not in News posts.
+- Footnote markers (`[^id]`) and automatic ™ work in every CMS text field on these pages, not in News posts.
 
 Decided: one set of stats for the site. They're edited under Home → Team and experience, and the Team page reads the same four.
 
@@ -123,13 +123,47 @@ Open content questions (not code):
 - Home still lists "BE-119". Rev 1 split it into BE-119-S and BE-119-D, and added BE-101 for Brazil & ROW. Each is now a "Name on the Home page" field on its card.
 - The FAQ answer on BE-119 and the pipeline footnote (below) predate Rev 1.
 
-### 5. Remaining scope
-- [ ] FAQ (question, short answer, further paragraphs, optional item list, button, order). The BE-119 answer still uses the pre-Rev 1 name and wording.
-- [ ] Legal/utility pages (title, last updated, body). Excludes the Cookie Policy, which comes from Termly.
-- [ ] Footnotes with stable IDs; the displayed number comes from order. Open copy question from Rev 1: the pipeline disclaimer covers only Stages 1-3 and the FDA/USDA, which leaves out the Brazil and ROW cards at Stages 4 and 5.
-- [ ] Alert bar: on/off, message, link, pages, version ID (maps onto `AnnouncementBar.astro`).
-- [ ] QA pass in the admin, launch checks.
-- [ ] Editor guide + 90-minute walkthrough. Started: `docs/cms-how-to.md` covers saving, previewing, publishing and holding an edit for approval. Holding edits for approval is the Pause publishing switch (below).
+### 5. Remaining scope (built 2026-12-20)
+- [x] FAQ (`src/cms/faqs.ts`, Pages → FAQs): one list of questions in page order. Each has an answer that always shows, optional further paragraphs and a bulleted list behind “Show more”, and an optional link.
+- [x] Legal pages (`src/cms/legalPages.ts`, Legal pages in the sidebar): Legal, Privacy Policy and Compliance, each a heading, an optional “last updated” date and one body with section headings and bulleted lists. Legal ends with the full footnote list. Compliance has the IBC meeting minutes as a list with PDF upload. The Cookie Policy stays with Termly.
+- [x] Footnotes with stable IDs (`src/cms/siteWide.ts`, Site-wide → Footnotes). A marker such as `[^usda-license]` in any CMS text shows the footnote's number; the number is the footnote's position in the list, the same on every page.
+- [x] Alert bar (Site-wide → Alert bar): on/off, badge, message, link, every page or chosen pages, and a Message ID that keys the visitor's “closed it” cookie.
+- [x] QA pass: see “Checks run” below.
+- [x] Editor guide: `docs/cms-how-to.md` now covers every screen. The 90-minute walkthrough is planned in `docs/cms-walkthrough.md`; its exercises double as the open save tests.
+- [ ] Admin save tests in the live CMS (can be run in the walkthrough):
+  - FAQs: add a question with a “More” paragraph and a link; reorder two; only `src/content/faqs/page.yaml` should change.
+  - Compliance: add a meeting with a PDF; the commit should add one file under `public/resources/ibc-minutes/` and change `src/content/compliance/page.yaml`.
+  - Footnotes: add a footnote, type its marker on a page, and check the number and the list on the preview; then drag it to the top and check the numbers follow on Products, Pipeline, Our Platform and Legal.
+  - Alert bar: change the message and Message ID; limit it to two pages; switch it off and on.
+- [ ] Run the walkthrough with the authors.
+
+How it's built:
+- Footnotes live in `src/content/footnotes/list.json` (JSON so `src/utils/footnotes.ts` can import it directly; the text helpers need the numbers synchronously). `src/utils/richText.ts` turns a `[^id]` marker into the number. Every CMS page ends with `<FootnoteList items={footnotesIn(page)} />`, which lists the footnotes that page's content refers to and renders nothing when there are none. So a number can't appear without its footnote, on any page.
+- A marker whose ID matches no footnote is left as typed. That is deliberate: it is obvious on the preview site, and it doesn't stop the build (which would block every other publish until someone fixed it).
+- The old `[^1]` and `[^2]` markers in Products, Pipeline and Our Platform were switched to IDs (`usda-license`, `experimental`, `pipeline-stages`). The “Our pipeline” label above the grid, which carried footnote 3 in code, is now a field (Pipeline → Programs → Label above the grid).
+- Legal pages share `src/components/LegalPage.astro`. Their body is one formatted field (`richText(..., { blocks: true })`: headings 2 and 3, bulleted lists), rendered by `richBlocks()` in `src/utils/richText.ts`. `{year}` in a body becomes the current year. ™ is left as typed on these pages, as it always was.
+- IBC minutes: Keystatic files an upload at `<directory>/<field path>/<item file name>/<field key>.<ext>`, so the list's key (`ibc-minutes`) and the file field's key (`minutes`) are chosen to give `/resources/ibc-minutes/<meeting>/minutes.pdf`. The two existing PDFs were copied there. The originals stay in `public/resources/` so old links keep working.
+- The alert bar is `src/content/alert-bar/settings.yaml`, read by `FieldNotesLayout.astro`. The pages it can be limited to are one list in `src/data/alertPages.ts` (a page matches its address and anything under it, so News covers every article).
+- Links to PDFs now open in a new tab from any CMS link (`linkAttrs()`), as off-site links already did.
+- All new content files are stored exactly as Keystatic writes them (checked with real saves in local mode), so an editor's first save changes only what they edited.
+
+Checks run (2026-12-20), against a build of the previous commit:
+- All 80 built pages have the same visible text. The only markup differences are a wrapper `<div>` around each legal page's body, and the two IBC links' new addresses.
+- 20 pages compared pixel for pixel at desktop width and 8 at phone width, including every page touched: identical.
+- Every content file passes the Keystatic schema (all 20 singletons and 3 collections).
+- Each new screen was opened, saved and re-saved in local mode; the files came back unchanged.
+- Footnotes: reordering renumbers every page; a marker on a page with no footnotes adds the list; a mistyped marker shows as typed.
+- Alert bar: on, off, and limited to chosen pages (News covered its articles).
+
+Launch checks still to do, none of them code in this phase:
+- The save tests above and in phases 2 to 4, in the live CMS.
+- Preview deploys have a canonical link to the live site but no `noindex` (see `docs/cms-how-to.md`, Known gap).
+- The alert bar's message contains “CPerf LLV*”, and the asterisk footnote is added only when the page body contains it. On pages that don't otherwise mention the product, the bar shows the asterisk without its footnote. This predates the CMS.
+
+Open content questions (not code; nothing was reworded in this phase):
+- FAQ: the BE-119 answer predates Rev 1, and “chronic” is italic in the platform answer, which looks unintended.
+- The pipeline footnote covers only Stages 1-3 and the FDA/USDA, which leaves out the Brazil and ROW cards at Stages 4 and 5.
+- Legal: the “R&D Pipeline Disclaimer” section and footnote 2 say nearly the same thing in different words.
 
 ## Working notes (Claude Code)
 
