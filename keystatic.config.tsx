@@ -8,6 +8,7 @@ import { science } from './src/cms/science';
 import { publications, publicationsPage } from './src/cms/publications';
 import { pipeline } from './src/cms/pipeline';
 import { products } from './src/cms/products';
+import { publishing } from './src/cms/publishing';
 import { investors } from './src/cms/investors';
 import { careers, contact } from './src/cms/careersContact';
 
@@ -68,6 +69,7 @@ export default config({
       News: ['news'],
       Publications: ['publications'],
       People: ['leadership', 'team', 'board'],
+      Publishing: ['publishing'],
     },
   },
   collections: {
@@ -209,6 +211,7 @@ export default config({
     investors,
     careers,
     contact,
+    publishing,
     team: singleton({
       label: 'Team members',
       path: 'src/content/team/members',

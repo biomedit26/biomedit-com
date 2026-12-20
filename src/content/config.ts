@@ -131,4 +131,11 @@ const board = defineCollection({
     }),
 });
 
-export const collections = { notes, news, leadership, team, board, ...pageCollections };
+// The "Pause publishing" switch (src/cms/publishing.ts). The site doesn't
+// read it; it's declared so the folder is a known collection.
+const publishing = defineCollection({
+  type: 'data',
+  schema: z.object({ paused: z.boolean().default(false), note: z.string().nullish() }),
+});
+
+export const collections = { notes, news, leadership, team, board, publishing, ...pageCollections };

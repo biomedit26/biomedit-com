@@ -11,6 +11,11 @@
 # "Publish now" (the /publish page, or Run workflow here with `now` ticked)
 # skips the quiet period and the daily cap, but never the build check.
 #
+# Editors can pause all of this from the CMS (Publishing > Pause publishing),
+# to hold edits until they're approved. While the switch is on, nothing is
+# published, not even with "Publish now". Edits still build on the preview
+# deploy. Unticking it and saving lets the waiting edits go out as usual.
+#
 # It also keeps `content` up to date with code changes pushed to `main`.
 # If that merge ever conflicts, the run fails and GitHub emails the repo
 # owner; nothing is published until it is resolved by hand.
@@ -38,6 +43,8 @@ concurrency:
 
 env:
   CONTENT_BRANCH: content
+  # The pause switch, saved by the CMS on the content branch (src/cms/publishing.ts).
+  PAUSE_FILE: src/content/publishing/settings.json
   QUIET_HOURS: '2'
   DAILY_CAP: '3'
 
@@ -85,6 +92,9 @@ jobs:
         run: |
           go() { echo "go=$1" >> "$GITHUB_OUTPUT"; echo "$2"; exit 0; }
           git fetch origin "$CONTENT_BRANCH" || go false "No content branch yet."
+          if git show "origin/$CONTENT_BRANCH:$PAUSE_FILE" 2>/dev/null | grep -Eq '"paused":[[:space:]]*true'; then
+            go false "Publishing is paused in the CMS (Publishing > Pause publishing). Nothing is published until it is switched off."
+          fi
           range="origin/main..origin/$CONTENT_BRANCH"
           edits=$(git rev-list --no-merges --count "$range")
           [ "$edits" -gt 0 ] || go false "Nothing waiting to publish."

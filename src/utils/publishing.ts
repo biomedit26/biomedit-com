@@ -1,6 +1,7 @@
 // Server-side helpers for /publish: a light password gate plus the two
-// GitHub calls the page needs (what's waiting on the `content` branch, and
-// "publish now", which runs .github/workflows/publish-content.yml).
+// GitHub calls the page needs (what's waiting on the `content` branch,
+// whether publishing is paused, and "publish now", which runs
+// .github/workflows/publish-content.yml).
 //
 // Needs two Netlify environment variables (the page explains what's
 // missing if either is unset):
@@ -14,6 +15,7 @@ const WORKFLOW = 'publish-content.yml';
 const COOKIE = 'be_publish';
 const TOKEN = 'ok-v1'; // change to sign everyone out
 export const QUIET_HOURS = 2; // keep in step with the workflow's QUIET_HOURS
+const PAUSE_FILE = 'src/content/publishing/settings.json'; // keep in step with the workflow's PAUSE_FILE
 
 const env = (name: string): string | undefined =>
   (typeof process !== 'undefined' ? process.env[name] : undefined) ?? (import.meta.env[name] as string | undefined);
@@ -65,6 +67,34 @@ export async function getWaiting(): Promise<Waiting> {
     }));
   const lastSave = edits.length ? new Date(Math.max(...edits.map((e: any) => e.date.getTime()))) : null;
   return { edits, lastSave };
+}
+
+export interface Pause {
+  /** The "Pause publishing" switch is on: nothing goes live until it's switched off. */
+  paused: boolean;
+  /** The author's note on why, if they left one. */
+  note: string;
+  /** When and by whom the switch was last saved. */
+  since: Date | null;
+  by: string | null;
+}
+
+/** The "Pause publishing" switch, as saved on `content` (Publishing in the CMS). */
+export async function getPause(): Promise<Pause> {
+  const off: Pause = { paused: false, note: '', since: null, by: null };
+  const res = await github(`/contents/${PAUSE_FILE}?ref=content`, { headers: { Accept: 'application/vnd.github.raw+json' } });
+  if (res.status === 404) return off; // never saved: not paused
+  if (!res.ok) throw new Error(`GitHub contents failed (${res.status})`);
+  const settings = JSON.parse(await res.text());
+  if (settings?.paused !== true) return off;
+  const commitsRes = await github(`/commits?sha=content&path=${encodeURIComponent(PAUSE_FILE)}&per_page=1`);
+  const last = commitsRes.ok ? (await commitsRes.json())[0] : undefined;
+  return {
+    paused: true,
+    note: typeof settings.note === 'string' ? settings.note.trim() : '',
+    since: last ? new Date(last.commit.author?.date ?? last.commit.committer?.date) : null,
+    by: last ? (String(last.commit.message).match(/^Co-authored-by:\s*([^<\n]+?)\s*</im)?.[1] ?? last.commit.author?.name ?? null) : null,
+  };
 }
 
 export interface RunStatus {

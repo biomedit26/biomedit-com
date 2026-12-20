@@ -26,6 +26,8 @@ All in place and in use (checked 2026-12-20: `content` exists and is the default
 | Editors open Keystatic on `content` by default: make `content` the repo's default branch (Keystatic opens the default branch; Netlify's production branch stays `main`) | GitHub: repo Settings → General → Default branch | done |
 | Keystatic preview links point at the `content` branch deploy | `keystatic.config.tsx` | built |
 
+Holding edits for approval (decided 2026-12-20): a site-wide **Pause publishing** switch in the CMS (Publishing in the sidebar; `src/cms/publishing.ts`, saved to `src/content/publishing/settings.json`). While it is on, the workflow publishes nothing and the Publish page withholds "Publish now"; edits still build on the preview site for approval. Chosen over hold branches because authors must be able to do everything in Keystatic with no GitHub steps, and over a per-page hold because there are one or two authors who coordinate. A per-page hold would mean publishing by copying everything except held files, not by merging; add it only if the site-wide pause proves too blunt.
+
 Cost: one production deploy (15 Netlify credits) per editing session, not per save. Branch deploys, failed deploys and checks with nothing to publish are free. GitHub Actions: the hourly check takes seconds; a publish run (with build check) takes about 2 to 3 minutes.
 
 `preview` stays the design/development review branch, at `preview--biomedit.netlify.app`. It is never merged automatically. Pipeline Rev 1 was reviewed there and went to `main` on 2026-12-20.
@@ -127,7 +129,7 @@ Open content questions (not code):
 - [ ] Footnotes with stable IDs; the displayed number comes from order. Open copy question from Rev 1: the pipeline disclaimer covers only Stages 1-3 and the FDA/USDA, which leaves out the Brazil and ROW cards at Stages 4 and 5.
 - [ ] Alert bar: on/off, message, link, pages, version ID (maps onto `AnnouncementBar.astro`).
 - [ ] QA pass in the admin, launch checks.
-- [ ] Editor guide + 90-minute walkthrough.
+- [ ] Editor guide + 90-minute walkthrough. Started: `docs/cms-how-to.md` covers saving, previewing, publishing and holding an edit for approval. Holding edits for approval is the Pause publishing switch (below).
 
 ## Working notes (Claude Code)
 
