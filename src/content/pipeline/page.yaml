@@ -137,10 +137,9 @@ programs:
       mechanism: Enzyme
       stageNote: In Vivo Proof of Concept
       description: >
-        A probiotic vectored enzyme therapeutic being developed as a feed
-        additive that aims to reduce *E. coli*-driven diarrhea in piglets and
-        scours in calves, supporting gut health and growth without relying on
-        antibiotics.
+        A probiotic vectored enzyme being developed as a feed additive that aims
+        to reduce *E. coli*-driven diarrhea in piglets and scours in calves,
+        supporting gut health and growth without relying on antibiotics.
       link: {}
       homeName: BE-119
     - name: BE-017
