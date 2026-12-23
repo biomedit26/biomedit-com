@@ -157,13 +157,34 @@ Checks run (2026-12-20), against a build of the previous commit:
 
 Launch checks still to do, none of them code in this phase:
 - The save tests above and in phases 2 to 4, in the live CMS.
-- Preview deploys have a canonical link to the live site but no `noindex` (see `docs/cms-how-to.md`, Known gap).
+- Preview deploys had no `noindex`. Fixed in the beta revisions below.
 - The alert bar's message contains “CPerf LLV*”, and the asterisk footnote is added only when the page body contains it. On pages that don't otherwise mention the product, the bar shows the asterisk without its footnote. This predates the CMS.
 
 Open content questions (not code; nothing was reworded in this phase):
 - FAQ: the BE-119 answer predates Rev 1, and “chronic” is italic in the platform answer, which looks unintended.
 - The pipeline footnote covers only Stages 1-3 and the FDA/USDA, which leaves out the Brazil and ROW cards at Stages 4 and 5.
 - Legal: the “R&D Pipeline Disclaimer” section and footnote 2 say nearly the same thing in different words.
+
+### 6. Beta revisions (built 2026-12-23)
+
+Requested after the first walkthrough with the client.
+
+- **News screen in one column.** Every field is in the main column, grouped into cards: Status, Post, Body, Image or video, Search and sharing. Some labels were made plainer (Summary, Web address, Search title). Nothing about the stored fields changed; a post saved in the CMS has its fields rewritten in the new order.
+- **Lists open newest first.** News and Publications open sorted by date, newest at the top, with a Draft column. Other lists are unchanged.
+- **Draft on Publications.** Same tick box as News.
+- **Drafts can be previewed.** A draft is built on the preview site, marked “Draft”, and never on the live site (`src/utils/drafts.ts`). Before this, a draft was left out of the preview site too, so the preview link of a draft post led to a missing page.
+- **Preview sites are kept out of search.** Every page on a preview deploy carries `noindex`.
+- **Cancel in a list item's box.** Beside Done; it puts the item back as it was when the box opened.
+- **How the Keystatic changes are made.** Keystatic has no setting for the opening sort order or the Cancel button, so `src/cms/keystaticPatches.mjs` adjusts its code as the site is built. It is tied to the installed Keystatic version and stops the build if that changes.
+- **No preview password during the beta** (the client's decision, 2026-12-23). Drafts on the preview site are therefore readable by anyone who has its address; the author guide says so.
+
+Checks run (2026-12-23), against a build of the previous commit:
+- Live-site build: 83 of 85 built files identical. News differs by one space inside each card; Publications gains an unused style rule. Neither is visible.
+- With a test draft post and a test draft paper in place, a build as the live site (`CONTEXT=production`, and with no `CONTEXT`) contained neither. A build as the preview site (`CONTEXT=branch-deploy`) had both, marked Draft, and `noindex` on every page.
+- In local mode: both lists open newest first and Leadership still opens by name; Draft was ticked, saved, and unticked on a post and on a paper; Cancel restored an edited board member and left the screen unmarked as changed; Done kept the edit; the Add box is unchanged.
+- The three Keystatic changes are present in the built CMS bundle.
+
+Still to check in the live CMS: the same list order, Cancel and Draft behaviour once deployed, and a draft post's preview link on the preview site.
 
 ## Working notes (Claude Code)
 

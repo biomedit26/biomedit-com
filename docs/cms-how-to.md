@@ -35,7 +35,7 @@ in the CMS       ──►      updates in a few    ──►      updates on it
 - **The preview copy** is where the CMS saves. Every save rebuilds the preview site, which takes a few minutes. It is a full copy of the website with all saved changes in it, yours and other authors'.
 - **The live copy** is what visitors see. A publish moves everything on the preview copy to the live copy in one go.
 
-The preview site has no password. Treat anything saved in the CMS as visible to someone who has the link, even before it is published.
+The preview site has no password. Treat anything saved in the CMS as visible to someone who has the link, even before it is published. That includes drafts.
 
 Before any publish, the site is test-built with the new changes in it. If the test fails, nothing goes live, the live site stays as it was, and the Publish page says so. You can't break the live site by saving.
 
@@ -51,7 +51,7 @@ A few rules apply everywhere:
 
 - **Blank means hidden.** Leave a button's label or link empty, or an optional line empty, and it disappears from the page.
 - **Sections are fixed.** You can change the text and images in a section, and add, remove or reorder items in a list. Adding a new section or page is a job for the web team.
-- **Lists.** Press **Add** for a new item, click an item to edit it, drag the handle on its left to reorder, and use the bin to remove it. Press **Done** in the item, then **Save** on the screen.
+- **Lists.** Press **Add** for a new item, click an item to edit it, drag the handle on its left to reorder, and use the bin to remove it. An item opens in its own box: press **Done** to keep what you changed in it, or **Cancel** to close it and put the item back as it was. Then press **Save** on the screen.
 - **Character limits.** The limit is shown under each field. The screen won't save while a field is over its limit or a required field (marked with a red asterisk) is empty.
 - **Formatting.** A text box with a toolbar takes bold, italic and links, and a blank line starts a new paragraph. The legal pages also take section headings and bulleted lists. A box without a toolbar is plain text.
 - **Links.** For a page on this site, type its address from the slash, such as `/pipeline`. For another site, type the full address starting with `https://`. Links to other sites and to PDFs open in a new tab on their own.
@@ -108,7 +108,7 @@ Good to know:
 
 Two related tools:
 
-- **A news post that isn't ready.** Tick **Draft (hide from site)** on the post. It is stored but hidden everywhere, including the preview site, until you untick it. The same box takes a live post down.
+- **A news post or publication that isn't ready.** Tick **Draft** on it. A draft stays off the live site until you untick the box, however many times the site is published. It does show on the preview site, marked “Draft”, so you can check it. The same box takes a live post or paper down. See [Drafts](#drafts).
 - **No scheduling.** There is no way to set a change to go live at a date and time. To publish on a particular day, pause, and release that morning.
 
 ## What's in the CMS
@@ -160,28 +160,41 @@ Legal, Privacy Policy and Compliance each have a page heading, an optional **Las
 
 ### News
 
-One entry per post. To add one, open **News**, press **Add**, and fill in:
+One entry per post. The list opens with the newest post at the top and shows each post's date and whether it is a draft; click a column heading to sort by it. To add a post, press **Add**. Everything is in one column, in five cards:
 
-| Field | What to enter |
-|---|---|
-| **Title** | The headline. The post's web address is made from it when you create the post. Don't change the address after the post is live: links to it would break. |
-| **Date** | The publication date. Posts are listed newest first. |
-| **Category**, **Secondary category** | Which filter on the News page the post appears under. Use the second only when a post belongs under two. |
-| **Draft (hide from site)** | Tick to keep the post off the site, the preview site included, until it is ready. |
-| **Image**, **Image alt text**, **Image caption** | Optional. Without an image, the post uses its video thumbnail or a placeholder. |
-| **Lead / summary** | One or two sentences shown at the top of the post, and in search results unless you fill in a meta description. |
-| **Source** | Only for coverage from another publication, such as “Feedstuffs”. |
-| **Video URL** | A YouTube link or a video file address. The post then shows a player. |
-| **Meta title**, **Meta description** | Optional. They replace the title and lead in search results. |
-| **Body** | The article. |
+| Card | Field | What to enter |
+|---|---|---|
+| **Status** | **Draft** | Tick to keep the post off the live site until it is ready. See [Drafts](#drafts). |
+| **Post** | **Title** | The headline. |
+| | **Web address** | Filled in from the title when you create the post. Don't change it after the post is live: links to it would break. |
+| | **Date** | The publication date. Posts are listed newest first. |
+| | **Category**, **Second category** | Which filter on the News page the post appears under. Use the second only when a post belongs under two. |
+| | **Source** | Only for coverage from another publication, such as “Feedstuffs”. |
+| | **Summary** | One or two sentences shown at the top of the post, and in search results unless you fill in a search description. |
+| **Body** | **Body** | The article. |
+| **Image or video** | **Image**, **Image description**, **Image caption** | Optional. Without an image, the post uses its video thumbnail or a placeholder. |
+| | **Video link** | A YouTube link or a video file address. The post then shows a player. |
+| **Search and sharing** | **Search title**, **Search description** | Optional. They replace the title and summary in search results. |
 
 Footnote markers and automatic ™ don't work in news posts.
 
 ### Publications
 
-One entry per paper: title, journal, publication date, summary, link and a journal cover or logo. The page orders papers by date and features the newest at the top, so adding a paper with a newer date changes the featured one. The summary shows only while a paper is the featured one.
+One entry per paper: title, journal, publication date, summary, link and a journal cover or logo. The page orders papers by date and features the newest at the top, so adding a paper with a newer date changes the featured one. The summary shows only while a paper is the featured one. The list in the CMS opens in the same order, newest first.
+
+Tick **Draft** to keep a paper off the live site until it is ready. See [Drafts](#drafts).
 
 The page's own headings and the patents list are under Pages → Publications and Patents.
+
+### Drafts
+
+News posts and publications each have a **Draft** box.
+
+- **On the live site, a draft doesn't exist.** It has no page, it isn't listed, and search engines can't find it. Publishing doesn't change that: a draft stays hidden until you untick the box and save.
+- **On the preview site, a draft is shown and marked “Draft”.** A draft post is listed on the News page and has its own page with a note at the top. A draft paper is listed on the Publications page. Use the preview link at the top right of the entry to check it.
+- **A draft is hidden, not private.** The preview site has no password, so anyone who has its address can read a draft there. Don't save anything that must stay confidential until the day it can be public.
+- **To publish a draft,** untick **Draft** and save. It goes live with the next publish.
+- **A draft paper with the newest date** takes the featured place on the preview site. On the live site the featured paper doesn't change until the draft is published.
 
 ### People
 
@@ -247,6 +260,9 @@ How the pieces map to the repository:
 - **Where content lives.** Each CMS screen is defined in `src/cms/` and saves to one file under `src/content/`. Pages are `src/content/<page>/page.yaml`. Footnotes are `src/content/footnotes/list.json`, the alert bar is `src/content/alert-bar/settings.yaml`, and uploaded IBC minutes go to `public/resources/ibc-minutes/`.
 - **Things only code can change.** Character limits (`src/cms/`), the pages the alert bar can be limited to (`src/data/alertPages.ts`), pipeline focus areas and species (`src/data/pipelineOptions.ts`), team groups (`src/data/teamGroups.ts`), and anything about layout.
 
-### Known gap
+- **Drafts and the preview sites.** `src/utils/drafts.ts` decides what counts as a preview site from Netlify's `CONTEXT` (`branch-deploy` or `deploy-preview`). Only there are drafts built, and every page carries a `noindex` robots tag. Any other value, a missing one included, is treated as the live site, so the production deploy and the test build before a publish never contain a draft.
+- **Changes to Keystatic's own screens.** `src/cms/keystaticPatches.mjs` adjusts Keystatic's code as the site is built: the opening sort order of the News and Publications lists, “Yes” in their Draft column, and the Cancel button in a list item's box. It is written for one Keystatic version and stops the build if that version changes, so check it when upgrading Keystatic.
 
-The preview sites carry a canonical link to the live site but no `noindex`. Add a `noindex` robots tag on every deploy that isn't production (Netlify sets `CONTEXT` at build time).
+### Preview password (not set up)
+
+The preview sites (`content--…` and `preview--…`) are public to anyone who has the address. During the beta they are deliberately left without a password. To add one later, set the Netlify project's **Project visibility** to **Password** with the scope **Previews only**, so the live site stays open, then update this guide: the preview site would no longer be public, and approvers would need the password.
