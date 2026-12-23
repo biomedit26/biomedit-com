@@ -4,8 +4,11 @@ import IntroLead from '../components/modules/IntroLead.astro';
 import Badge from '../components/Badge.astro';
 import { getCollection } from 'astro:content';
 import { getVideoThumbnail } from '../utils/video';
+import { isShown } from '../utils/drafts';
 
-const posts = (await getCollection('news', ({ data }) => !data.draft)).sort(
+// Drafts are left out of the live site; the preview site lists them with a
+// "Draft" badge (src/utils/drafts.ts).
+const posts = (await getCollection('news', isShown)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
@@ -97,6 +100,7 @@ function cardImage(post: (typeof posts)[number]) {
                   {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}
                 </span>
                 <Badge color={categoryColors[post.data.category]}>{categoryLabels[post.data.category]}</Badge>
+                {post.data.draft && <Badge>Draft</Badge>}
               </div>
             </div>
           </a>
@@ -107,7 +111,7 @@ function cardImage(post: (typeof posts)[number]) {
         {posts.map((post) => (
           <a href={`/news/${post.slug}`} class={`news-item news-row ${filterClasses(post)}`}>
             <Badge color={categoryColors[post.data.category]}>{categoryLabels[post.data.category]}</Badge>
-            <span class="news-row-title">{post.data.title}</span>
+            <span class="news-row-title">{post.data.draft && <><Badge>Draft</Badge>{' '}</>}{post.data.title}</span>
             <span class="news-row-date">
               {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}
             </span>

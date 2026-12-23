@@ -30,6 +30,25 @@ export const group = <T extends Record<string, any>>(label: string, groupFields:
 // .github/workflows/publish-content.yml).
 export const PREVIEW = 'https://content--biomedit.netlify.app';
 
+/**
+ * The "Draft" tick box on a news post or a publication. The site leaves a
+ * draft off the live site and marks it on the preview site: src/utils/drafts.ts.
+ */
+export const draft = (thing: string) =>
+  fields.checkbox({
+    label: 'Draft',
+    description: `While ticked, this ${thing} is left off the live site. It still shows on the preview site, marked “Draft”, so you can check it. Untick and save when it is ready to go live.`,
+    defaultValue: false,
+  });
+
+/**
+ * Opens a collection's list in the CMS sorted by one of its `columns`,
+ * newest or highest first unless `direction` says otherwise. Keystatic has
+ * no setting for this; ./keystaticPatches.mjs makes it read `defaultSort`.
+ */
+export const sortedBy = <T extends object>(collection: T, column: string, direction: 'ascending' | 'descending' = 'descending') =>
+  Object.assign(collection, { defaultSort: { column, direction } });
+
 /** Shown under every text field that accepts ™ and footnote markers. */
 export const MARKS_NOTE =
   'Type ™ as a normal character; the site raises it automatically. For a footnote number, type the footnote’s marker, e.g. [^usda-license]: the markers are listed under Site-wide → Footnotes.';

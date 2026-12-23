@@ -21,6 +21,7 @@ import { copyrightYear } from '../utils/copyrightYear';
 import { getEntry } from 'astro:content';
 import AnnouncementBar from '../components/AnnouncementBar.astro';
 import { alertShowsOn } from '../data/alertPages';
+import { IS_PREVIEW_SITE } from '../utils/drafts';
 
 interface Props {
   title: string;
@@ -108,7 +109,8 @@ const hasAsterisk = mainHtml.includes('CPerf LLV*');
   <link rel="manifest" href="/site.webmanifest" />
   <title>{title} · BiomEdit</title>
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site ?? 'https://www.biomedit.com').toString()} />
-  {noindex && <meta name="robots" content="noindex,follow" />}
+  {/* Preview deploys hold unpublished work, drafts included: keep all of it out of search. */}
+  {IS_PREVIEW_SITE ? <meta name="robots" content="noindex,nofollow" /> : noindex && <meta name="robots" content="noindex,follow" />}
   {description && <meta name="description" content={description} />}
   <meta property="og:title" content={`${title} · BiomEdit`} />
   {description && <meta property="og:description" content={description} />}

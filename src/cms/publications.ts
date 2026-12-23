@@ -3,19 +3,22 @@
 // Publications are a collection: one entry per paper, in
 // src/content/publications. The page sorts them by date, newest first,
 // and features the newest at the top, so adding a paper is just a new
-// entry. The rest of the page (headings, patents) is the singleton below,
-// stored in src/content/publications-page/page.yaml.
+// entry. The list in the CMS opens in the same order. The rest of the
+// page (headings, patents) is the singleton below, stored in
+// src/content/publications-page/page.yaml.
 import { collection, fields, singleton } from '@keystatic/core';
-import { PREVIEW, cardHeading, closing, group, heading, intro, richText, seo, text } from './fields';
+import { PREVIEW, cardHeading, closing, draft, group, heading, intro, richText, seo, sortedBy, text } from './fields';
 
-export const publications = collection({
+export const publications = sortedBy(collection({
   label: 'Publications',
   slugField: 'title',
   path: 'src/content/publications/*',
   format: { data: 'yaml' },
-  columns: ['journal', 'date'],
+  columns: ['journal', 'date', 'draft'],
   previewUrl: `${PREVIEW}/publications`,
   schema: {
+    _status: cardHeading('Status'),
+    draft: draft('paper'),
     _paper: cardHeading('Paper', { fields: 4 }),
     title: fields.slug({
       name: { label: 'Title', description: 'The paper’s full title.', validation: { isRequired: true } },
@@ -41,7 +44,7 @@ export const publications = collection({
       validation: { isRequired: true },
     }),
   },
-});
+}), 'date');
 
 export const publicationsPage = singleton({
   label: 'Publications and Patents',

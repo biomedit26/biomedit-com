@@ -5,6 +5,7 @@ import keystatic from '@keystatic/astro';
 import netlify from '@astrojs/netlify';
 import rehypeExternalLinks from 'rehype-external-links';
 import { rehypeTrademarkSup } from './src/utils/rehypeTrademarkSup.mjs';
+import { keystaticPatches } from './src/cms/keystaticPatches.mjs';
 
 // Internal/reference pages that exist for dev use, not for search — kept
 // out of the sitemap so they don't get indexed alongside real site content.
@@ -69,6 +70,9 @@ export default defineConfig({
       [rehypeTrademarkSup, { include: ['/src/content/leadership/'] }],
     ],
   },
+  // Opening sort order for CMS lists and a Cancel button in its item
+  // dialogs: see src/cms/keystaticPatches.mjs.
+  vite: { plugins: [keystaticPatches()] },
   integrations: [
     sitemap({
       filter: (page) => !EXCLUDED_FROM_SITEMAP.some((pattern) => pattern.test(page)),

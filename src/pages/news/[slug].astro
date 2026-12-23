@@ -4,9 +4,12 @@ import FullBleedBand from '../../components/modules/FullBleedBand.astro';
 import Button from '../../components/Button.astro';
 import { getCollection } from 'astro:content';
 import { getYouTubeEmbedUrl, getVideoThumbnail } from '../../utils/video';
+import { isShown } from '../../utils/drafts';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('news', ({ data }) => !data.draft);
+  // A draft has no page on the live site. The preview site builds one,
+  // marked as a draft, so it can be checked (src/utils/drafts.ts).
+  const posts = await getCollection('news', isShown);
   return posts.map((post) => ({
     params: { slug: post.slug },
     props: { post },
@@ -78,8 +81,13 @@ const shareLinks = {
   bluesky: `https://bsky.app/intent/compose?text=${encodeURIComponent(`${shareText} ${pageUrl}`)}`,
 };
 ---
-<FieldNotesLayout title={metaTitle} description={metaDescription} image={heroImage ?? undefined} active="news">
+<FieldNotesLayout title={metaTitle} description={metaDescription} image={heroImage ?? undefined} active="news" noindex={post.data.draft}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
+  {post.data.draft && (
+    <p class="draft-note" role="status">
+      <strong>Draft.</strong> This post is hidden from the live site. To publish it, untick Draft in the CMS and save.
+    </p>
+  )}
   <div class="article-header">
     <a class="back-link" href="/news">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -153,6 +161,15 @@ const shareLinks = {
 </FieldNotesLayout>
 
 <style>
+  /* Preview site only: a draft never has a page on the live site. */
+  .draft-note {
+    margin: 1.5rem 0 0;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--color-amber);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 14px;
+  }
   .article-header { padding: 3rem 0 0; }
   /* Same treatment as the leadership profile pages' "Back to team" link. */
   .back-link {

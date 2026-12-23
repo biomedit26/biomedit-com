@@ -135,6 +135,8 @@ const publications = defineCollection({
       description: optionalText,
       link: z.string(),
       image: image(),
+      // Ticked in the CMS to keep a paper off the live site (src/utils/drafts.ts).
+      draft: z.boolean().optional(),
     }),
 });
 

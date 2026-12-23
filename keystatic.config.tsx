@@ -1,6 +1,6 @@
 import { config, fields, collection, singleton } from '@keystatic/core';
 import { teamGroups } from './src/data/teamGroups';
-import { PREVIEW, cardHeading } from './src/cms/fields';
+import { PREVIEW, cardHeading, draft, sortedBy } from './src/cms/fields';
 import { home } from './src/cms/home';
 import { about } from './src/cms/about';
 import { teamPage, boardPage } from './src/cms/teamPage';
@@ -78,71 +78,114 @@ export default config({
     },
   },
   collections: {
-    news: collection({
-      label: 'News',
-      slugField: 'title',
-      path: 'src/content/news/*',
-      format: { contentField: 'content' },
-      entryLayout: 'content',
-      // Puts a "Preview" link in the entry editor pointed at the Netlify
-      // branch deploy for the `content` branch, where editors save (see
-      // .github/workflows/publish-content.yml). Hardcoded to that one
-      // branch rather than using Keystatic's {branch} token — Netlify
-      // doesn't serve a matching `main--biomedit.netlify.app` alias for
-      // the production branch, so a {branch}-templated URL would 404 the
-      // moment someone previews from `main`.
-      previewUrl: `${PREVIEW}/news/{slug}`,
-      schema: {
-        title: fields.slug({ name: { label: 'Title' } }),
-        date: fields.date({ label: 'Date', defaultValue: { kind: 'today' } }),
-        category: fields.select({
-          label: 'Category',
-          options: newsCategories,
-          defaultValue: 'article',
-        }),
-        draft: fields.checkbox({
-          label: 'Draft (hide from site)',
-          description: 'While checked, this post is fully excluded from the site — no listing entry, no article page, no sitemap entry. Uncheck and publish when ready to go live.',
-          defaultValue: false,
-        }),
-        secondaryCategory: fields.select({
-          label: 'Secondary category (optional)',
-          description: 'Lets one post also surface under a second filter pill on /news — e.g. a podcast episode that’s both Videos & Podcasts and In the News.',
-          options: [{ label: 'None', value: '' }, ...newsCategories],
-          defaultValue: '',
-        }),
-        image: fields.image({
-          label: 'Image',
-          description: 'Optional — leave blank to fall back to the video thumbnail or a placeholder. Uploads land in public/images/news and commit to the repo alongside the entry.',
-          directory: 'public/images/news',
-          publicPath: '/images/news/',
-        }),
-        imageAlt: fields.text({ label: 'Image alt text' }),
-        imageCaption: fields.text({ label: 'Image caption (optional — shown below the lead image)', multiline: true }),
-        lead: fields.text({ label: 'Lead / summary', multiline: true, validation: { isRequired: true } }),
-        source: fields.text({ label: 'Source (third-party reposts only, e.g. "Feedstuffs (Informa Markets)")' }),
-        videoUrl: fields.text({ label: 'Video URL (YouTube or direct file — embeds a player when set)' }),
-        metaTitle: fields.text({ label: 'Meta title override (optional SEO)' }),
-        metaDescription: fields.text({ label: 'Meta description override (optional SEO)', multiline: true }),
-        content: fields.markdoc({
-          label: 'Body',
-          extension: 'md',
-          // Inline images dropped into the body need an absolute /images/...
-          // path (matching the hero `image` field above) — this collection
-          // is flat one-file-per-post (no per-entry folder), so a relative
-          // path Astro would try to resolve as a build-time import doesn't
-          // have anywhere valid to resolve *from*, and breaks the entire
-          // site build the moment one is inserted. An absolute path is
-          // passed through as a literal URL instead, sidestepping that.
-          options: {
-            image: {
-              directory: 'public/images/news',
-              publicPath: '/images/news/',
+    // News posts. Every field is in one column, grouped into cards in the
+    // order an author fills them in. The list opens newest first.
+    news: sortedBy(
+      collection({
+        label: 'News',
+        slugField: 'title',
+        path: 'src/content/news/*',
+        format: { contentField: 'content' },
+        columns: ['date', 'draft'],
+        // Puts a "Preview" link in the entry editor pointed at the Netlify
+        // branch deploy for the `content` branch, where editors save (see
+        // .github/workflows/publish-content.yml). Hardcoded to that one
+        // branch rather than using Keystatic's {branch} token — Netlify
+        // doesn't serve a matching `main--biomedit.netlify.app` alias for
+        // the production branch, so a {branch}-templated URL would 404 the
+        // moment someone previews from `main`. A draft has a page there
+        // too (src/utils/drafts.ts).
+        previewUrl: `${PREVIEW}/news/{slug}`,
+        schema: {
+          _status: cardHeading('Status'),
+          draft: draft('post'),
+          _post: cardHeading('Post', { fields: 6 }),
+          title: fields.slug({
+            name: { label: 'Title', validation: { isRequired: true } },
+            slug: {
+              label: 'Web address',
+              description: 'The end of the post’s address (biomedit.com/news/…), filled in from the title. Don’t change it once the post is live: links to it would break.',
             },
-          },
-        }),
-      },
-    }),
+          }),
+          date: fields.date({
+            label: 'Date',
+            description: 'Shown on the post. The News page lists posts newest first.',
+            defaultValue: { kind: 'today' },
+          }),
+          category: fields.select({
+            label: 'Category',
+            description: 'Its filter on the News page.',
+            options: newsCategories,
+            defaultValue: 'article',
+          }),
+          secondaryCategory: fields.select({
+            label: 'Second category (optional)',
+            description: 'Also lists the post under a second filter.',
+            options: [{ label: 'None', value: '' }, ...newsCategories],
+            defaultValue: '',
+          }),
+          source: fields.text({
+            label: 'Source (optional)',
+            description: 'For coverage from another outlet, e.g. “Feedstuffs (Informa Markets)”. Shown above the title in place of the category.',
+          }),
+          lead: fields.text({
+            label: 'Summary',
+            description: 'One or two sentences, shown beside the image at the top of the post.',
+            multiline: true,
+            validation: { isRequired: true },
+          }),
+          _body: cardHeading('Body'),
+          content: fields.markdoc({
+            label: 'Body',
+            extension: 'md',
+            // Inline images dropped into the body need an absolute /images/...
+            // path (matching the hero `image` field below) — this collection
+            // is flat one-file-per-post (no per-entry folder), so a relative
+            // path Astro would try to resolve as a build-time import doesn't
+            // have anywhere valid to resolve *from*, and breaks the entire
+            // site build the moment one is inserted. An absolute path is
+            // passed through as a literal URL instead, sidestepping that.
+            options: {
+              image: {
+                directory: 'public/images/news',
+                publicPath: '/images/news/',
+              },
+            },
+          }),
+          _media: cardHeading('Image or video', { fields: 4 }),
+          image: fields.image({
+            label: 'Image (optional)',
+            description: 'Shown at the top of the post and on its card on the News page. Leave blank to use the video’s thumbnail, or a plain placeholder if there is no video.',
+            directory: 'public/images/news',
+            publicPath: '/images/news/',
+          }),
+          imageAlt: fields.text({
+            label: 'Image description (optional)',
+            description: 'Read aloud by screen readers. Leave blank to use the title.',
+          }),
+          imageCaption: fields.text({
+            label: 'Image caption (optional)',
+            description: 'Shown below the image at the top of the post.',
+            multiline: true,
+          }),
+          videoUrl: fields.text({
+            label: 'Video link (optional)',
+            description: 'A YouTube link or a direct video file. When set, the post shows a player in place of the image.',
+          }),
+          _search: cardHeading('Search and sharing', { fields: 2 }),
+          metaTitle: fields.text({
+            label: 'Search title (optional)',
+            description: 'Shown in the browser tab and in search results. Leave blank to use the title.',
+          }),
+          metaDescription: fields.text({
+            label: 'Search description (optional)',
+            description: 'Shown under the title in search results and link previews. Leave blank to use the summary.',
+            multiline: true,
+          }),
+        },
+      }),
+      'date',
+    ),
     // One entry per paper; see src/cms/publications.ts.
     publications,
     leadership: collection({
